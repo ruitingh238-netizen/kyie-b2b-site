@@ -1,0 +1,255 @@
+=== ADDITIONAL PRODUCTS (20 MODELS) ===
+
+--- CATEGORY: Drills ---
+
+[Model] ID1381 — Impact Drill
+- Image File: images/ID1381.jpg
+- Certificate No.: Z1J-DH81-13 (CE, EMC)
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 500 W
+- No Load Speed: 0–3,100 rpm
+- Chuck Size: 13 mm
+- Packing Size & Qty: 40 x 27.5 x 24.5 cm / 6 pcs
+- N.W. / G.W.: 8.5 / 9.5 kg
+- Features: Adjustable rotation speed; forward/reverse rotation; adjustable side handle; non-slip soft-grip compact lightweight design; ideal for concrete, stone, metal, or wood.
+- Accessories: 1 side handle, 1 depth limiter, 1 chuck key.
+
+[Model] ID1387 — Impact Drill
+- Image File: images/ID1387.jpg
+- Certificate No.: Z1J-DH87-13 (GS, CE, EMC)
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 750 W
+- No Load Speed: 0–3,000 rpm
+- Chuck Size: 13 mm
+- Packing Size & Qty: 41 x 28 x 25 cm / 6 pcs
+- N.W. / G.W.: 9 / 10 kg
+- Features: Adjustable rotation speed; forward/reverse rotation; adjustable side handle; non-slip soft-grip elements; compact lightweight design for concrete, stone, metal, or wood.
+- Accessories: 1 side handle, 1 depth limiter, 1 chuck key.
+
+[Model] ED1081 — 2-Speed Electric Drill
+- Image File: images/ED1081.jpg
+- Certificate No.: J1Z-DH81-10 (CE)
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 300 W
+- Max. Torque: 40 Nm
+- No Load Speed: 0–400 rpm / 0–1,600 rpm (2-Speed Gearbox)
+- Chuck Size: 10 mm
+- Packing Size & Qty: 30 x 27 x 45.5 cm / 8 pcs
+- N.W. / G.W.: 12 / 13 kg
+- Features: 2-speed gearbox with adjustable rotation speed; quick tool-free switch between drilling and screwing; non-slip soft-grip compact design.
+- Accessories: 2 drilling bits.
+
+--- CATEGORY: Grinding & Cutting Tools ---
+
+[Model] AG11581 — Angle Grinder
+- Image File: images/AG11581.jpg
+- Certificate No.: S1M-DH81-115 (CE, EMC)
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 600 W
+- No Load Speed: 11,000 rpm
+- Grinding Disc Diameter: 115 mm (Compatible with 115/125 mm wheels)
+- Packing Size & Qty: 35.5 x 26 x 21.5 cm / 6 pcs
+- N.W. / G.W.: 8.5 / 9.5 kg
+- Features: Lock-on switch; spindle lock for quick disc exchange; adjustable side handle; non-slip soft-grip compact design.
+- Accessories: 1 side handle, 1 spanner.
+
+[Model] AG23081 — Heavy-Duty Angle Grinder
+- Image File: images/AG23081.jpg
+- Certificate No.: S1M-DH81-230 (CE, EMC)
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 2,000 W
+- No Load Speed: 6,500 rpm
+- Grinding Disc Diameter: 230 mm
+- Packing Size & Qty: 54 x 17 x 25 cm / 2 pcs
+- N.W. / G.W.: 10 / 11 kg
+- Features: High-strength aluminum front housing; 3-position adjustable main handle & adjustable side handle; tool-free safety guard adjustment; spindle lock.
+- Accessories: 1 side handle, 1 spanner.
+
+[Model] JS5581 — Jig Saw
+- Image File: images/JS5581.jpg
+- Certificate No.: M1Q-DH81-55 (CE)
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 350 W
+- No Load Speed: 3,000 rpm
+- Cutting Capacity: 55 mm
+- Packing Size & Qty: 44 x 23 x 21 cm / 6 pcs
+- N.W. / G.W.: 7.5 / 8.5 kg
+- Features: Electronic variable speed; lock-on switch; quick-exchange saw blade design; variable miter cut adjustment up to 45°; soft-grip handle.
+- Accessories: 1 saw blade, 1 hex key, 1 external dust extraction adapter.
+
+[Model] MS12702 — Portable Band Saw
+- Image File: images/MS12702.jpg
+- Certificate No.: J1G-DH02-127 (CE)
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 1,100 W
+- No Load Speed: 0–290 rpm
+- Cutting Capacity: 127 x 127 mm
+- Packing Size & Qty: 28.5 x 30.5 x 42 cm / 1 pc
+- N.W. / G.W.: 12 / 13 kg
+- Features: Dual use (stationary with base or hand-guided); variable speed for precise cutting of metal pipes and profiles; integrated LED work light; adjustable auxiliary handle.
+- Accessories: 1 saw blade, 2 hex keys.
+
+[Model] CS091 — Mini Circular Saw
+- Image File: images/CS091.jpg
+- Certifications: CE, EMC
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 550 W
+- No Load Speed: 6,500 rpm
+- Blade Diameter: 85 mm
+- Packing Size & Qty: 52 x 25.5 x 20 cm / 4 pcs
+- N.W. / G.W.: 6 / 6.5 kg
+- Features: Robust 550W motor; adjustable cutting depth (max 26mm) and bevel angle (up to 45°); lightweight soft-grip design; integrated 32mm dust extraction port; 1.8m cable.
+- Accessories: 1 dust adapter (32mm), 1 hex key, 1 parallel guide, 85mm TCT blade.
+
+--- CATEGORY: Sanders & Polishers ---
+
+[Model] SD085 — Power Sander
+- Image File: images/SD085.jpg
+- Certificate No.: S1B-DH85 (CE)
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 200 W
+- No Load Speed: 14,000 rpm
+- Pad Size: Square 112x112 mm / Triangular 93x93x92 mm
+- Packing Size & Qty: 54 x 27 x 40 cm / 8 pcs
+- N.W. / G.W.: 10 / 11 kg
+- Features: Ergonomic soft-grip; ideal for small and hard-to-reach wood, plastic, or metal surfaces; hook & loop fastening; removable dust box + external vacuum connection.
+- Accessories: 1 dust collection box, 1 external dust adapter, 3 sanding sheets.
+
+[Model] SD089 — Orbital Sander
+- Image File: images/SD089.jpg
+- Certificate No.: S1B-DH89-125 (CE)
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 270 W
+- No Load Speed: 7,000–12,500 rpm
+- Pad Size: Ø 125 mm
+- Packing Size & Qty: 54 x 32 x 33.5 cm / 8 pcs
+- N.W. / G.W.: 12 / 13 kg
+- Features: Adjustable vibration speed; hook & loop fastening for standard round sheets; integrated removable dust box + external dust extraction port; ergonomic soft-grip.
+- Accessories: 1 dust collection box, 1 external dust adapter, 1 sanding sheet.
+
+[Model] SD090 — Sheet Sander
+- Image File: images/SD090.jpg
+- Certificate No.: S1B-DH90-92x182 (CE)
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 270 W
+- No Load Speed: 7,000–12,500 rpm
+- Pad Size: 92 x 182 mm
+- Packing Size & Qty: 44 x 32 x 34.5 cm / 8 pcs
+- N.W. / G.W.: 12 / 13 kg
+- Features: Adjustable vibration speed; suitable for standard rectangular sanding sheets with hook & loop fastening; removable dust box + external extraction port; soft-grip design.
+- Accessories: 1 dust collection box, 1 external dust adapter, 1 sanding sheet.
+
+[Model] SD081 — Delta Palm Sander
+- Image File: images/SD081.jpg
+- Certificate No.: S1B-DH81-100x140 (CE, EMC)
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 140 W
+- No Load Speed: 12,500 rpm
+- Pad Size: 100 x 140 mm
+- Packing Size & Qty: 34.5 x 19 x 29 cm / 6 pcs
+- N.W. / G.W.: 5.5 / 6.5 kg
+- Features: Compact ergonomic non-slip soft-grip; hook & loop sheet exchange; integrated extraction with removable dust collection bag.
+- Accessories: 1 dust bag, 1 sanding sheet.
+
+[Model] SD083 — Delta Palm Sander
+- Image File: images/SD083.jpg
+- Certificate No.: S1B-DH83-100x140 (CE)
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 160 W
+- No Load Speed: 13,000 rpm
+- Pad Size: 100 x 140 mm
+- Packing Size & Qty: 33.5 x 25 x 30.5 cm / 6 pcs
+- N.W. / G.W.: 7 / 8 kg
+- Features: Ergonomic non-slip soft-grip; hook & loop fastening; integrated removable dust collection box + connection for external dust extraction.
+- Accessories: 1 dust collection box, 1 external dust adapter, 1 sanding sheet.
+
+[Model] P071 — Spot Repair Polisher
+- Image File: images/P071.jpg
+- Certifications: CE, EMC
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 800 W
+- No Load Speed: 1,300–3,900 rpm
+- Pad Dimensions: Ø 75 mm
+- Packing Size & Qty: 41 x 35 x 22 cm / 6 pcs
+- N.W. / G.W.: 11.2 / 11.7 kg
+- Features: 800W motor with 6-speed settings & automatic power boost; 75mm pad for automotive detailing in tight spaces; rubberized gear housing to protect vehicle paint; spindle lock.
+- Accessories: 1 auxiliary handle, 1 backing pad, 1 hook & loop foam polishing pad (80x25mm).
+
+--- CATEGORY: Drywall & Wall Sanders ---
+
+[Model] WS18004 — Wall & Floor Sander
+- Image File: images/WS18004.jpg
+- Certificate No.: WS-DH04-180 (CE)
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 1,050 W
+- No Load Speed: 410–1,900 rpm
+- Rated Capacity / Thread: Ø 180 mm / M14
+- Packing Size & Qty: 40 x 23 x 40 cm / 2 pcs
+- N.W. / G.W.: 9 / 10 kg
+- Features: Powerful 1050W variable-speed motor for wall, floor, drywall, or wood; removable front hood for close-edge working; 2 exchangeable attachments (hard-metal disc cup & hook-and-loop plate); integrated suction + 25L dust bag.
+- Accessories: 1 hard-metal disc cup (180mm), 1 stretchy hose (1–3.5m), 1 dust bag (25L), 1 external vacuum adapter, 1 sanding paper, 1 wrench.
+
+[Model] WS22502 — Telescopic Drywall Sander
+- Image File: images/WS22502.jpg
+- Certifications: CE, EMC
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 710 W
+- No Load Speed: 800–1,600 rpm
+- Disc Dimensions: Ø 21.5 cm (Round) / 28.5 x 28.5 cm (Triangular)
+- Packing Size & Qty: 62.5 x 27 x 24 cm / 1 pc
+- N.W. / G.W.: 5.5 / 6 kg
+- Features: 710W variable-speed motor; telescopic shaft extends up to 170cm; built-in 360° LED light; flexible sanding head adapts to wall/ceiling angles; integrated dust extraction.
+- Accessories: 1 extraction hose (~4m), 1 external vacuum adapter, 1 hex wrench, 6 round/triangular sanding sheets.
+
+--- CATEGORY: Multi-Tools & Bench Grinders ---
+
+[Model] SE7502 — Mini Bench Grinder
+- Image File: images/SE7502.jpg
+- Certificate No.: S1E-DH02-75 (CE)
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 120 W
+- No Load Speed: 0–11,500 rpm (Circulation speed: 45 m/s)
+- Disc / Shaft: 2 x 75mm discs (grinding & polishing), 1m flexible drive shaft
+- Packing Size & Qty: 34 x 26.5 x 32.5 cm / 4 pcs
+- N.W. / G.W.: 9 / 10 kg
+- Features: Adjustable speed for grinding, cutting, polishing, and cleaning; flexible drive shaft for precision work; adjustable spark guards; non-slip rubber feet with mounting holes.
+- Accessories: 103-piece accessory set in wooden case (cutters, brushes, belts, collets, felts, cutting discs, etc.).
+
+[Model] MG081 — Multi Grinder (Rotary Tool Kit)
+- Image File: images/MG081.jpg
+- Certificate No.: S1J-DH81-3 (CE, EMC)
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 160 W
+- No Load Speed: 10,000–40,000 rpm
+- Chuck Size: 3.2 mm / 2.4 mm
+- Packing Size & Qty: 34 x 30 x 23 cm / 4 pcs
+- N.W. / G.W.: 8 / 8.5 kg
+- Features: Variable speed for drilling, milling, engraving, polishing, grinding, and cutting; flexible drive shaft; attached LED light; extendable stand with clamping assembly.
+- Accessories: 1 flexible shaft, 1 stand, 1 clamping assembly, 1 routing base, 1 LED light, 1 box with 42 attachments.
+
+--- CATEGORY: Mixers ---
+
+[Model] MX081 — Twin Paddle Mixer
+- Image File: images/MX081.jpg
+- Certificate No.: J1Z-DH81-125 (CE)
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 1,800 W
+- Max. Mixing Volume: 90 L
+- No Load Speed: 0–450 rpm / 0–750 rpm
+- Working Diameter: 210 mm
+- Packing Size & Qty: 57 x 36 x 39 cm / 2 pcs
+- N.W. / G.W.: 13 / 14 kg
+- Features: Quick-release paddle holder system; electronic rotation speed control; energy-saving heavy-duty mixing of liquid and powdered building materials.
+- Accessories: 2 mixing paddles, 1 storage bracket.
+
+[Model] MX072 — Paint and Mortar Mixer
+- Image File: images/MX072.jpg
+- Certifications: CE, EMC
+- Rated Voltage / Frequency: 230-240V / 110V~, 50/60Hz
+- Input Power: 1,600 W
+- No Load Speed: 0–800 rpm (6-Speed Electronic Control)
+- Paddle Diameter / Thread: Ø 138 mm / M14
+- Packing Size & Qty: 38 x 36 x 24.5 cm / 2 pcs
+- N.W. / G.W.: 9 / 10 kg
+- Features: Powerful 1600W motor; 6-level electronic speed control; ergonomic dual-handle design; robust M14 connection; lock-on switch for continuous operation.
+- Accessories: 1 universal mixing paddle, 2 assembly wrenches.
