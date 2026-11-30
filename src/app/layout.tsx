@@ -6,9 +6,10 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { QuoteProvider } from "@/context/QuoteContext";
 import { QuoteDrawer } from "@/components/QuoteDrawer";
 import { CatalogModalProvider } from "@/components/CatalogModalProvider";
+import { SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ykkangye.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default:
       "KYIE Power Tools | Factory Direct OEM/ODM Manufacturer for European & Global Markets",
@@ -16,6 +17,9 @@ export const metadata: Metadata = {
   },
   description:
     "Yongkang Kangye Import and Export Co., Ltd. (Zhejiang Relentless Sea Tool Co., Ltd.) — GS/CE/EMC certified OEM/ODM power tools factory in China. Angle grinders, drywall sanders, multifunction sanders, oscillating tools & 20V garden tools. MOQ 500 pcs, FOB Ningbo Port.",
+  alternates: {
+    canonical: `${SITE_URL}/`,
+  },
   keywords: [
     "OEM power tools China",
     "GS CE EMC power tools manufacturer",
@@ -28,6 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
+    url: `${SITE_URL}/`,
     siteName: "KYIE Professional Power Tools",
     title:
       "KYIE Power Tools | Factory Direct OEM/ODM Manufacturer for European & Global Markets",

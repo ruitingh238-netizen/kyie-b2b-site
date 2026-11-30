@@ -12,13 +12,24 @@ import {
 } from "lucide-react";
 import { ContactFormClient } from "@/components/ContactFormClient";
 import { ContactFaqAccordion } from "@/components/ContactFaqAccordion";
-import { SITE_CONFIG, getWhatsAppUrl } from "@/data/site";
+import { SITE_CONFIG, SITE_URL, getWhatsAppUrl } from "@/data/site";
 
 export const metadata: Metadata = {
   title:
     "Contact KYIE Power Tools | Request OEM/ODM B2B Quotation (RFQ) — FOB Ningbo",
   description:
     "Contact Yongkang Kangye Import and Export Co., Ltd. for factory-direct power tool OEM/ODM quotations, GS/CE/EMC test reports, and 20GP/40HQ container loading plans within 12–24 hours.",
+  alternates: {
+    canonical: `${SITE_URL}/contact/`,
+  },
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL}/contact/`,
+    title:
+      "Contact KYIE Power Tools | Request OEM/ODM B2B Quotation (RFQ) — FOB Ningbo",
+    description:
+      "Contact Yongkang Kangye Import and Export Co., Ltd. for factory-direct power tool OEM/ODM quotations, GS/CE/EMC test reports, and 20GP/40HQ container loading plans within 12–24 hours.",
+  },
 };
 
 export default function ContactPage() {

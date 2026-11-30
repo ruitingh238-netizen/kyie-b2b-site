@@ -2,12 +2,24 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { ProductsCatalogClient } from "@/components/ProductsCatalogClient";
 import { QuickInquiryBar } from "@/components/QuickInquiryBar";
+import { SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
   title:
     "OEM Power Tools Catalog | Drywall Sanders, Grinders, Multi-Tools & Drills | KYIE",
   description:
     "Browse 25 GS/CE/EMC certified OEM/ODM power tools from KYIE (Yongkang Kangye): drywall sanders, 3-in-1 sanders, angle grinders, oscillating tools, 20V lawn mowers, drills & mixers. MOQ 500 pcs.",
+  alternates: {
+    canonical: `${SITE_URL}/products/`,
+  },
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL}/products/`,
+    title:
+      "OEM Power Tools Catalog | Drywall Sanders, Grinders, Multi-Tools & Drills | KYIE",
+    description:
+      "Browse 25 GS/CE/EMC certified OEM/ODM power tools from KYIE (Yongkang Kangye): drywall sanders, 3-in-1 sanders, angle grinders, oscillating tools, 20V lawn mowers, drills & mixers. MOQ 500 pcs.",
+  },
 };
 
 export default function ProductsPage() {

@@ -1,3 +1,5 @@
+export const SITE_URL = "https://kangyehardwaretool.com";
+
 export const SITE_CONFIG = {
   brandName: "KYIE",
   brandTagline: "Professional Power Tools",

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import {
   X,
@@ -11,6 +11,8 @@ import {
   ArrowRight,
   AlertCircle,
   Package,
+  Container,
+  Info,
 } from "lucide-react";
 import { useQuoteBasket } from "@/context/QuoteContext";
 import { ProductImage } from "./ProductImage";
@@ -20,6 +22,12 @@ import {
   submitWeb3FormsRfq,
   RFQ_THANK_YOU_MESSAGE,
 } from "@/lib/web3forms";
+import {
+  CONTAINER_CAPACITIES,
+  calculateContainerEstimate,
+  formatContainerEstimateSummary,
+  type ContainerType,
+} from "@/lib/container";
 
 const PLUG_STANDARD_OPTIONS = [
   "Euro VDE (230–240V, 50Hz)",
@@ -51,6 +59,21 @@ export function QuoteDrawer() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
+  const estimate = useMemo(() => calculateContainerEstimate(items), [items]);
+  const [selectedContainer, setSelectedContainer] =
+    useState<ContainerType>("20GP");
+  const prevRecommendedRef = useRef<ContainerType>(
+    estimate.recommendedContainer
+  );
+
+  // Auto-switch active container view when total CBM crosses the 28 CBM (20GP) threshold
+  useEffect(() => {
+    if (prevRecommendedRef.current !== estimate.recommendedContainer) {
+      setSelectedContainer(estimate.recommendedContainer);
+      prevRecommendedRef.current = estimate.recommendedContainer;
+    }
+  }, [estimate.recommendedContainer]);
+
   useEffect(() => {
     if (!isDrawerOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -72,6 +95,32 @@ export function QuoteDrawer() {
     return null;
   }
 
+  const capacityCbm = CONTAINER_CAPACITIES[selectedContainer];
+  const rawPercent =
+    capacityCbm > 0 ? Math.round((estimate.totalCbm / capacityCbm) * 100) : 0;
+  const barWidthPercent = Math.min(100, rawPercent);
+  const remainingCbm = Math.max(0, capacityCbm - estimate.totalCbm);
+  const exceeds40Hq = estimate.totalCbm > CONTAINER_CAPACITIES["40HQ"];
+  const exceedsSelected = estimate.totalCbm > capacityCbm;
+
+  let containerHintText = "";
+  if (exceeds40Hq) {
+    const pct40 = Math.round(
+      (estimate.totalCbm / CONTAINER_CAPACITIES["40HQ"]) * 100
+    );
+    const containersNeeded = Math.ceil(
+      estimate.totalCbm / CONTAINER_CAPACITIES["40HQ"]
+    );
+    containerHintText = `Exceeds 1 × 40HQ (${pct40}% of 68 CBM) — split shipment required (approx. ${containersNeeded} × 40HQ).`;
+  } else if (selectedContainer === "20GP" && exceedsSelected) {
+    const pct40 = Math.round(
+      (estimate.totalCbm / CONTAINER_CAPACITIES["40HQ"]) * 100
+    );
+    containerHintText = `Exceeds 1 × 20GP (${rawPercent}% of 28 CBM) — upgrade to 40HQ (${pct40}% of 68 CBM).`;
+  } else {
+    containerHintText = `${rawPercent}% of ${selectedContainer} — approx. ${remainingCbm.toFixed(1)} CBM remaining. Add more models to optimize ocean freight.`;
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSending || items.length === 0) return;
@@ -88,12 +137,18 @@ export function QuoteDrawer() {
       }))
     );
 
+    const containerEstimate = formatContainerEstimateSummary(
+      estimate,
+      selectedContainer
+    );
+
     const result = await submitWeb3FormsRfq({
       name,
       company,
       email,
       targetMarket,
       productsList,
+      containerEstimate,
       message,
       botcheck,
     });
@@ -220,7 +275,7 @@ export function QuoteDrawer() {
               </Link>
             </div>
           ) : (
-            <div className="space-y-6">
+            <div className="space-y-5">
               {/* Part 1: Selected Products List */}
               <div>
                 <div className="flex items-center justify-between">
@@ -233,79 +288,223 @@ export function QuoteDrawer() {
                 </div>
 
                 <ul className="mt-3 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
-                  {items.map((item) => (
-                    <li key={item.model} className="flex items-center gap-3 p-3">
-                      <Link
-                        href={`/products/${item.model}/`}
-                        onClick={closeDrawer}
-                        className="h-16 w-16 shrink-0 overflow-hidden rounded-md border border-slate-200 bg-white p-1"
-                      >
-                        <ProductImage
-                          src={item.image}
-                          alt={item.name}
-                          model={item.model}
-                          category={item.category}
-                          size="thumb"
-                          className="h-full w-full object-contain"
-                        />
-                      </Link>
-
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5">
-                          <span className="rounded bg-kyie-red px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
-                            {item.model}
-                          </span>
-                          <span className="text-[11px] font-semibold text-kyie-blue">
-                            {item.powerHighlight}
-                          </span>
-                        </div>
-                        <Link
-                          href={`/products/${item.model}/`}
-                          onClick={closeDrawer}
-                          className="mt-1 block truncate text-xs font-bold text-slate-900 hover:text-kyie-blue"
-                        >
-                          {item.name}
-                        </Link>
-
-                        <div className="mt-2 flex items-center gap-2">
-                          <label
-                            htmlFor={`drawer-qty-${item.model}`}
-                            className="text-[11px] font-semibold text-slate-500"
+                  {items.map((item) => {
+                    const lineEst = estimate.byModel[item.model];
+                    return (
+                      <li key={item.model} className="p-3">
+                        <div className="flex items-center gap-3">
+                          <Link
+                            href={`/products/${item.model}/`}
+                            onClick={closeDrawer}
+                            className="h-16 w-16 shrink-0 overflow-hidden rounded-md border border-slate-200 bg-white p-1"
                           >
-                            Qty:
-                          </label>
-                          <input
-                            id={`drawer-qty-${item.model}`}
-                            type="number"
-                            min={1}
-                            step={50}
-                            value={item.qty}
-                            onChange={(e) =>
-                              updateQty(
-                                item.model,
-                                Number.parseInt(e.target.value, 10) || 1
-                              )
-                            }
-                            className="w-24 rounded border border-slate-300 px-2 py-1 text-xs font-bold text-slate-900 tabular-nums focus:border-kyie-blue focus:outline-none focus:ring-1 focus:ring-kyie-blue"
-                          />
-                          <span className="text-[11px] font-medium text-slate-500">
-                            pcs
-                          </span>
-                        </div>
-                      </div>
+                            <ProductImage
+                              src={item.image}
+                              alt={item.name}
+                              model={item.model}
+                              category={item.category}
+                              size="thumb"
+                              className="h-full w-full object-contain"
+                            />
+                          </Link>
 
-                      <button
-                        type="button"
-                        onClick={() => removeItem(item.model)}
-                        aria-label={`Remove ${item.model} from basket`}
-                        className="shrink-0 rounded-md p-2 text-slate-400 hover:bg-red-50 hover:text-kyie-red transition-colors"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </li>
-                  ))}
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5">
+                              <span className="rounded bg-kyie-red px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
+                                {item.model}
+                              </span>
+                              <span className="text-[11px] font-semibold text-kyie-blue">
+                                {item.powerHighlight}
+                              </span>
+                              {lineEst && (
+                                <span className="ml-auto text-[11px] font-semibold text-slate-500 tabular-nums">
+                                  {lineEst.cartons} ctns ·{" "}
+                                  {lineEst.cbm.toFixed(2)} CBM
+                                </span>
+                              )}
+                            </div>
+                            <Link
+                              href={`/products/${item.model}/`}
+                              onClick={closeDrawer}
+                              className="mt-1 block truncate text-xs font-bold text-slate-900 hover:text-kyie-blue"
+                            >
+                              {item.name}
+                            </Link>
+
+                            <div className="mt-2 flex flex-wrap items-center gap-2">
+                              <label
+                                htmlFor={`drawer-qty-${item.model}`}
+                                className="text-[11px] font-semibold text-slate-500"
+                              >
+                                Qty:
+                              </label>
+                              <input
+                                id={`drawer-qty-${item.model}`}
+                                type="number"
+                                min={1}
+                                step={50}
+                                value={item.qty}
+                                onChange={(e) =>
+                                  updateQty(
+                                    item.model,
+                                    Number.parseInt(e.target.value, 10) || 1
+                                  )
+                                }
+                                className="w-24 rounded border border-slate-300 px-2 py-1 text-xs font-bold text-slate-900 tabular-nums focus:border-kyie-blue focus:outline-none focus:ring-1 focus:ring-kyie-blue"
+                              />
+                              <span className="text-[11px] font-medium text-slate-500">
+                                pcs
+                              </span>
+                              {lineEst && (
+                                <span className="text-[10px] text-slate-400">
+                                  ({lineEst.pcsPerCarton} pcs/ctn)
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => removeItem(item.model)}
+                            aria-label={`Remove ${item.model} from basket`}
+                            className="shrink-0 rounded-md p-2 text-slate-400 hover:bg-red-50 hover:text-kyie-red transition-colors"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+
+                        {lineEst && !lineEst.isFullCarton && (
+                          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded bg-amber-50/90 px-2.5 py-1.5 text-[11px] text-amber-900 border border-amber-200/70">
+                            <span className="inline-flex items-center gap-1">
+                              <Info className="h-3.5 w-3.5 shrink-0 text-amber-600" />
+                              <span>
+                                Partial carton ({lineEst.pcsPerCarton} pcs/ctn)
+                                — round up for full-carton packing
+                              </span>
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                updateQty(item.model, lineEst.roundedFullQty)
+                              }
+                              className="font-bold text-kyie-blue hover:underline tabular-nums"
+                            >
+                              Set {lineEst.roundedFullQty} pcs
+                            </button>
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
+
+              {/* Part 1.5: 20GP / 40HQ Container Loading Estimator */}
+              <section
+                aria-label="Container Loading Estimate"
+                className="rounded-lg border border-kyie-blue/20 bg-kyie-blue-tint/70 p-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Container className="h-4 w-4 text-kyie-blue" />
+                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-kyie-blue">
+                      Container Loading Estimate
+                    </h3>
+                  </div>
+
+                  {/* 20GP / 40HQ Toggle Buttons */}
+                  <div
+                    role="group"
+                    aria-label="Container size selector"
+                    className="inline-flex rounded-md border border-slate-200 bg-white p-0.5 shadow-sm"
+                  >
+                    {(["20GP", "40HQ"] as const).map((type) => {
+                      const active = selectedContainer === type;
+                      const isRec = estimate.recommendedContainer === type;
+                      return (
+                        <button
+                          key={type}
+                          type="button"
+                          onClick={() => setSelectedContainer(type)}
+                          className={`rounded px-2.5 py-1 text-[11px] font-bold transition-colors tabular-nums ${
+                            active
+                              ? "bg-kyie-blue text-white"
+                              : "text-slate-600 hover:text-kyie-blue"
+                          }`}
+                        >
+                          {type} ({CONTAINER_CAPACITIES[type]} CBM)
+                          {isRec ? " ★" : ""}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 3 KPI Summary Boxes */}
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                  <div className="rounded-md border border-slate-200/80 bg-white px-2.5 py-2 text-center">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      Total Cartons
+                    </p>
+                    <p className="mt-0.5 text-sm font-black text-slate-900 tabular-nums">
+                      {estimate.totalCartons.toLocaleString()}
+                    </p>
+                  </div>
+                  <div className="rounded-md border border-slate-200/80 bg-white px-2.5 py-2 text-center">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      Total Volume
+                    </p>
+                    <p className="mt-0.5 text-sm font-black text-kyie-blue tabular-nums">
+                      {estimate.totalCbm.toFixed(2)} CBM
+                    </p>
+                  </div>
+                  <div className="rounded-md border border-slate-200/80 bg-white px-2.5 py-2 text-center">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      Est. Gross Wt.
+                    </p>
+                    <p className="mt-0.5 text-sm font-black text-slate-900 tabular-nums">
+                      {estimate.totalGrossWeightKg.toLocaleString(undefined, {
+                        maximumFractionDigits: 1,
+                      })}{" "}
+                      kg
+                    </p>
+                  </div>
+                </div>
+
+                {/* Visual Load Progress Bar */}
+                <div className="mt-3">
+                  <div className="flex items-center justify-between text-[11px] font-bold">
+                    <span className="text-slate-700">
+                      {selectedContainer} Utilization
+                    </span>
+                    <span
+                      className={`tabular-nums ${
+                        exceedsSelected ? "text-kyie-red" : "text-kyie-blue"
+                      }`}
+                    >
+                      {rawPercent}% ({estimate.totalCbm.toFixed(2)} /{" "}
+                      {capacityCbm} CBM)
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-white border border-slate-200">
+                    <div
+                      className={`h-full transition-all duration-300 ${
+                        exceedsSelected ? "bg-kyie-red" : "bg-kyie-blue"
+                      }`}
+                      style={{ width: `${barWidthPercent}%` }}
+                    />
+                  </div>
+                  <p
+                    className={`mt-2 text-[11px] font-semibold leading-snug ${
+                      exceeds40Hq || exceedsSelected
+                        ? "text-kyie-red"
+                        : "text-slate-700"
+                    }`}
+                  >
+                    {containerHintText}
+                  </p>
+                </div>
+              </section>
 
               {/* Part 2: Bundled RFQ Submission Form (Web3Forms) */}
               <form

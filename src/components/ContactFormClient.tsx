@@ -18,6 +18,10 @@ import {
   submitWeb3FormsRfq,
   RFQ_THANK_YOU_MESSAGE,
 } from "@/lib/web3forms";
+import {
+  calculateContainerEstimate,
+  formatContainerEstimateSummary,
+} from "@/lib/container";
 
 interface RfqFormState {
   name: string;
@@ -129,6 +133,12 @@ export function ContactFormClient() {
     setErrorMsg(null);
 
     const productsList = buildProductsListForSubmit();
+    const containerEstimate =
+      includeBasket && basketItems.length > 0
+        ? formatContainerEstimateSummary(
+            calculateContainerEstimate(basketItems)
+          )
+        : undefined;
 
     const result = await submitWeb3FormsRfq({
       name: form.name,
@@ -136,6 +146,7 @@ export function ContactFormClient() {
       email: form.email,
       targetMarket: form.targetMarket,
       productsList,
+      containerEstimate,
       message: form.message,
       botcheck,
     });

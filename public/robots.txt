@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ykkangye.com/sitemap.xml
+Sitemap: https://kangyehardwaretool.com/sitemap.xml

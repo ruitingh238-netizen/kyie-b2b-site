@@ -13,7 +13,7 @@ import {
   ArrowRight,
   FileCheck2,
 } from "lucide-react";
-import { CERTIFICATIONS, SITE_CONFIG } from "@/data/site";
+import { CERTIFICATIONS, SITE_CONFIG, SITE_URL } from "@/data/site";
 import { QuickInquiryBar } from "@/components/QuickInquiryBar";
 
 export const metadata: Metadata = {
@@ -21,6 +21,17 @@ export const metadata: Metadata = {
     "Factory & OEM/ODM Power Tool Manufacturing | GS/CE/EMC Compliance | KYIE",
   description:
     "Integrated manufacturer & exporter: Yongkang Kangye Import and Export Co., Ltd. & Zhejiang Relentless Sea Tool Co., Ltd. Full OEM/ODM logo, Pantone housing, color box, CCA/100% Copper motors, VDE cords & GS/CE/EMC/RoHS/REACH certifications.",
+  alternates: {
+    canonical: `${SITE_URL}/factory/`,
+  },
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL}/factory/`,
+    title:
+      "Factory & OEM/ODM Power Tool Manufacturing | GS/CE/EMC Compliance | KYIE",
+    description:
+      "Integrated manufacturer & exporter: Yongkang Kangye Import and Export Co., Ltd. & Zhejiang Relentless Sea Tool Co., Ltd. Full OEM/ODM logo, Pantone housing, color box, CCA/100% Copper motors, VDE cords & GS/CE/EMC/RoHS/REACH certifications.",
+  },
 };
 
 const OEM_CAPABILITIES = [

@@ -3,13 +3,54 @@
 import React, { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Search, SlidersHorizontal, X } from "lucide-react";
 import {
   ALL_PRODUCTS,
   PRODUCT_CATEGORIES,
+  type Product,
   type ProductCategory,
 } from "@/data/products";
 import { ProductCard } from "./ProductCard";
+
+function normalizeForSearch(value: string): string {
+  return value.toLowerCase().replace(/,/g, "").replace(/\s+/g, " ").trim();
+}
+
+function normalizeCompact(value: string): string {
+  return value.toLowerCase().replace(/[\s,]+/g, "");
+}
+
+function productMatchesQuery(product: Product, rawQuery: string): boolean {
+  const trimmed = rawQuery.trim();
+  if (!trimmed) return true;
+
+  const haystackRaw = [
+    product.model,
+    product.name,
+    product.shortName,
+    product.category,
+    product.powerHighlight,
+    product.voltageHighlight,
+    product.speedHighlight,
+    product.certificateNo || "",
+    product.certifications.join(" "),
+    product.summary,
+    product.keyFeatures.join(" "),
+    product.specs.map((s) => `${s.label} ${s.value}`).join(" "),
+  ].join(" ");
+
+  const haystackNormalized = normalizeForSearch(haystackRaw);
+  const haystackCompact = normalizeCompact(haystackRaw);
+
+  const tokens = trimmed.split(/\s+/).filter(Boolean);
+  return tokens.every((token) => {
+    const tNorm = normalizeForSearch(token);
+    const tCompact = normalizeCompact(token);
+    return (
+      haystackNormalized.includes(tNorm) || haystackCompact.includes(tCompact)
+    );
+  });
+}
 
 export function ProductsCatalogClient() {
   const searchParams = useSearchParams();
@@ -34,9 +75,13 @@ export function ProductsCatalogClient() {
     }
   }, [initialCategoryParam]);
 
+  const searchMatchedProducts = useMemo(() => {
+    return ALL_PRODUCTS.filter((p) => productMatchesQuery(p, searchQuery));
+  }, [searchQuery]);
+
   const categoryCounts = useMemo(() => {
     const counts: Record<ProductCategory, number> = {
-      All: ALL_PRODUCTS.length,
+      All: searchMatchedProducts.length,
       Drills: 0,
       "Grinding & Cutting Tools": 0,
       "Sanders & Polishers": 0,
@@ -45,56 +90,69 @@ export function ProductsCatalogClient() {
       Mixers: 0,
       "Garden Tools": 0,
     };
-    for (const product of ALL_PRODUCTS) {
+    for (const product of searchMatchedProducts) {
       counts[product.category]++;
     }
     return counts;
-  }, []);
-
-  const normalizedQuery = searchQuery.trim().toLowerCase();
+  }, [searchMatchedProducts]);
 
   const filteredProducts = useMemo(() => {
-    return ALL_PRODUCTS.filter((p) => {
-      const matchesCat =
-        activeCategory === "All" || p.category === activeCategory;
-      const matchesSearch =
-        !normalizedQuery ||
-        p.model.toLowerCase().includes(normalizedQuery) ||
-        p.name.toLowerCase().includes(normalizedQuery) ||
-        p.shortName.toLowerCase().includes(normalizedQuery) ||
-        p.category.toLowerCase().includes(normalizedQuery) ||
-        p.powerHighlight.toLowerCase().includes(normalizedQuery) ||
-        (p.certificateNo &&
-          p.certificateNo.toLowerCase().includes(normalizedQuery));
-      return matchesCat && matchesSearch;
-    });
-  }, [activeCategory, normalizedQuery]);
+    if (activeCategory === "All") return searchMatchedProducts;
+    return searchMatchedProducts.filter((p) => p.category === activeCategory);
+  }, [searchMatchedProducts, activeCategory]);
+
+  const hasActiveFilter =
+    activeCategory !== "All" || searchQuery.trim().length > 0;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Filter & Search Bar */}
-      <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 sm:p-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      {/* Wide Real-Time Search Bar + Linked Category Tabs */}
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:p-6">
+        {/* Wide Real-Time Search Input (Above Category Tabs) */}
+        <div className="relative w-full">
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-kyie-blue" />
+          <input
+            type="text"
+            aria-label="Search OEM power tool catalog"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search by model (e.g. WS22581), tool name, or power (e.g. 710W)..."
+            className="w-full rounded-lg border-2 border-slate-300 bg-white py-3.5 pl-12 pr-11 text-sm font-medium text-slate-900 shadow-sm placeholder:text-slate-400 transition-colors focus:border-kyie-blue focus:outline-none focus:ring-4 focus:ring-kyie-blue/10 sm:text-base"
+          />
+          {searchQuery.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              aria-label="Clear search query"
+              className="absolute right-3 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors hover:bg-kyie-red hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+
+        {/* Category Filter Header */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600">
             <SlidersHorizontal className="h-4 w-4 text-kyie-blue" />
             <span>Filter by Product Category (All 25 OEM Models)</span>
           </div>
-
-          {/* Model Search Input */}
-          <div className="relative w-full lg:w-80">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search model, power, or cert (e.g. ID1387)..."
-              className="w-full rounded-md border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-kyie-blue focus:outline-none focus:ring-2 focus:ring-kyie-blue/20"
-            />
-          </div>
+          {hasActiveFilter && (
+            <button
+              type="button"
+              onClick={() => {
+                setActiveCategory("All");
+                setSearchQuery("");
+              }}
+              className="text-xs font-bold text-kyie-red hover:underline"
+            >
+              Reset Filters
+            </button>
+          )}
         </div>
 
         {/* Category Pills */}
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2">
           {PRODUCT_CATEGORIES.map((category) => {
             const isSelected = activeCategory === category;
             return (
@@ -136,12 +194,21 @@ export function ProductsCatalogClient() {
               in <strong className="text-kyie-blue">{activeCategory}</strong>
             </>
           )}
+          {searchQuery.trim() && (
+            <>
+              {" "}
+              matching{" "}
+              <strong className="font-mono text-kyie-red">
+                &ldquo;{searchQuery.trim()}&rdquo;
+              </strong>
+            </>
+          )}
           <span className="ml-2 text-xs text-slate-400">
             · Click any model for full Spec Table &amp; accessories
           </span>
         </p>
 
-        {(activeCategory !== "All" || searchQuery) && (
+        {hasActiveFilter && (
           <button
             type="button"
             onClick={() => {
@@ -169,28 +236,30 @@ export function ProductsCatalogClient() {
           </div>
         </section>
       ) : (
-        <div className="mt-12 rounded-lg border border-slate-200 bg-slate-50 px-6 py-14 text-center">
-          <p className="text-base font-bold text-slate-900">
-            No power tool models matched &ldquo;{searchQuery}&rdquo;
+        <div className="mt-12 rounded-xl border border-slate-200 bg-slate-50 px-6 py-14 text-center">
+          <p className="text-base font-extrabold text-slate-900">
+            No power tool models matched
+            {searchQuery.trim() ? ` "${searchQuery.trim()}"` : ""}
+            {activeCategory !== "All" ? ` in ${activeCategory}` : ""}
           </p>
-          <p className="mt-1 text-sm text-slate-600">
-            Looking for a specific OEM power tool not listed here? Contact our
-            engineering team for ODM sourcing and tooling options.
+          <p className="mt-1.5 text-sm text-slate-600">
+            Try clearing your search keyword or switching back to All
+            categories, or contact our team for custom ODM models.
           </p>
-          <div className="mt-5 flex justify-center gap-3">
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
             <button
               type="button"
               onClick={() => {
                 setActiveCategory("All");
                 setSearchQuery("");
               }}
-              className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+              className="rounded-md bg-kyie-blue px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-kyie-blue-dark transition-colors"
             >
-              Show All 25 Models
+              Reset Filters
             </button>
             <Link
               href="/contact/"
-              className="rounded-md bg-kyie-red px-4 py-2 text-sm font-bold text-white hover:bg-kyie-red-dark"
+              className="rounded-md bg-kyie-red px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-kyie-red-dark transition-colors"
             >
               Send Custom ODM Inquiry
             </Link>

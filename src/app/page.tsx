@@ -20,13 +20,25 @@ import {
   FEATURED_PRODUCTS,
   CATALOG_OVERVIEW_GROUPS,
 } from "@/data/products";
-import { CORE_METRICS, SITE_CONFIG } from "@/data/site";
+import { CORE_METRICS, SITE_CONFIG, SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
   title:
     "KYIE Power Tools | Factory Direct OEM/ODM Power Tools for European & Global Markets",
   description:
     "Reliable Chinese OEM/ODM power tool manufacturer (Yongkang Kangye / Zhejiang Relentless Sea Tool). GS/CE/EMC certified angle grinders, drywall sanders, 3-in-1 sanders, oscillating tools & 20V lawn mowers. MOQ 500 pcs, FOB Ningbo Port.",
+  alternates: {
+    canonical: `${SITE_URL}/`,
+  },
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL}/`,
+    title:
+      "KYIE Power Tools | Factory Direct OEM/ODM Power Tools for European & Global Markets",
+    description:
+      "Reliable Chinese OEM/ODM power tool manufacturer (Yongkang Kangye / Zhejiang Relentless Sea Tool). GS/CE/EMC certified angle grinders, drywall sanders, 3-in-1 sanders, oscillating tools & 20V lawn mowers. MOQ 500 pcs, FOB Ningbo Port.",
+    images: ["/images/AG12582.jpg"],
+  },
 };
 
 export default function HomePage() {

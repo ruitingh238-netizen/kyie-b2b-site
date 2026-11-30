@@ -35,6 +35,7 @@ export interface SubmitWeb3FormsPayload {
   email: string;
   targetMarket: string;
   productsList: string;
+  containerEstimate?: string;
   message?: string;
   botcheck?: boolean;
 }
@@ -57,6 +58,9 @@ export async function submitWeb3FormsRfq(
     replyto: payload.email.trim(),
     target_market: payload.targetMarket,
     products_list: payload.productsList,
+    ...(payload.containerEstimate
+      ? { container_estimate: payload.containerEstimate }
+      : {}),
     message: payload.message?.trim() || "(No additional message)",
     botcheck: Boolean(payload.botcheck),
   };

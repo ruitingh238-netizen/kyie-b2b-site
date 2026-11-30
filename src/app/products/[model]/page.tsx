@@ -14,7 +14,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { ALL_PRODUCTS, getProductByModel } from "@/data/products";
-import { SITE_CONFIG, getWhatsAppUrl } from "@/data/site";
+import { SITE_CONFIG, SITE_URL, getWhatsAppUrl } from "@/data/site";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductImage } from "@/components/ProductImage";
 import { AddToQuoteButton } from "@/components/AddToQuoteButton";
@@ -38,10 +38,17 @@ export async function generateMetadata({
     };
   }
 
+  const pageUrl = `${SITE_URL}/products/${product.model}/`;
+
   return {
     title: product.seoTitle,
     description: product.seoDescription,
+    alternates: {
+      canonical: pageUrl,
+    },
     openGraph: {
+      type: "website",
+      url: pageUrl,
       title: product.seoTitle,
       description: product.seoDescription,
       images: [product.image],

@@ -41,6 +41,11 @@ export interface Product {
   packingSize: string;
   packingQty: string;
   netGrossWeight: string;
+  cartonLengthCm: number;
+  cartonWidthCm: number;
+  cartonHeightCm: number;
+  pcsPerCarton: number;
+  grossWeightKg: number;
   summary: string;
   keyFeatures: string[];
   includedAccessories: string[];
@@ -73,6 +78,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "41 × 28 × 26 cm",
     packingQty: "4 pcs / carton",
     netGrossWeight: "9.5 / 10.5 kg",
+    cartonLengthCm: 41,
+    cartonWidthCm: 28,
+    cartonHeightCm: 26,
+    pcsPerCarton: 4,
+    grossWeightKg: 10.5,
     summary:
       "Heavy-duty 125mm corded angle grinder featuring variable speed control, quick spindle lock, and ergonomic non-slip soft-grip body — engineered for European DIY chains and metalworking distributors.",
     keyFeatures: [
@@ -115,6 +125,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "44 × 32 × 34.5 cm",
     packingQty: "8 pcs / carton",
     netGrossWeight: "12 / 13 kg",
+    cartonLengthCm: 44,
+    cartonWidthCm: 32,
+    cartonHeightCm: 34.5,
+    pcsPerCarton: 8,
+    grossWeightKg: 13,
     summary:
       "Versatile 3-in-1 universal sander combining delta, round, and rectangular hook-and-loop base plates with integrated dust box and variable speed — a top seller for European DIY retail promotions.",
     keyFeatures: [
@@ -163,6 +178,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "30 × 22 × 26 cm",
     packingQty: "6 pcs / carton",
     netGrossWeight: "8 / 9 kg",
+    cartonLengthCm: 30,
+    cartonWidthCm: 22,
+    cartonHeightCm: 26,
+    pcsPerCarton: 6,
+    grossWeightKg: 9,
     summary:
       "Compact 250W oscillating multi-tool delivering 22,000 opm for flush cutting, scraping, and detail sanding across wood, metal, and masonry — complete with a 5-piece starter accessory set.",
     keyFeatures: [
@@ -209,6 +229,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "62.5 × 27 × 24 cm",
     packingQty: "1 pc / carton",
     netGrossWeight: "5.5 / 6 kg",
+    cartonLengthCm: 62.5,
+    cartonWidthCm: 27,
+    cartonHeightCm: 24,
+    pcsPerCarton: 1,
+    grossWeightKg: 6,
     summary:
       "Professional 710W variable-speed long-reach drywall sander with integrated LED work light, removable edge-sanding segment, and 4m vacuum extraction hose for dust-controlled plasterboard finishing.",
     keyFeatures: [
@@ -255,6 +280,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "63 × 37 × 29 cm",
     packingQty: "1 pc / carton",
     netGrossWeight: "10 / 11 kg",
+    cartonLengthCm: 63,
+    cartonWidthCm: 37,
+    cartonHeightCm: 29,
+    pcsPerCarton: 1,
+    grossWeightKg: 11,
     summary:
       "Lightweight 20V cordless 33 cm rotary lawn mower featuring 2-in-1 collection and mulching capability, 5-level central cutting height adjustment, and a compact 3-position folding handle for European garden retail.",
     keyFeatures: [
@@ -303,6 +333,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "40 × 27.5 × 24.5 cm",
     packingQty: "6 pcs / carton",
     netGrossWeight: "8.5 / 9.5 kg",
+    cartonLengthCm: 40,
+    cartonWidthCm: 27.5,
+    cartonHeightCm: 24.5,
+    pcsPerCarton: 6,
+    grossWeightKg: 9.5,
     summary:
       "Compact 500W 13mm corded impact drill with variable speed, forward/reverse selector, and non-slip soft-grip housing — suited for masonry, stone, metal, and wood DIY programs.",
     keyFeatures: [
@@ -348,6 +383,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "41 × 28 × 25 cm",
     packingQty: "6 pcs / carton",
     netGrossWeight: "9 / 10 kg",
+    cartonLengthCm: 41,
+    cartonWidthCm: 28,
+    cartonHeightCm: 25,
+    pcsPerCarton: 6,
+    grossWeightKg: 10,
     summary:
       "GS/CE/EMC certified 750W high-torque 13mm impact drill built for European DIY chains and hardware wholesalers, featuring variable speed, forward/reverse control, and ergonomic soft-grip.",
     keyFeatures: [
@@ -393,6 +433,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "30 × 27 × 45.5 cm",
     packingQty: "8 pcs / carton",
     netGrossWeight: "12 / 13 kg",
+    cartonLengthCm: 30,
+    cartonWidthCm: 27,
+    cartonHeightCm: 45.5,
+    pcsPerCarton: 8,
+    grossWeightKg: 13,
     summary:
       "Corded 300W 2-speed electric drill & screwdriver delivering up to 40 Nm torque with quick tool-free switching between drilling and screwing — an economical cordless alternative for EU retail.",
     keyFeatures: [
@@ -440,6 +485,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "35.5 × 26 × 21.5 cm",
     packingQty: "6 pcs / carton",
     netGrossWeight: "8.5 / 9.5 kg",
+    cartonLengthCm: 35.5,
+    cartonWidthCm: 26,
+    cartonHeightCm: 21.5,
+    pcsPerCarton: 6,
+    grossWeightKg: 9.5,
     summary:
       "Compact 600W 115mm promotional angle grinder compatible with 115/125mm wheels, featuring spindle lock, lock-on switch, and ergonomic slim soft-grip barrel.",
     keyFeatures: [
@@ -484,6 +534,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "54 × 17 × 25 cm",
     packingQty: "2 pcs / carton",
     netGrossWeight: "10 / 11 kg",
+    cartonLengthCm: 54,
+    cartonWidthCm: 17,
+    cartonHeightCm: 25,
+    pcsPerCarton: 2,
+    grossWeightKg: 11,
     summary:
       "Industrial 2000W 230mm angle grinder with die-cast aluminum gear housing, 3-position rotatable main handle, and tool-free safety guard adjustment for heavy masonry and steel cutting.",
     keyFeatures: [
@@ -526,6 +581,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "44 × 23 × 21 cm",
     packingQty: "6 pcs / carton",
     netGrossWeight: "7.5 / 8.5 kg",
+    cartonLengthCm: 44,
+    cartonWidthCm: 23,
+    cartonHeightCm: 21,
+    pcsPerCarton: 6,
+    grossWeightKg: 8.5,
     summary:
       "Compact 350W corded jig saw with 55mm wood cutting capacity, electronic variable speed, quick-exchange blade chuck, and 45° bevel base for curved and miter cuts.",
     keyFeatures: [
@@ -571,6 +631,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "28.5 × 30.5 × 42 cm",
     packingQty: "1 pc / carton",
     netGrossWeight: "12 / 13 kg",
+    cartonLengthCm: 28.5,
+    cartonWidthCm: 30.5,
+    cartonHeightCm: 42,
+    pcsPerCarton: 1,
+    grossWeightKg: 13,
     summary:
       "Dual-mode 1100W portable metal band saw (stationary bench base or hand-guided operation) with 127×127mm cutting capacity, variable speed, and integrated LED work light.",
     keyFeatures: [
@@ -612,6 +677,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "52 × 25.5 × 20 cm",
     packingQty: "4 pcs / carton",
     netGrossWeight: "6 / 6.5 kg",
+    cartonLengthCm: 52,
+    cartonWidthCm: 25.5,
+    cartonHeightCm: 20,
+    pcsPerCarton: 4,
+    grossWeightKg: 6.5,
     summary:
       "Precision 550W 85mm mini circular saw with adjustable cutting depth (up to 26mm), 45° bevel capability, integrated 32mm dust port, and 85mm TCT blade for laminate, wood, and sheet cutting.",
     keyFeatures: [
@@ -660,6 +730,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "54 × 27 × 40 cm",
     packingQty: "8 pcs / carton",
     netGrossWeight: "10 / 11 kg",
+    cartonLengthCm: 54,
+    cartonWidthCm: 27,
+    cartonHeightCm: 40,
+    pcsPerCarton: 8,
+    grossWeightKg: 11,
     summary:
       "High-speed 200W 14,000 rpm detail power sander combining square (112×112mm) and triangular (93×93×92mm) sanding pad geometry with integrated dust box and external vacuum port.",
     keyFeatures: [
@@ -708,6 +783,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "54 × 32 × 33.5 cm",
     packingQty: "8 pcs / carton",
     netGrossWeight: "12 / 13 kg",
+    cartonLengthCm: 54,
+    cartonWidthCm: 32,
+    cartonHeightCm: 33.5,
+    pcsPerCarton: 8,
+    grossWeightKg: 13,
     summary:
       "Variable-speed 270W 125mm random orbital sander with hook-and-loop base, integrated dust box, external extraction port, and ergonomic soft-grip palm housing.",
     keyFeatures: [
@@ -753,6 +833,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "44 × 32 × 34.5 cm",
     packingQty: "8 pcs / carton",
     netGrossWeight: "12 / 13 kg",
+    cartonLengthCm: 44,
+    cartonWidthCm: 32,
+    cartonHeightCm: 34.5,
+    pcsPerCarton: 8,
+    grossWeightKg: 13,
     summary:
       "270W variable-speed rectangular sheet sander (92×182mm base) featuring hook-and-loop fastening, removable dust box, and external extraction port for flat timber and furniture prep.",
     keyFeatures: [
@@ -798,6 +883,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "34.5 × 19 × 29 cm",
     packingQty: "6 pcs / carton",
     netGrossWeight: "5.5 / 6.5 kg",
+    cartonLengthCm: 34.5,
+    cartonWidthCm: 19,
+    cartonHeightCm: 29,
+    pcsPerCarton: 6,
+    grossWeightKg: 6.5,
     summary:
       "Entry-level 140W delta palm sander (100×140mm) with hook-and-loop base, integrated extraction dust bag, and lightweight soft-grip shell — ideal for promotional European DIY packs.",
     keyFeatures: [
@@ -839,6 +929,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "33.5 × 25 × 30.5 cm",
     packingQty: "6 pcs / carton",
     netGrossWeight: "7 / 8 kg",
+    cartonLengthCm: 33.5,
+    cartonWidthCm: 25,
+    cartonHeightCm: 30.5,
+    pcsPerCarton: 6,
+    grossWeightKg: 8,
     summary:
       "Upgraded 160W 13,000 rpm delta palm sander (100×140mm) featuring a rigid removable dust collection box plus external vacuum port for cleaner indoor woodworking.",
     keyFeatures: [
@@ -883,6 +978,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "41 × 35 × 22 cm",
     packingQty: "6 pcs / carton",
     netGrossWeight: "11.2 / 11.7 kg",
+    cartonLengthCm: 41,
+    cartonWidthCm: 35,
+    cartonHeightCm: 22,
+    pcsPerCarton: 6,
+    grossWeightKg: 11.7,
     summary:
       "Dedicated 800W 75mm automotive spot repair rotary polisher with 6-speed control, automatic power boost, and rubberized gear housing to safeguard vehicle paintwork.",
     keyFeatures: [
@@ -931,6 +1031,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "40 × 23 × 40 cm",
     packingQty: "2 pcs / carton",
     netGrossWeight: "9 / 10 kg",
+    cartonLengthCm: 40,
+    cartonWidthCm: 23,
+    cartonHeightCm: 40,
+    pcsPerCarton: 2,
+    grossWeightKg: 10,
     summary:
       "Heavy-duty 1050W 180mm variable-speed wall and floor renovation sander with removable edge-sanding hood, dual interchangeable attachments (carbide cup disc & sanding plate), and 25L dust bag.",
     keyFeatures: [
@@ -979,6 +1084,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "62.5 × 27 × 24 cm",
     packingQty: "1 pc / carton",
     netGrossWeight: "5.5 / 6 kg",
+    cartonLengthCm: 62.5,
+    cartonWidthCm: 27,
+    cartonHeightCm: 24,
+    pcsPerCarton: 1,
+    grossWeightKg: 6,
     summary:
       "Telescopic 710W drywall and ceiling sander extending up to 170 cm with built-in 360° LED ring light, articulating sanding head, and dual round/triangular disc compatibility.",
     keyFeatures: [
@@ -1032,6 +1142,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "34 × 26.5 × 32.5 cm",
     packingQty: "4 pcs / carton",
     netGrossWeight: "9 / 10 kg",
+    cartonLengthCm: 34,
+    cartonWidthCm: 26.5,
+    cartonHeightCm: 32.5,
+    pcsPerCarton: 4,
+    grossWeightKg: 10,
     summary:
       "Variable-speed 120W dual-wheel 75mm mini bench grinder with 1m flexible drive shaft and a comprehensive 103-piece accessory set in a wooden case — a proven European workshop bestseller.",
     keyFeatures: [
@@ -1084,6 +1199,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "34 × 30 × 23 cm",
     packingQty: "4 pcs / carton",
     netGrossWeight: "8 / 8.5 kg",
+    cartonLengthCm: 34,
+    cartonWidthCm: 30,
+    cartonHeightCm: 23,
+    pcsPerCarton: 4,
+    grossWeightKg: 8.5,
     summary:
       "High-RPM 160W rotary multi grinder (10,000–40,000 rpm) complete with flexible drive shaft, extendable clamping bench stand, routing base, LED attachment, and 42-piece accessory box.",
     keyFeatures: [
@@ -1134,6 +1254,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "57 × 36 × 39 cm",
     packingQty: "2 pcs / carton",
     netGrossWeight: "13 / 14 kg",
+    cartonLengthCm: 57,
+    cartonWidthCm: 36,
+    cartonHeightCm: 39,
+    pcsPerCarton: 2,
+    grossWeightKg: 14,
     summary:
       "Heavy-duty 1800W counter-rotating twin paddle mixer rated for up to 90 L mixing batches with 2-speed electronic control and quick-release paddle holders for mortar, plaster, and tile adhesive.",
     keyFeatures: [
@@ -1175,6 +1300,11 @@ export const ALL_PRODUCTS: Product[] = [
     packingSize: "38 × 36 × 24.5 cm",
     packingQty: "2 pcs / carton",
     netGrossWeight: "9 / 10 kg",
+    cartonLengthCm: 38,
+    cartonWidthCm: 36,
+    cartonHeightCm: 24.5,
+    pcsPerCarton: 2,
+    grossWeightKg: 10,
     summary:
       "Versatile 1600W paint and mortar paddle mixer featuring 6-level electronic speed control, robust M14 threaded Ø 138mm paddle connection, ergonomic dual handles, and lock-on switch.",
     keyFeatures: [
