@@ -208,6 +208,42 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 2.5. GLOBAL RETAIL PARTNERS */}
+      <section
+        aria-labelledby="global-partners-heading"
+        className="border-b border-slate-200 bg-white py-12 sm:py-14"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-kyie-red">
+                <span className="h-2 w-2 rounded-sm bg-kyie-red" />
+                Trusted by Major European &amp; Global Retailers
+              </span>
+              <h2
+                id="global-partners-heading"
+                className="mt-1.5 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl"
+              >
+                Global Retail Partners
+              </h2>
+            </div>
+            <p className="max-w-md text-xs leading-relaxed text-slate-600 sm:text-right sm:text-sm">
+              Supplying OEM/ODM power tools to leading supermarkets, DIY chains,
+              and hardware distributors worldwide.
+            </p>
+          </div>
+
+          <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card">
+            <img
+              src="/images/factory/partners-banner.jpg"
+              alt="KYIE Global Retail Partners — Carrefour, Walmart, Lidl, Aldi Süd, OBI, Tesco, Auchan, Metro, Scheppach"
+              loading="lazy"
+              className="block h-auto w-full"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* 3. TOP 5 FEATURED PRODUCTS */}
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
