@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title:
     "OEM Power Tools Catalog | Drywall Sanders, Grinders, Multi-Tools & Drills | KYIE",
   description:
-    "Browse 25 GS/CE/EMC certified OEM/ODM power tools from KYIE (Yongkang Kangye): drywall sanders, 3-in-1 sanders, angle grinders, oscillating tools, 20V lawn mowers, drills & mixers. MOQ 500 pcs.",
+    "Browse 33 GS/CE/EMC & cETLus certified OEM/ODM power tools from KYIE (Yongkang Kangye): electric drills, impact drills, drywall sanders, 3-in-1 sanders, angle grinders, oscillating tools, 20V lawn mowers & mixers. MOQ 500 pcs.",
   alternates: {
     canonical: `${SITE_URL}/products/`,
   },
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title:
       "OEM Power Tools Catalog | Drywall Sanders, Grinders, Multi-Tools & Drills | KYIE",
     description:
-      "Browse 25 GS/CE/EMC certified OEM/ODM power tools from KYIE (Yongkang Kangye): drywall sanders, 3-in-1 sanders, angle grinders, oscillating tools, 20V lawn mowers, drills & mixers. MOQ 500 pcs.",
+      "Browse 33 GS/CE/EMC & cETLus certified OEM/ODM power tools from KYIE (Yongkang Kangye): electric drills, impact drills, drywall sanders, 3-in-1 sanders, angle grinders, oscillating tools, 20V lawn mowers & mixers. MOQ 500 pcs.",
   },
 };
 
@@ -37,9 +37,9 @@ export default function ProductsPage() {
             </h1>
             <p className="mt-2.5 max-w-3xl text-sm text-blue-100 sm:text-base">
               Engineered for European supermarkets, DIY chain stores, and
-              regional distributors. Filter across 7 core categories, review
-              detailed GS/CE/EMC technical datasheets for all 25 models, and
-              request factory-direct FOB Ningbo pricing.
+              regional distributors. Filter across 8 core categories, review
+              detailed GS/CE/EMC &amp; cETLus technical datasheets for all 33
+              models, and request factory-direct FOB Ningbo pricing.
             </p>
           </div>
         </div>

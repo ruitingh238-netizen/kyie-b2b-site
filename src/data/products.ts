@@ -1,6 +1,7 @@
 export type ProductCategory =
   | "All"
-  | "Drills"
+  | "Electric Drills"
+  | "Impact Drills"
   | "Grinding & Cutting Tools"
   | "Sanders & Polishers"
   | "Drywall & Wall Sanders"
@@ -12,7 +13,8 @@ export type NonAllCategory = Exclude<ProductCategory, "All">;
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
   "All",
-  "Drills",
+  "Electric Drills",
+  "Impact Drills",
   "Grinding & Cutting Tools",
   "Sanders & Polishers",
   "Drywall & Wall Sanders",
@@ -49,6 +51,7 @@ export interface Product {
   summary: string;
   keyFeatures: string[];
   includedAccessories: string[];
+  oemOptions?: string[];
   specs: SpecRow[];
   seoTitle: string;
   seoDescription: string;
@@ -314,15 +317,547 @@ export const ALL_PRODUCTS: Product[] = [
   },
 
   // ==========================================
-  // ADDITIONAL 20 OEM MODELS (more_products.txt)
+  // DRILLS & ADDITIONAL OEM MODELS
   // ==========================================
 
-  // --- CATEGORY: Drills (3 models) ---
+  // --- CATEGORY: Electric Drills (4 models) ---
+  {
+    model: "ED1021",
+    name: "280W Compact Electric Drill / Screwdriver",
+    shortName: "280W Electric Drill",
+    category: "Electric Drills",
+    isFeatured: false,
+    image: "/images/ED1021.jpg",
+    powerHighlight: "280 W",
+    voltageHighlight: "230–240V~ / 110V~",
+    speedHighlight: "0–850 r/min",
+    certifications: ["GS", "CE", "EMC", "FFU GOOD"],
+    packingSize: "37 × 25.5 × 48 cm",
+    packingQty: "10 pcs / carton",
+    netGrossWeight: "13 / 15 kg",
+    cartonLengthCm: 37,
+    cartonWidthCm: 25.5,
+    cartonHeightCm: 48,
+    pcsPerCarton: 10,
+    grossWeightKg: 15,
+    summary:
+      "Compact 280W corded electric drill & screwdriver featuring a 10mm keyless chuck with torque adjustment ring, 0–850 r/min variable speed control, and FFU GOOD retail-ready performance.",
+    keyFeatures: [
+      "10 mm keyless chuck with multi-stage torque adjustment clutch ring",
+      "Variable speed trigger (0–850 r/min) for controlled screwdriving and wood/metal drilling",
+      "Compact lightweight ergonomic body ideal for household DIY and assembly tasks",
+      "High-efficiency 10 pcs/carton export packing (0.0453 CBM/ctn) for container optimization",
+      "GS, CE, EMC, and FFU GOOD verified for European retail chain programs",
+    ],
+    includedAccessories: ["1 × Integrated Torque Adjustment Ring", "1 × User Manual"],
+    oemOptions: [
+      "Custom Pantone housing injection colors",
+      "KYIE or private-label rating plate & logo printing",
+      "EU VDE, UK BS, or US UL plug & cord options",
+      "Custom retail color box packaging",
+    ],
+    specs: [
+      { label: "Model Number", value: "ED1021" },
+      { label: "Product Category", value: "Electric Drills" },
+      { label: "Compliance & Badges", value: "GS, CE, EMC, FFU GOOD" },
+      { label: "Rated Voltage / Frequency", value: "230–240V~ / 110V~, 50/60 Hz" },
+      { label: "Input Power", value: "280 W" },
+      { label: "No-Load Speed", value: "0–850 r/min" },
+      {
+        label: "Chuck Size",
+        value: "10 mm (Keyless chuck with torque adjustment ring)",
+      },
+      {
+        label: "Packing Size & Qty",
+        value: "37 × 25.5 × 48 cm / 10 pcs (0.0453 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "13 / 15 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "ED1021 280W Compact Electric Drill / Screwdriver (10mm) — GS/CE OEM | KYIE",
+    seoDescription:
+      "Factory direct 280W 10mm keyless electric drill & screwdriver Mod. ED1021. GS, CE, EMC, FFU GOOD certified, 10 pcs/carton (0.0453 CBM/ctn), MOQ 500 pcs.",
+  },
+  {
+    model: "ED1331",
+    name: "500W Variable Speed Electric Drill",
+    shortName: "500W Electric Drill",
+    category: "Electric Drills",
+    isFeatured: false,
+    image: "/images/ED1331.jpg",
+    powerHighlight: "500 W",
+    voltageHighlight: "230–240V~ / 110V~",
+    speedHighlight: "0–3,000 r/min",
+    certifications: ["GS", "CE", "EMC", "FFU GOOD"],
+    packingSize: "36 × 26 × 45 cm",
+    packingQty: "10 pcs / carton",
+    netGrossWeight: "15 / 16 kg",
+    cartonLengthCm: 36,
+    cartonWidthCm: 26,
+    cartonHeightCm: 45,
+    pcsPerCarton: 10,
+    grossWeightKg: 16,
+    summary:
+      "Reliable 500W corded variable-speed electric drill equipped with a heavy-duty 13mm keyed metal chuck and high-speed 0–3,000 r/min drive for wood, steel, and general workshop drilling.",
+    keyFeatures: [
+      "Durable 13 mm keyed metal chuck for secure high-torque bit clamping",
+      "Variable speed reversible switch (0–3,000 r/min) with lock-on button",
+      "GS, CE, EMC, and FFU GOOD tested for European supermarket quality benchmarks",
+      "Compact 10 pcs/carton packaging (0.0421 CBM/ctn) lowers per-unit freight",
+      "Balanced pistol-grip chassis for comfortable single-hand or two-hand drilling",
+    ],
+    includedAccessories: ["1 × Chuck Key", "1 × User Manual"],
+    oemOptions: [
+      "Optional soft-grip handle (with or without black soft-grip rubber)",
+      "Variable speed reversible switch configuration",
+      "Custom Pantone housing color & private-label color box",
+    ],
+    specs: [
+      { label: "Model Number", value: "ED1331" },
+      { label: "Product Category", value: "Electric Drills" },
+      { label: "Compliance & Badges", value: "GS, CE, EMC, FFU GOOD" },
+      { label: "Rated Voltage / Frequency", value: "230–240V~ / 110V~, 50/60 Hz" },
+      { label: "Input Power", value: "500 W" },
+      { label: "No-Load Speed", value: "0–3,000 r/min" },
+      { label: "Chuck Size", value: "13 mm (Keyed metal chuck)" },
+      {
+        label: "Packing Size & Qty",
+        value: "36 × 26 × 45 cm / 10 pcs (0.0421 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "15 / 16 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "ED1331 500W Variable Speed Electric Drill (13mm Metal Chuck) — GS/CE | KYIE",
+    seoDescription:
+      "OEM 500W variable speed electric drill Mod. ED1331 with 13mm keyed metal chuck, 0-3000 r/min. GS, CE, EMC, FFU GOOD certified, 10 pcs/carton.",
+  },
+  {
+    model: "ED1341",
+    name: "500W Electric Drill (North America cETLus & Global Markets)",
+    shortName: "500W Electric Drill (cETLus)",
+    category: "Electric Drills",
+    isFeatured: false,
+    image: "/images/ED1341.jpg",
+    powerHighlight: "500 W",
+    voltageHighlight: "120V~ 60Hz / 230V~",
+    speedHighlight: "0–280 r/min",
+    certifications: ["cETLus (Intertek)", "CE", "EMC"],
+    packingSize: "56 × 28 × 23 cm",
+    packingQty: "8 pcs / carton",
+    netGrossWeight: "12 / 14 kg",
+    cartonLengthCm: 56,
+    cartonWidthCm: 28,
+    cartonHeightCm: 23,
+    pcsPerCarton: 8,
+    grossWeightKg: 14,
+    summary:
+      "High-torque 500W electric drill engineered with Intertek cETLus certification (120V~ 60Hz, 4.2A) for North American retail alongside CE/EMC 230–240V configurations for global distributors.",
+    keyFeatures: [
+      "Intertek cETLus certified configuration available for US & Canada (120V~ 60Hz, 4.2A)",
+      "Low-speed high-torque 0–280 r/min gearing suited for heavy drilling & mixing tasks",
+      "13 mm chuck platform with 3/8\" or 1/2\" chuck options for 120V North American specs",
+      "Dual-region compliance coverage across cETLus, CE, and EMC markets",
+      "Export carton 56 × 28 × 23 cm / 8 pcs (0.0361 CBM/ctn)",
+    ],
+    includedAccessories: ["1 × Chuck Key", "1 × User Manual"],
+    oemOptions: [
+      "Intertek cETLus certified configuration for US/Canada (120V~ 60Hz, 4.2A)",
+      "3/8\" or 1/2\" chuck options for 120V cETLus market",
+      "Private-label OEM branding, housing color & multilingual retail box",
+    ],
+    specs: [
+      { label: "Model Number", value: "ED1341" },
+      { label: "Product Category", value: "Electric Drills" },
+      { label: "Compliance & Badges", value: "cETLus (Intertek), CE, EMC" },
+      {
+        label: "Rated Voltage / Frequency",
+        value: "230–240V~ / 110V~ (120V~ 60Hz, 4.2A cETLus version)",
+      },
+      { label: "Input Power", value: "500 W" },
+      { label: "No-Load Speed", value: "0–280 r/min" },
+      {
+        label: "Chuck Size",
+        value: '13 mm (3/8" or 1/2" chuck option for 120V cETLus)',
+      },
+      {
+        label: "Packing Size & Qty",
+        value: "56 × 28 × 23 cm / 8 pcs (0.0361 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "12 / 14 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "ED1341 500W Electric Drill (Intertek cETLus 120V & CE/EMC) — OEM | KYIE",
+    seoDescription:
+      "North America cETLus (120V 60Hz 4.2A) & CE/EMC 500W electric drill Mod. ED1341. 3/8\" or 1/2\" chuck options, 8 pcs/carton (0.0361 CBM/ctn).",
+  },
+  {
+    model: "ED1081",
+    name: "300W 2-Speed Electric Drill (40 Nm)",
+    shortName: "2-Speed Electric Drill",
+    category: "Electric Drills",
+    isFeatured: false,
+    image: "/images/ED1081.jpg",
+    powerHighlight: "300 W / 40 Nm",
+    voltageHighlight: "230–240V / 110V~",
+    speedHighlight: "0–400 / 0–1,600 rpm",
+    certifications: ["CE"],
+    certificateNo: "J1Z-DH81-10",
+    packingSize: "30 × 27 × 45.5 cm",
+    packingQty: "8 pcs / carton",
+    netGrossWeight: "12 / 13 kg",
+    cartonLengthCm: 30,
+    cartonWidthCm: 27,
+    cartonHeightCm: 45.5,
+    pcsPerCarton: 8,
+    grossWeightKg: 13,
+    summary:
+      "Corded 300W 2-speed electric drill & screwdriver delivering up to 40 Nm torque with quick tool-free switching between drilling and screwing — an economical cordless alternative for EU retail.",
+    keyFeatures: [
+      "Mechanical 2-speed gearbox (0–400 rpm / 0–1,600 rpm) with variable speed trigger",
+      "High 40 Nm max torque for effortless driving and wood/metal drilling",
+      "Quick tool-free switch between drilling and screwdriving modes",
+      "10 mm chuck in a compact, balanced non-slip soft-grip housing",
+      "High-density 8 pcs/carton export packing for container efficiency",
+    ],
+    includedAccessories: ["2 × Drilling Bits"],
+    specs: [
+      { label: "Model Number", value: "ED1081" },
+      { label: "Product Category", value: "Electric Drills" },
+      { label: "Certificate No.", value: "J1Z-DH81-10 (CE)" },
+      { label: "Rated Voltage / Frequency", value: "230–240V / 110V~, 50/60Hz" },
+      { label: "Input Power", value: "300 W" },
+      { label: "Max. Torque", value: "40 Nm" },
+      {
+        label: "No Load Speed",
+        value: "0–400 rpm / 0–1,600 rpm (2-Speed Gearbox)",
+      },
+      { label: "Chuck Size", value: "10 mm" },
+      { label: "Packing Size & Qty", value: "30 × 27 × 45.5 cm / 8 pcs" },
+      { label: "N.W. / G.W.", value: "12 / 13 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle: "ED1081 300W 2-Speed Corded Electric Drill (40 Nm) — CE OEM | KYIE",
+    seoDescription:
+      "OEM 300W 2-speed electric drill screwdriver Mod. ED1081 with 40 Nm torque and 10mm chuck. CE certified (J1Z-DH81-10), 8 pcs/carton.",
+  },
+
+  // --- CATEGORY: Impact Drills (7 models) ---
+  {
+    model: "ID1321",
+    name: "500W Impact Drill (FFU GOOD)",
+    shortName: "500W Impact Drill",
+    category: "Impact Drills",
+    isFeatured: false,
+    image: "/images/ID1321.jpg",
+    powerHighlight: "500 W",
+    voltageHighlight: "230–240V~ / 110V~",
+    speedHighlight: "0–3,000 r/min",
+    certifications: ["GS", "CE", "EMC", "FFU GOOD"],
+    packingSize: "42 × 28 × 49 cm",
+    packingQty: "10 pcs / carton",
+    netGrossWeight: "17 / 18 kg",
+    cartonLengthCm: 42,
+    cartonWidthCm: 28,
+    cartonHeightCm: 49,
+    pcsPerCarton: 10,
+    grossWeightKg: 18,
+    summary:
+      "FFU GOOD rated 500W 13mm impact drill featuring dual hammer/rotation selector, 0–3,000 r/min variable speed, and multiple OEM grip finishes for European DIY chain programs.",
+    keyFeatures: [
+      "500W motor running 0–3,000 r/min with hammer & rotary mode selector",
+      "13 mm heavy-duty chuck suited for masonry, steel, and timber drilling",
+      "Includes 360° auxiliary side handle and precision depth gauge",
+      "GS, CE, EMC, and FFU GOOD verified for European retail compliance",
+      "10 pcs/carton export packing (0.0576 CBM/ctn)",
+    ],
+    includedAccessories: [
+      "1 × Auxiliary Side Handle",
+      "1 × Depth Gauge",
+      "1 × Chuck Key",
+    ],
+    oemOptions: [
+      "Black & Silver soft-grip housing finish",
+      "All-Black soft-grip rubber finish",
+      "Standard molded grip without soft rubber (cost-optimized promo tier)",
+    ],
+    specs: [
+      { label: "Model Number", value: "ID1321" },
+      { label: "Product Category", value: "Impact Drills" },
+      { label: "Compliance & Badges", value: "GS, CE, EMC, FFU GOOD" },
+      { label: "Rated Voltage / Frequency", value: "230–240V~ / 110V~, 50/60 Hz" },
+      { label: "Input Power", value: "500 W" },
+      { label: "No-Load Speed", value: "0–3,000 r/min" },
+      {
+        label: "Chuck Size",
+        value: "13 mm (Includes auxiliary side handle & depth gauge)",
+      },
+      {
+        label: "Packing Size & Qty",
+        value: "42 × 28 × 49 cm / 10 pcs (0.0576 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "17 / 18 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "ID1321 500W Impact Drill (13mm, FFU GOOD) — GS/CE/EMC OEM | KYIE",
+    seoDescription:
+      "OEM 500W 13mm impact drill Mod. ID1321 with GS, CE, EMC & FFU GOOD compliance. Multiple soft-grip housing finishes, 10 pcs/carton (0.0576 CBM/ctn).",
+  },
+  {
+    model: "ID1331",
+    name: "500W Multi-Option Impact Drill",
+    shortName: "500W Multi-Option Impact Drill",
+    category: "Impact Drills",
+    isFeatured: false,
+    image: "/images/ID1331.jpg",
+    powerHighlight: "500 W",
+    voltageHighlight: "230–240V~ / 110V~",
+    speedHighlight: "0–3,100 r/min",
+    certifications: ["GS", "CE", "EMC"],
+    packingSize: "35 × 26.5 × 45 cm",
+    packingQty: "10 pcs / carton",
+    netGrossWeight: "16 / 17 kg",
+    cartonLengthCm: 35,
+    cartonWidthCm: 26.5,
+    cartonHeightCm: 45,
+    pcsPerCarton: 10,
+    grossWeightKg: 17,
+    summary:
+      "Configurable 500W 13mm impact drill platform offering three switch tiers (variable-speed reversible, two-speed, or single-speed) and optional black soft-grip to hit exact wholesale price points.",
+    keyFeatures: [
+      "Flexible 500W platform reaching up to 0–3,100 r/min in variable-speed build",
+      "13 mm chuck with included auxiliary side handle and depth gauge",
+      "Compact 35 × 26.5 × 45 cm carton for 10 pcs (0.0417 CBM/ctn)",
+      "GS, CE, and EMC certified for European hardware distribution",
+      "Modular switch and grip options streamline multi-tier SKU sourcing",
+    ],
+    includedAccessories: [
+      "1 × Auxiliary Side Handle",
+      "1 × Depth Gauge",
+      "1 × Chuck Key",
+    ],
+    oemOptions: [
+      "Switch option 1: Variable speed reversible (0–3,100 r/min)",
+      "Switch option 2: Two-speed control (2,300 / 3,100 r/min)",
+      "Switch option 3: Single-speed non-reversible (3,000 r/min)",
+      "Grip options: With or without black soft-grip rubber",
+    ],
+    specs: [
+      { label: "Model Number", value: "ID1331" },
+      { label: "Product Category", value: "Impact Drills" },
+      { label: "Compliance & Badges", value: "GS, CE, EMC" },
+      { label: "Rated Voltage / Frequency", value: "230–240V~ / 110V~, 50/60 Hz" },
+      { label: "Input Power", value: "500 W" },
+      { label: "No-Load Speed", value: "0–3,100 r/min" },
+      {
+        label: "Chuck Size",
+        value: "13 mm (Includes auxiliary side handle & depth gauge)",
+      },
+      {
+        label: "Packing Size & Qty",
+        value: "35 × 26.5 × 45 cm / 10 pcs (0.0417 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "16 / 17 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "ID1331 500W Multi-Option Impact Drill (13mm) — GS/CE/EMC OEM | KYIE",
+    seoDescription:
+      "Configurable 500W 13mm impact drill Mod. ID1331 with variable, 2-speed, or single-speed switch & soft-grip options. GS/CE/EMC certified, 10 pcs/carton.",
+  },
+  {
+    model: "ID1332",
+    name: "500W Heavy-Duty Housing Impact Drill",
+    shortName: "500W Heavy-Duty Impact Drill",
+    category: "Impact Drills",
+    isFeatured: false,
+    image: "/images/ID1332.jpg",
+    powerHighlight: "500 W",
+    voltageHighlight: "230–240V~ / 110V~",
+    speedHighlight: "0–3,000 r/min",
+    certifications: ["GS", "CE", "EMC"],
+    packingSize: "36 × 27 × 45 cm",
+    packingQty: "10 pcs / carton",
+    netGrossWeight: "17 / 18 kg",
+    cartonLengthCm: 36,
+    cartonWidthCm: 27,
+    cartonHeightCm: 45,
+    pcsPerCarton: 10,
+    grossWeightKg: 18,
+    summary:
+      "Reinforced heavy-duty housing 500W 13mm impact drill (Series ID1332 / ID1301) with configurable switch tiers and optional 100% Copper motor for demanding masonry and contractor use.",
+    keyFeatures: [
+      "Heavy-duty reinforced housing (Series ID1332 / ID1301) built for durability",
+      "13 mm chuck with auxiliary side handle & depth gauge included",
+      "0–3,000 r/min drilling & hammer action for concrete, brick, steel, and wood",
+      "GS, CE, and EMC certified for European market entry",
+      "Compact 10 pcs/carton packaging (0.0437 CBM/ctn)",
+    ],
+    includedAccessories: [
+      "1 × Auxiliary Side Handle",
+      "1 × Depth Gauge",
+      "1 × Chuck Key",
+    ],
+    oemOptions: [
+      "Switch option 1: Variable speed (0–3,000 r/min)",
+      "Switch option 2: Two-speed (2,200 / 3,000 r/min)",
+      "Switch option 3: Single-speed non-reversible (3,000 r/min)",
+      "Motor options: Standard CCA or 100% Copper Motor",
+    ],
+    specs: [
+      { label: "Model Number", value: "ID1332 (Series ID1332 / ID1301)" },
+      { label: "Product Category", value: "Impact Drills" },
+      { label: "Compliance & Badges", value: "GS, CE, EMC" },
+      { label: "Rated Voltage / Frequency", value: "230–240V~ / 110V~, 50/60 Hz" },
+      { label: "Input Power", value: "500 W" },
+      { label: "No-Load Speed", value: "0–3,000 r/min" },
+      {
+        label: "Chuck Size",
+        value: "13 mm (Includes auxiliary side handle & depth gauge)",
+      },
+      {
+        label: "Packing Size & Qty",
+        value: "36 × 27 × 45 cm / 10 pcs (0.0437 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "17 / 18 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "ID1332 500W Heavy-Duty Housing Impact Drill (13mm) — GS/CE/EMC | KYIE",
+    seoDescription:
+      "Heavy-duty housing 500W 13mm impact drill Mod. ID1332 (Series ID1332 / ID1301). GS/CE/EMC certified, standard or 100% Copper motor, 10 pcs/carton.",
+  },
+  {
+    model: "TJID1301",
+    name: "550W / 600W Impact Drill (FFU GOOD)",
+    shortName: "550W / 600W Impact Drill",
+    category: "Impact Drills",
+    isFeatured: false,
+    image: "/images/TJID1301.jpg",
+    powerHighlight: "550 W / 600 W",
+    voltageHighlight: "230–240V~ / 110V~",
+    speedHighlight: "0–3,000 r/min",
+    certifications: ["GS", "CE", "EMC", "FFU GOOD"],
+    packingSize: "37 × 28 × 50 cm",
+    packingQty: "10 pcs / carton",
+    netGrossWeight: "16 / 17 kg",
+    cartonLengthCm: 37,
+    cartonWidthCm: 28,
+    cartonHeightCm: 50,
+    pcsPerCarton: 10,
+    grossWeightKg: 17,
+    summary:
+      "Versatile 550W / 600W 13mm FFU GOOD impact drill offered in four standardized OEM power & motor configurations to fit both promotional DIY flyers and mid-tier retail lines.",
+    keyFeatures: [
+      "Available in 550 W and 600 W rated input power options (0–3,000 r/min)",
+      "13 mm chuck with auxiliary side handle & depth gauge included",
+      "GS, CE, EMC, and FFU GOOD verified for European retail chains",
+      "Ergonomic non-slip grip design for masonry and wood drilling",
+      "10 pcs/carton export layout (0.0518 CBM/ctn)",
+    ],
+    includedAccessories: [
+      "1 × Auxiliary Side Handle",
+      "1 × Depth Gauge",
+      "1 × Chuck Key",
+    ],
+    oemOptions: [
+      "Configuration 1: 550W Standard Motor",
+      "Configuration 2: 600W Standard Motor",
+      "Configuration 3: 550W 100% Copper Motor",
+      "Configuration 4: 600W 100% Copper Motor",
+    ],
+    specs: [
+      { label: "Model Number", value: "TJID1301" },
+      { label: "Product Category", value: "Impact Drills" },
+      { label: "Compliance & Badges", value: "GS, CE, EMC, FFU GOOD" },
+      { label: "Rated Voltage / Frequency", value: "230–240V~ / 110V~, 50/60 Hz" },
+      { label: "Input Power", value: "550 W / 600 W" },
+      { label: "No-Load Speed", value: "0–3,000 r/min" },
+      {
+        label: "Chuck Size",
+        value: "13 mm (Includes auxiliary side handle & depth gauge)",
+      },
+      {
+        label: "Packing Size & Qty",
+        value: "37 × 28 × 50 cm / 10 pcs (0.0518 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "16 / 17 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "TJID1301 550W / 600W Impact Drill (13mm, FFU GOOD) — GS/CE OEM | KYIE",
+    seoDescription:
+      "OEM 550W / 600W 13mm impact drill Mod. TJID1301 with GS, CE, EMC & FFU GOOD rating. Standard or 100% Copper motor options, 10 pcs/carton.",
+  },
+  {
+    model: "TJID1302",
+    name: "750W High-Power Impact Drill (FFU GOOD)",
+    shortName: "750W Impact Drill",
+    category: "Impact Drills",
+    isFeatured: false,
+    image: "/images/TJID1302.jpg",
+    powerHighlight: "750 W",
+    voltageHighlight: "230–240V~ / 110V~",
+    speedHighlight: "0–3,000 r/min",
+    certifications: ["GS", "CE", "EMC", "FFU GOOD"],
+    packingSize: "38.5 × 30 × 49 cm",
+    packingQty: "10 pcs / carton",
+    netGrossWeight: "21 / 22 kg",
+    cartonLengthCm: 38.5,
+    cartonWidthCm: 30,
+    cartonHeightCm: 49,
+    pcsPerCarton: 10,
+    grossWeightKg: 22,
+    summary:
+      "High-power 750W 13mm FFU GOOD impact drill delivering robust torque at 0–3,000 r/min for demanding concrete, masonry, metal, and wood applications.",
+    keyFeatures: [
+      "High-output 750 W motor (0–3,000 r/min) for heavy masonry & concrete drilling",
+      "13 mm heavy-duty chuck with included auxiliary side handle & depth gauge",
+      "GS, CE, EMC, and FFU GOOD verified for European DIY retail standards",
+      "Sturdy ergonomic chassis designed for extended load durability",
+      "10 pcs/carton export packaging (0.0566 CBM/ctn)",
+    ],
+    includedAccessories: [
+      "1 × Auxiliary Side Handle",
+      "1 × Depth Gauge",
+      "1 × Chuck Key",
+    ],
+    oemOptions: [
+      "Standard 750W Motor configuration",
+      "750W 100% Pure Copper Motor configuration",
+      "Custom Pantone housing color, logo & retail packaging",
+    ],
+    specs: [
+      { label: "Model Number", value: "TJID1302" },
+      { label: "Product Category", value: "Impact Drills" },
+      { label: "Compliance & Badges", value: "GS, CE, EMC, FFU GOOD" },
+      { label: "Rated Voltage / Frequency", value: "230–240V~ / 110V~, 50/60 Hz" },
+      { label: "Input Power", value: "750 W" },
+      { label: "No-Load Speed", value: "0–3,000 r/min" },
+      {
+        label: "Chuck Size",
+        value: "13 mm (Includes auxiliary side handle & depth gauge)",
+      },
+      {
+        label: "Packing Size & Qty",
+        value: "38.5 × 30 × 49 cm / 10 pcs (0.0566 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "21 / 22 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "TJID1302 750W High-Power Impact Drill (13mm, FFU GOOD) — GS/CE | KYIE",
+    seoDescription:
+      "Factory direct 750W high-power 13mm impact drill Mod. TJID1302. GS, CE, EMC & FFU GOOD certified, Standard or 100% Copper motor, 10 pcs/carton.",
+  },
   {
     model: "ID1381",
     name: "500W Impact Drill (13 mm)",
     shortName: "Impact Drill",
-    category: "Drills",
+    category: "Impact Drills",
     isFeatured: false,
     image: "/images/ID1381.jpg",
     powerHighlight: "500 W",
@@ -354,7 +889,7 @@ export const ALL_PRODUCTS: Product[] = [
     ],
     specs: [
       { label: "Model Number", value: "ID1381" },
-      { label: "Product Category", value: "Drills" },
+      { label: "Product Category", value: "Impact Drills" },
       { label: "Certificate No.", value: "Z1J-DH81-13 (CE, EMC)" },
       { label: "Rated Voltage / Frequency", value: "230–240V / 110V~, 50/60Hz" },
       { label: "Input Power", value: "500 W" },
@@ -372,7 +907,7 @@ export const ALL_PRODUCTS: Product[] = [
     model: "ID1387",
     name: "750W Impact Drill (13 mm)",
     shortName: "Impact Drill",
-    category: "Drills",
+    category: "Impact Drills",
     isFeatured: false,
     image: "/images/ID1387.jpg",
     powerHighlight: "750 W",
@@ -404,7 +939,7 @@ export const ALL_PRODUCTS: Product[] = [
     ],
     specs: [
       { label: "Model Number", value: "ID1387" },
-      { label: "Product Category", value: "Drills" },
+      { label: "Product Category", value: "Impact Drills" },
       { label: "Certificate No.", value: "Z1J-DH87-13 (GS, CE, EMC)" },
       { label: "Rated Voltage / Frequency", value: "230–240V / 110V~, 50/60Hz" },
       { label: "Input Power", value: "750 W" },
@@ -417,56 +952,6 @@ export const ALL_PRODUCTS: Product[] = [
     seoTitle: "ID1387 750W 13mm Impact Drill — GS/CE/EMC OEM | KYIE",
     seoDescription:
       "GS/CE/EMC certified 750W 13mm impact drill Mod. ID1387 (Z1J-DH87-13). Factory direct OEM/ODM supplier in Yongkang, MOQ 500 pcs.",
-  },
-  {
-    model: "ED1081",
-    name: "300W 2-Speed Electric Drill (40 Nm)",
-    shortName: "2-Speed Electric Drill",
-    category: "Drills",
-    isFeatured: false,
-    image: "/images/ED1081.jpg",
-    powerHighlight: "300 W / 40 Nm",
-    voltageHighlight: "230–240V / 110V~",
-    speedHighlight: "0–400 / 0–1,600 rpm",
-    certifications: ["CE"],
-    certificateNo: "J1Z-DH81-10",
-    packingSize: "30 × 27 × 45.5 cm",
-    packingQty: "8 pcs / carton",
-    netGrossWeight: "12 / 13 kg",
-    cartonLengthCm: 30,
-    cartonWidthCm: 27,
-    cartonHeightCm: 45.5,
-    pcsPerCarton: 8,
-    grossWeightKg: 13,
-    summary:
-      "Corded 300W 2-speed electric drill & screwdriver delivering up to 40 Nm torque with quick tool-free switching between drilling and screwing — an economical cordless alternative for EU retail.",
-    keyFeatures: [
-      "Mechanical 2-speed gearbox (0–400 rpm / 0–1,600 rpm) with variable speed trigger",
-      "High 40 Nm max torque for effortless driving and wood/metal drilling",
-      "Quick tool-free switch between drilling and screwdriving modes",
-      "10 mm chuck in a compact, balanced non-slip soft-grip housing",
-      "High-density 8 pcs/carton export packing for container efficiency",
-    ],
-    includedAccessories: ["2 × Drilling Bits"],
-    specs: [
-      { label: "Model Number", value: "ED1081" },
-      { label: "Product Category", value: "Drills" },
-      { label: "Certificate No.", value: "J1Z-DH81-10 (CE)" },
-      { label: "Rated Voltage / Frequency", value: "230–240V / 110V~, 50/60Hz" },
-      { label: "Input Power", value: "300 W" },
-      { label: "Max. Torque", value: "40 Nm" },
-      {
-        label: "No Load Speed",
-        value: "0–400 rpm / 0–1,600 rpm (2-Speed Gearbox)",
-      },
-      { label: "Chuck Size", value: "10 mm" },
-      { label: "Packing Size & Qty", value: "30 × 27 × 45.5 cm / 8 pcs" },
-      { label: "N.W. / G.W.", value: "12 / 13 kg" },
-      DEFAULT_OEM_SPEC_ROW,
-    ],
-    seoTitle: "ED1081 300W 2-Speed Corded Electric Drill (40 Nm) — CE OEM | KYIE",
-    seoDescription:
-      "OEM 300W 2-speed electric drill screwdriver Mod. ED1081 with 40 Nm torque and 10mm chuck. CE certified (J1Z-DH81-10), 8 pcs/carton.",
   },
 
   // --- CATEGORY: Grinding & Cutting Tools (5 additional models) ---
@@ -1352,12 +1837,28 @@ export const CATALOG_OVERVIEW_GROUPS: Array<{
   powerRange: string;
 }> = [
   {
-    title: "Drills",
-    category: "Drills",
+    title: "Electric Drills",
+    category: "Electric Drills",
     summary:
-      "500W–750W 13mm impact drills and high-torque 300W 2-speed corded electric drills (40 Nm).",
-    models: ["ID1381", "ID1387", "ED1081"],
-    powerRange: "300W – 750W",
+      "280W–500W corded drills & screwdrivers including 40 Nm 2-speed and Intertek cETLus 120V North America configurations.",
+    models: ["ED1021", "ED1331", "ED1341", "ED1081"],
+    powerRange: "280W – 500W",
+  },
+  {
+    title: "Impact Drills",
+    category: "Impact Drills",
+    summary:
+      "500W–750W 13mm GS/CE/EMC & FFU GOOD impact drills with single/two-speed switches, soft-grip & 100% Copper motor options.",
+    models: [
+      "ID1321",
+      "ID1331",
+      "ID1332",
+      "TJID1301",
+      "TJID1302",
+      "ID1381",
+      "ID1387",
+    ],
+    powerRange: "500W – 750W",
   },
   {
     title: "Grinding & Cutting Tools",

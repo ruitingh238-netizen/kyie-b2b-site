@@ -43,9 +43,9 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const heroShowcase = [
-    FEATURED_PRODUCTS[0], // AG12582
-    FEATURED_PRODUCTS[3], // WS22581
-    FEATURED_PRODUCTS[1], // SD087
+    FEATURED_PRODUCTS[3], // WS22581 (Top Large Card)
+    FEATURED_PRODUCTS[0], // AG12582 (Bottom-Left Card)
+    FEATURED_PRODUCTS[1], // SD087 (Bottom-Right Card)
   ];
 
   return (
@@ -115,10 +115,10 @@ export default function HomePage() {
             {/* Right Visual Showcase */}
             <div className="lg:col-span-5">
               <div className="grid grid-cols-2 gap-3.5">
-                {/* Primary Hero Tool Card */}
+                {/* Primary Hero Tool Card: WS22581 Long-Reach Drywall Sander */}
                 <Link
                   href={`/products/${heroShowcase[0].model}/`}
-                  className="group col-span-2 overflow-hidden rounded-lg bg-white p-4 text-slate-900 shadow-2xl transition-transform hover:-translate-y-0.5"
+                  className="group col-span-2 overflow-hidden rounded-lg border border-transparent bg-white p-4 text-slate-900 shadow-2xl transition-all duration-200 hover:-translate-y-1 hover:border-kyie-red/50"
                 >
                   <div className="flex items-center justify-between">
                     <span className="rounded bg-kyie-red px-2.5 py-0.5 font-mono text-xs font-bold text-white">
@@ -128,32 +128,32 @@ export default function HomePage() {
                       GS · CE · EMC
                     </span>
                   </div>
-                  <div className="my-2 flex h-44 items-center justify-center bg-white">
+                  <div className="my-2 flex h-52 items-center justify-center bg-white p-1 sm:h-56">
                     <img
                       src={heroShowcase[0].image}
                       alt={heroShowcase[0].name}
-                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                      className="h-full w-full scale-105 object-contain transition-transform duration-300 group-hover:scale-110"
                     />
                   </div>
                   <div className="flex items-center justify-between border-t border-slate-100 pt-2.5">
                     <div>
-                      <p className="text-sm font-bold text-slate-900">
+                      <p className="text-sm font-bold text-slate-900 group-hover:text-kyie-blue transition-colors">
                         {heroShowcase[0].name}
                       </p>
                       <p className="text-xs text-slate-500">
-                        1200W · 125mm · Variable Speed
+                        710W · 220mm · Variable Speed
                       </p>
                     </div>
                     <ArrowRight className="h-4 w-4 text-kyie-blue transition-transform group-hover:translate-x-0.5" />
                   </div>
                 </Link>
 
-                {/* Two Compact Secondary Cards */}
+                {/* Two Compact Secondary Cards: AG12582 (Bottom-Left) & SD087 (Bottom-Right) */}
                 {heroShowcase.slice(1).map((item) => (
                   <Link
                     key={item.model}
                     href={`/products/${item.model}/`}
-                    className="group overflow-hidden rounded-lg bg-white p-3 text-slate-900 shadow-xl transition-transform hover:-translate-y-0.5"
+                    className="group overflow-hidden rounded-lg border border-transparent bg-white p-3 text-slate-900 shadow-xl transition-all duration-200 hover:-translate-y-1 hover:border-kyie-red/50"
                   >
                     <div className="flex items-center justify-between">
                       <span className="rounded bg-kyie-red px-2 py-0.5 font-mono text-[10px] font-bold text-white">
@@ -163,14 +163,14 @@ export default function HomePage() {
                         {item.powerHighlight}
                       </span>
                     </div>
-                    <div className="my-2 flex h-24 items-center justify-center">
+                    <div className="my-1.5 flex h-28 items-center justify-center bg-white p-0.5">
                       <img
                         src={item.image}
                         alt={item.name}
-                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                        className="h-full w-full scale-105 object-contain transition-transform duration-300 group-hover:scale-110"
                       />
                     </div>
-                    <p className="truncate text-xs font-bold text-slate-800">
+                    <p className="truncate text-xs font-bold text-slate-800 group-hover:text-kyie-blue transition-colors">
                       {item.shortName}
                     </p>
                   </Link>
@@ -266,7 +266,7 @@ export default function HomePage() {
               href="/products/"
               className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-kyie-blue px-4 py-2.5 text-sm font-bold text-kyie-blue transition-colors hover:bg-kyie-blue hover:text-white"
             >
-              <span>Browse All 25 Models</span>
+              <span>Browse All 33 Models</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -286,7 +286,7 @@ export default function HomePage() {
                   Building a Full Supermarket Tool Range?
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                  Combine any of our 25 corded &amp; cordless models into a
+                  Combine any of our 33 corded &amp; cordless models into a
                   unified private-label line with matched Pantone housings,
                   multilingual retail boxes, and mixed 20GP/40HQ loading.
                 </p>
@@ -337,13 +337,13 @@ export default function HomePage() {
               Complete Range Overview
             </span>
             <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
-              Full OEM Product Catalog Across 7 Core Categories
+              Full OEM Product Catalog Across 8 Core Categories
             </h2>
             <p className="mt-2 text-sm text-slate-600 sm:text-base">
-              Beyond our Top 5 featured models, KYIE supplies 20 additional
+              Beyond our Top 5 featured models, KYIE supplies 28 additional
               production-ready power tools with complete technical datasheets
-              across drills, grinders, sanders, drywall tools, multi-tools,
-              mixers, and garden care.
+              across electric drills, impact drills, grinders, sanders, drywall
+              tools, multi-tools, mixers, and garden care.
             </p>
           </div>
 

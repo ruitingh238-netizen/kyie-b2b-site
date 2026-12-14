@@ -23,7 +23,8 @@ interface ProductImageProps {
 
 function getCategoryIcon(category: NonAllCategory) {
   switch (category) {
-    case "Drills":
+    case "Electric Drills":
+    case "Impact Drills":
       return Hammer;
     case "Grinding & Cutting Tools":
       return Disc3;

@@ -82,7 +82,8 @@ export function ProductsCatalogClient() {
   const categoryCounts = useMemo(() => {
     const counts: Record<ProductCategory, number> = {
       All: searchMatchedProducts.length,
-      Drills: 0,
+      "Electric Drills": 0,
+      "Impact Drills": 0,
       "Grinding & Cutting Tools": 0,
       "Sanders & Polishers": 0,
       "Drywall & Wall Sanders": 0,
@@ -135,7 +136,9 @@ export function ProductsCatalogClient() {
         <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600">
             <SlidersHorizontal className="h-4 w-4 text-kyie-blue" />
-            <span>Filter by Product Category (All 25 OEM Models)</span>
+            <span>
+              Filter by Product Category (All {ALL_PRODUCTS.length} OEM Models)
+            </span>
           </div>
           {hasActiveFilter && (
             <button

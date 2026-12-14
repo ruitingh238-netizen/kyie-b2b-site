@@ -265,6 +265,27 @@ export default async function ProductDetailPage({
               </ul>
             </div>
 
+            {/* B2B OEM / ODM Configuration Options (when model offers configurable tiers) */}
+            {product.oemOptions && product.oemOptions.length > 0 && (
+              <div className="mt-4 rounded-lg border border-kyie-blue/20 bg-kyie-blue-tint/70 p-4">
+                <div className="flex items-center gap-2 text-sm font-extrabold text-kyie-blue">
+                  <Wrench className="h-4 w-4 text-kyie-blue" />
+                  <span>OEM / ODM B2B Configuration Options</span>
+                </div>
+                <ul className="mt-2.5 space-y-1.5">
+                  {product.oemOptions.map((opt) => (
+                    <li
+                      key={opt}
+                      className="flex items-start gap-2 text-xs font-semibold text-slate-700"
+                    >
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-kyie-red" />
+                      <span>{opt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {/* Primary Inquiry CTAs */}
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <AddToQuoteButton product={product} variant="detail" />
@@ -388,7 +409,7 @@ export default async function ProductDetailPage({
               href="/products/"
               className="inline-flex items-center gap-1 text-sm font-bold text-kyie-blue hover:underline"
             >
-              <span>View All 25 Models</span>
+              <span>View All {ALL_PRODUCTS.length} Models</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
