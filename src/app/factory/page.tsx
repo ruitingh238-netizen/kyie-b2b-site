@@ -4,18 +4,17 @@ import Link from "next/link";
 import {
   Factory,
   Building2,
-  ShieldCheck,
   Palette,
   Package,
   Cpu,
   PlugZap,
   CheckCircle2,
   ArrowRight,
-  FileCheck2,
 } from "lucide-react";
-import { CERTIFICATIONS, SITE_CONFIG, SITE_URL } from "@/data/site";
+import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import { QuickInquiryBar } from "@/components/QuickInquiryBar";
 import { FactoryTourGallery } from "@/components/FactoryTourGallery";
+import { FactoryCertificationsSection } from "@/components/FactoryCertificationsSection";
 
 export const metadata: Metadata = {
   title:
@@ -302,58 +301,8 @@ export default function FactoryPage() {
         </div>
       </section>
 
-      {/* Compliance & Certifications */}
-      <section className="bg-white py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-kyie-red">
-                <ShieldCheck className="h-4 w-4" />
-                Regulatory &amp; Safety Compliance
-              </span>
-              <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
-                Verified GS / CE / EMC / RoHS / REACH Certifications
-              </h2>
-              <p className="mt-2 text-sm text-slate-600 sm:text-base">
-                Our core power tool platforms maintain active European
-                certifications and test reports to accelerate supermarket
-                compliance audits and customs clearance.
-              </p>
-            </div>
-
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-900">
-              <div className="flex items-center gap-1.5 font-bold">
-                <FileCheck2 className="h-4 w-4 text-emerald-700" />
-                <span>Sample Active Certificate References:</span>
-              </div>
-              <p className="mt-1 font-mono font-semibold">
-                S1M-DH82-125 (AG12582) · S1B-DH87 (SD087) · S1M-DH81-250 (OS081)
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CERTIFICATIONS.map((cert) => (
-              <div
-                key={cert.code}
-                className="rounded-lg border border-slate-200 bg-slate-50/70 p-5"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex min-w-[64px] items-center justify-center rounded bg-kyie-blue px-2.5 py-1.5 font-mono text-sm font-black tracking-wider text-white">
-                    {cert.code}
-                  </span>
-                  <h3 className="text-sm font-extrabold text-slate-900">
-                    {cert.name}
-                  </h3>
-                </div>
-                <p className="mt-3 text-xs leading-relaxed text-slate-600">
-                  {cert.scope}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Certifications, Compliance & Factory Audit */}
+      <FactoryCertificationsSection />
 
       {/* Transparent B2B Order Workflow */}
       <section className="border-t border-slate-200 bg-slate-50 py-16">
