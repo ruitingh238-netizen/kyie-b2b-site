@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { CERTIFICATIONS, SITE_CONFIG, SITE_URL } from "@/data/site";
 import { QuickInquiryBar } from "@/components/QuickInquiryBar";
+import { FactoryTourGallery } from "@/components/FactoryTourGallery";
 
 export const metadata: Metadata = {
   title:
@@ -225,6 +226,9 @@ export default function FactoryPage() {
           </div>
         </div>
       </section>
+
+      {/* 6-Photo Workshop & Export Factory Tour Gallery */}
+      <FactoryTourGallery />
 
       {/* OEM / ODM Customization Matrix */}
       <section className="border-y border-slate-200 bg-slate-50 py-16">
