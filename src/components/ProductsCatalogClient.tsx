@@ -36,6 +36,7 @@ function productMatchesQuery(product: Product, rawQuery: string): boolean {
     product.certifications.join(" "),
     product.summary,
     product.keyFeatures.join(" "),
+    (product.oemOptions || []).join(" "),
     product.specs.map((s) => `${s.label} ${s.value}`).join(" "),
   ].join(" ");
 
@@ -84,6 +85,8 @@ export function ProductsCatalogClient() {
       All: searchMatchedProducts.length,
       "Electric Drills": 0,
       "Impact Drills": 0,
+      "Angle Grinders": 0,
+      Polishers: 0,
       "Grinding & Cutting Tools": 0,
       "Sanders & Polishers": 0,
       "Drywall & Wall Sanders": 0,

@@ -266,7 +266,7 @@ export default function HomePage() {
               href="/products/"
               className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-kyie-blue px-4 py-2.5 text-sm font-bold text-kyie-blue transition-colors hover:bg-kyie-blue hover:text-white"
             >
-              <span>Browse All 33 Models</span>
+              <span>Browse All 41 Models</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -286,7 +286,7 @@ export default function HomePage() {
                   Building a Full Supermarket Tool Range?
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                  Combine any of our 33 corded &amp; cordless models into a
+                  Combine any of our 41 corded &amp; cordless models into a
                   unified private-label line with matched Pantone housings,
                   multilingual retail boxes, and mixed 20GP/40HQ loading.
                 </p>
@@ -337,13 +337,14 @@ export default function HomePage() {
               Complete Range Overview
             </span>
             <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
-              Full OEM Product Catalog Across 8 Core Categories
+              Full OEM Product Catalog Across 10 Core Categories
             </h2>
             <p className="mt-2 text-sm text-slate-600 sm:text-base">
-              Beyond our Top 5 featured models, KYIE supplies 28 additional
+              Beyond our Top 5 featured models, KYIE supplies 36 additional
               production-ready power tools with complete technical datasheets
-              across electric drills, impact drills, grinders, sanders, drywall
-              tools, multi-tools, mixers, and garden care.
+              across electric drills, impact drills, angle grinders, polishers,
+              cutting saws, sanders, drywall tools, multi-tools, mixers, and
+              garden care.
             </p>
           </div>
 

@@ -26,6 +26,8 @@ function getCategoryIcon(category: NonAllCategory) {
     case "Electric Drills":
     case "Impact Drills":
       return Hammer;
+    case "Angle Grinders":
+    case "Polishers":
     case "Grinding & Cutting Tools":
       return Disc3;
     case "Sanders & Polishers":
