@@ -133,7 +133,17 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-kyie-red" />
-                <span className="leading-relaxed">{SITE_CONFIG.address}</span>
+                <span className="leading-relaxed">
+                  <strong className="text-white">Office Address:</strong>{" "}
+                  {SITE_CONFIG.officeAddress}
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-kyie-red" />
+                <span className="leading-relaxed">
+                  <strong className="text-white">Factory Address:</strong>{" "}
+                  {SITE_CONFIG.factoryAddress}
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Ship className="mt-0.5 h-4 w-4 shrink-0 text-blue-300" />

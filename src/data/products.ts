@@ -132,7 +132,8 @@ export const PRODUCT_SORT_ORDER: Record<string, number> = {
 
 const DEFAULT_OEM_SPEC_ROW: SpecRow = {
   label: "OEM Motor & Cord",
-  value: "CCA default (100% Copper optional) / 2m VDE cord",
+  value:
+    "CCA default (100% Copper optional) / Custom global cords (EU/VDE, UK/BS, US/UL, SAA, Brazil; 1.8m–4m)",
 };
 
 const RAW_PRODUCTS: Array<Omit<Product, "sortOrder">> = [
@@ -1253,7 +1254,7 @@ const RAW_PRODUCTS: Array<Omit<Product, "sortOrder">> = [
       "Adjustable cutting depth (max 26 mm) and bevel angle up to 45°",
       "Lightweight one-hand soft-grip ergonomic body",
       "Integrated 32 mm dust extraction port keeps work surfaces clean",
-      "1.8 m flexible power cable (custom VDE lengths available)",
+      "1.8 m flexible power cable (custom global plugs & lengths 1.8m–4m available)",
     ],
     includedAccessories: [
       "1 × Dust Adapter (32 mm)",
@@ -2271,7 +2272,7 @@ const RAW_PRODUCTS: Array<Omit<Product, "sortOrder">> = [
       "Top slide switch ergonomics",
       "Optional black soft-grip housing (with or without black soft grip)",
       "Custom Pantone body color & private-label packaging",
-      "Standard 2m VDE cord or regional BS/UL cord configurations",
+      "Custom global power cords (EU/VDE, UK/BS, US/UL, SAA, Brazil) & custom lengths (1.8m / 2m / 3m / 4m)",
     ],
     specs: [
       { label: "Model Number", value: "AG11543" },

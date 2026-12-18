@@ -10,6 +10,7 @@ import {
   PlugZap,
   CheckCircle2,
   ArrowRight,
+  MapPin,
 } from "lucide-react";
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import { QuickInquiryBar } from "@/components/QuickInquiryBar";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   title:
     "Factory & OEM/ODM Power Tool Manufacturing | GS/CE/EMC Compliance | KYIE",
   description:
-    "Integrated manufacturer & exporter: Yongkang Kangye Import and Export Co., Ltd. & Zhejiang Relentless Sea Tool Co., Ltd. Full OEM/ODM logo, Pantone housing, color box, CCA/100% Copper motors, VDE cords & GS/CE/EMC/RoHS/REACH certifications.",
+    "Integrated manufacturer & exporter: Yongkang Kangye Import and Export Co., Ltd. & Zhejiang Relentless Sea Tool Co., Ltd. Full OEM/ODM logo, Pantone housing, color box, CCA/100% Copper motors, custom global power cords & lengths, and GS/CE/EMC/RoHS/REACH certifications.",
   alternates: {
     canonical: `${SITE_URL}/factory/`,
   },
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     title:
       "Factory & OEM/ODM Power Tool Manufacturing | GS/CE/EMC Compliance | KYIE",
     description:
-      "Integrated manufacturer & exporter: Yongkang Kangye Import and Export Co., Ltd. & Zhejiang Relentless Sea Tool Co., Ltd. Full OEM/ODM logo, Pantone housing, color box, CCA/100% Copper motors, VDE cords & GS/CE/EMC/RoHS/REACH certifications.",
+      "Integrated manufacturer & exporter: Yongkang Kangye Import and Export Co., Ltd. & Zhejiang Relentless Sea Tool Co., Ltd. Full OEM/ODM logo, Pantone housing, color box, CCA/100% Copper motors, custom global power cords & lengths, and GS/CE/EMC/RoHS/REACH certifications.",
   },
 };
 
@@ -40,13 +41,13 @@ const OEM_CAPABILITIES = [
     code: "01",
     icon: PlugZap,
     title: "Plug & Cord Options",
-    subtitle: "Regional Electrical Standards",
+    subtitle: "Global Standards & Custom Lengths",
     description:
-      "Standard 2m VDE Euro cord; BS (UK), UL (US), and regional plugs available upon request.",
+      "Customizable power cords and regional plugs tailored to your market — EU (VDE), UK (BS), US (UL), SAA, Brazil, and custom cord lengths (1.8m / 2m / 3m / 4m) upon request.",
     highlights: [
-      "2m VDE Euro Schuko (Standard)",
-      "BS1363 (UK) & UL (US) Plugs",
-      "Custom 3m / 4m Job-Site Cords",
+      "EU (VDE), UK (BS1363) & US (UL) Plugs",
+      "SAA, Brazil & Regional Plug Standards",
+      "Custom Cord Lengths: 1.8m / 2m / 3m / 4m",
     ],
   },
   {
@@ -104,7 +105,7 @@ const WORKFLOW_STEPS = [
   {
     step: "03",
     title: "Mass Production & QC",
-    desc: "Confirmed with 30% T/T deposit. 60–90 days scheduled factory production with incoming component checks, assembly run-in, and pre-shipment inspection.",
+    desc: "Confirmed with 30% T/T deposit. 45–90 days scheduled factory production with incoming component checks, assembly run-in, and pre-shipment inspection.",
   },
   {
     step: "04",
@@ -167,11 +168,21 @@ export default function FactoryPage() {
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-slate-600">
-              Located in Yongkang City, Zhejiang — China&apos;s premier power
-              tool and hardware industrial cluster. Direct control over motor
-              winding selection, precision gear assembly, electrical safety
-              testing, and consistent production scheduling.
+              Located in Jinyun County, Lishui City, Zhejiang — adjacent to
+              Yongkang&apos;s premier power tool and hardware industrial
+              cluster. Direct control over motor winding selection, precision
+              gear assembly, electrical safety testing, and consistent
+              production scheduling.
             </p>
+            <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-700">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-kyie-red" />
+              <span className="leading-relaxed">
+                <strong className="text-slate-900">
+                  Factory Address (Manufacturing Base):
+                </strong>{" "}
+                {SITE_CONFIG.factoryAddress}
+              </span>
+            </div>
             <ul className="mt-5 space-y-2 text-sm text-slate-700">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-kyie-blue shrink-0" />
@@ -209,6 +220,15 @@ export default function FactoryPage() {
               regional wholesalers with rapid English communication and export
               compliance management.
             </p>
+            <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-kyie-blue/15 bg-white/90 px-3.5 py-2.5 text-xs text-slate-700">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-kyie-red" />
+              <span className="leading-relaxed">
+                <strong className="text-slate-900">
+                  Office Address (Sales Office):
+                </strong>{" "}
+                {SITE_CONFIG.officeAddress}
+              </span>
+            </div>
             <ul className="mt-5 space-y-2 text-sm text-slate-700">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-kyie-red shrink-0" />
@@ -319,7 +339,7 @@ export default function FactoryPage() {
               From First Inquiry to Container Departure
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              Standard MOQ 500 pcs · 60–90 Days Lead Time · 30% T/T Deposit, 70%
+              Standard MOQ 500 pcs · 45–90 Days Lead Time · 30% T/T Deposit, 70%
               Against Copy of B/L
             </p>
           </div>

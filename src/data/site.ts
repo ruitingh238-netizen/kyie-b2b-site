@@ -8,6 +8,10 @@ export const SITE_CONFIG = {
   businessType: "Integrated Manufacturer & Exporter (Factory + Trading)",
   address:
     "Room 506, Jinsong Building, Headquarters Center, Yongkang City, Zhejiang Province, China",
+  officeAddress:
+    "Room 506, Jinsong Building, Headquarters Center, Yongkang City, Zhejiang Province, China",
+  factoryAddress:
+    "No. 9 Xinye Road, Xinbi Street, Jinyun County, Lishui City, Zhejiang Province, China",
   port: "Ningbo Port",
   email: "sales010@zjbalou.com",
   phoneDisplay: "+86 135 3480 9426",
@@ -19,11 +23,12 @@ export const SITE_CONFIG = {
   responseTime: "Formal quotation & container loading plan within 12–24 hours.",
   terms: {
     moq: "500 pcs / model",
-    leadTime: "60–90 Days",
+    leadTime: "45–90 Days",
     payment: "30% T/T deposit, 70% against copy of B/L",
     port: "FOB Ningbo Port",
     motorDefault: "Cost-effective CCA motor (100% Copper optional)",
-    cordStandard: "2m VDE cord standard (Euro / UK / regional plugs)",
+    cordStandard:
+      "Custom global power cords & lengths (EU/VDE, UK/BS, US/UL, SAA, Brazil; 1.8m–4m)",
   },
 } as const;
 
@@ -46,7 +51,7 @@ export const CORE_METRICS = [
     detail: "LVD, RoHS, REACH & SVHC compliant",
   },
   {
-    value: "60–90 Days",
+    value: "45–90 Days",
     label: "Reliable Lead Time",
     detail: "Stable factory production schedule",
   },

@@ -20,7 +20,7 @@ const B2B_FAQS = [
     id: "lead-time",
     question: "What is your production lead time?",
     answer:
-      "Standard lead time is 60–90 days after deposit and artwork confirmation. Early booking is recommended during peak seasons.",
+      "Standard lead time is 45–90 days after deposit and artwork confirmation. Early booking is recommended during peak seasons.",
   },
   {
     id: "payment",

@@ -129,15 +129,35 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-kyie-blue-tint text-kyie-blue">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-kyie-blue-tint text-kyie-red">
                     <MapPin className="h-4 w-4" />
                   </div>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                      Headquarters Address
+                      Office Address (Sales Office)
+                    </p>
+                    <p className="mt-0.5 text-xs font-semibold text-kyie-blue">
+                      {SITE_CONFIG.companyName}
                     </p>
                     <p className="mt-0.5 text-slate-700 leading-relaxed">
-                      {SITE_CONFIG.address}
+                      {SITE_CONFIG.officeAddress}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-kyie-blue-tint text-kyie-red">
+                    <MapPin className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Factory Address (Manufacturing Base)
+                    </p>
+                    <p className="mt-0.5 text-xs font-semibold text-kyie-blue">
+                      {SITE_CONFIG.factoryName}
+                    </p>
+                    <p className="mt-0.5 text-slate-700 leading-relaxed">
+                      {SITE_CONFIG.factoryAddress}
                     </p>
                   </div>
                 </div>

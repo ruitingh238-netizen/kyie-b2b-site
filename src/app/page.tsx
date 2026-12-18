@@ -104,7 +104,7 @@ export default function HomePage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                  2m VDE Cord (EU / UK / Global Plugs)
+                  Custom Global Power Cords &amp; Lengths (VDE / UK / UL / Global)
                 </span>
               </div>
             </div>

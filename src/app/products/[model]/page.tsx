@@ -166,7 +166,7 @@ export default async function ProductDetailPage({
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
                 { label: "Standard MOQ", value: "500 pcs" },
-                { label: "Lead Time", value: "60–90 Days" },
+                { label: "Lead Time", value: "45–90 Days" },
                 { label: "Packing Qty", value: product.packingQty },
                 { label: "Export Port", value: "FOB Ningbo" },
               ].map((term) => (
@@ -392,8 +392,9 @@ export default async function ProductDetailPage({
                   <Truck className="mt-0.5 h-4 w-4 shrink-0 text-kyie-blue" />
                   <span>
                     <strong>Motor &amp; Plug:</strong> CCA default or 100%
-                    Copper motor upgrade; 2m VDE cord with Euro/UK/regional
-                    plugs.
+                    Copper motor upgrade; custom global power cords (EU/VDE,
+                    UK/BS, US/UL, SAA, Brazil) &amp; custom lengths (1.8m / 2m /
+                    3m / 4m).
                   </span>
                 </li>
               </ul>

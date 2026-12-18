@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     title:
       "KYIE Power Tools | Factory Direct OEM/ODM Manufacturer for European & Global Markets",
     description:
-      "GS/CE/EMC certified OEM/ODM power tools direct from Yongkang factory. MOQ 500 pcs, 60–90 days lead time, FOB Ningbo Port.",
+      "GS/CE/EMC certified OEM/ODM power tools direct from Yongkang factory. MOQ 500 pcs, 45–90 days lead time, FOB Ningbo Port.",
   },
 };
 
