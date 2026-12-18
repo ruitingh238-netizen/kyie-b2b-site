@@ -15,6 +15,7 @@ import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import { QuickInquiryBar } from "@/components/QuickInquiryBar";
 import { FactoryTourGallery } from "@/components/FactoryTourGallery";
 import { FactoryCertificationsSection } from "@/components/FactoryCertificationsSection";
+import { FullProductLineupGrid } from "@/components/FullProductLineupGrid";
 
 export const metadata: Metadata = {
   title:
@@ -226,49 +227,8 @@ export default function FactoryPage() {
         </div>
       </section>
 
-      {/* Full Product Lineup (100+ OEM Models) */}
-      <section
-        aria-labelledby="full-lineup-heading"
-        className="border-t border-slate-200 bg-slate-50 py-14"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-kyie-red">
-                <span className="h-2 w-2 rounded-sm bg-kyie-red" />
-                Complete OEM/ODM Product Range
-              </span>
-              <h2
-                id="full-lineup-heading"
-                className="mt-2 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl"
-              >
-                Full Product Lineup (100+ OEM Models)
-              </h2>
-              <p className="mt-2 text-sm text-slate-600 sm:text-base">
-                From compact sanders, drills, and angle grinders to saws, rotary
-                kits, drywall sanders, and 20V cordless garden tools — scalable
-                private-label manufacturing under one roof.
-              </p>
-            </div>
-            <Link
-              href="/products/"
-              className="inline-flex shrink-0 items-center gap-2 self-start rounded-md border border-kyie-blue bg-white px-4 py-2.5 text-xs font-bold text-kyie-blue shadow-sm transition-colors hover:bg-kyie-blue hover:text-white sm:self-auto sm:text-sm"
-            >
-              <span>Explore Online Catalog</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card">
-            <img
-              src="/images/factory/product-lineup.jpg"
-              alt="KYIE Full Product Lineup — 100+ OEM Power Tool Models Sold Worldwide"
-              loading="lazy"
-              className="block h-auto w-full"
-            />
-          </div>
-        </div>
-      </section>
+      {/* Full Product Lineup (100+ OEM Models) — 6 Clean Category Entry Cards */}
+      <FullProductLineupGrid />
 
       {/* 6-Photo Workshop & Export Factory Tour Gallery */}
       <FactoryTourGallery />

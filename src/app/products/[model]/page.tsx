@@ -133,14 +133,21 @@ export default async function ProductDetailPage({
               </div>
 
               <div className="absolute right-5 top-5 z-20 flex flex-wrap gap-1.5">
-                {product.certifications.map((cert) => (
-                  <span
-                    key={cert}
-                    className="rounded border border-kyie-blue/25 bg-kyie-blue-tint px-2 py-1 text-xs font-extrabold text-kyie-blue"
-                  >
-                    {cert}
-                  </span>
-                ))}
+                {product.certifications.map((cert) => {
+                  const isOemOnly = cert === "OEM Available";
+                  return (
+                    <span
+                      key={cert}
+                      className={`rounded border px-2 py-1 text-xs font-extrabold ${
+                        isOemOnly
+                          ? "border-slate-300 bg-slate-100 text-slate-700"
+                          : "border-kyie-blue/25 bg-kyie-blue-tint text-kyie-blue"
+                      }`}
+                    >
+                      {cert}
+                    </span>
+                  );
+                })}
               </div>
 
               <div className="flex aspect-square items-center justify-center bg-white pt-8">
@@ -188,6 +195,11 @@ export default async function ProductDetailPage({
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 border border-emerald-200">
                   <FileCheck2 className="h-3.5 w-3.5" />
                   Cert No.: {product.certificateNo}
+                </span>
+              )}
+              {!product.certificateNo && product.certificationNote && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700">
+                  {product.certificationNote}
                 </span>
               )}
             </div>

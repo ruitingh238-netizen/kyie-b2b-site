@@ -7,19 +7,16 @@ import {
   Factory,
   Ship,
   CheckCircle2,
-  Layers,
   Wrench,
   Cpu,
   ExternalLink,
   BookOpen,
 } from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
+import { FullProductLineupGrid } from "@/components/FullProductLineupGrid";
 import { QuickInquiryBar } from "@/components/QuickInquiryBar";
 import { DownloadCatalogButton } from "@/components/CatalogModalProvider";
-import {
-  FEATURED_PRODUCTS,
-  CATALOG_OVERVIEW_GROUPS,
-} from "@/data/products";
+import { FEATURED_PRODUCTS } from "@/data/products";
 import { CORE_METRICS, SITE_CONFIG, SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -328,77 +325,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. FULL PRODUCT CATALOG OVERVIEW */}
-      <section className="border-y border-slate-200 bg-slate-50 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-kyie-red">
-              <Layers className="h-3.5 w-3.5" />
-              Complete Range Overview
-            </span>
-            <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
-              Full OEM Product Catalog Across 11 Core Categories
-            </h2>
-            <p className="mt-2 text-sm text-slate-600 sm:text-base">
-              Beyond our Top 5 featured models, KYIE supplies 48 additional
-              production-ready power tools with complete technical datasheets
-              across electric drills, impact drills, angle grinders, polishers,
-              jig saws, sanders, cutting saws, drywall tools, multi-tools,
-              mixers, and garden care.
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {CATALOG_OVERVIEW_GROUPS.map((group) => (
-              <div
-                key={group.title}
-                className="flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 shadow-card transition-all hover:border-kyie-blue/40 hover:shadow-card-hover"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-lg font-extrabold text-slate-900">
-                      {group.title}
-                    </h3>
-                    <span className="shrink-0 rounded bg-kyie-blue-tint px-2 py-0.5 font-mono text-xs font-bold text-kyie-blue">
-                      {group.powerRange}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                    {group.summary}
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {group.models.map((code) => (
-                      <Link
-                        key={code}
-                        href={`/products/${code}/`}
-                        className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-xs font-semibold text-slate-700 transition-colors hover:border-kyie-blue hover:bg-kyie-blue hover:text-white"
-                      >
-                        {code}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-                  <Link
-                    href={`/products/?category=${encodeURIComponent(group.category)}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-kyie-blue hover:text-kyie-blue-dark"
-                  >
-                    <span>Filter Category ({group.models.length})</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    href={`/contact/?model=${encodeURIComponent(group.title + " Series")}`}
-                    className="text-xs font-bold text-kyie-red hover:underline"
-                  >
-                    Request Price List
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 4. FULL PRODUCT LINEUP (6 CORE CATEGORY ENTRY CARDS) */}
+      <FullProductLineupGrid />
 
       {/* 5. WHY CHOOSE KYIE (FACTORY + TRADING ADVANTAGE) */}
       <section className="bg-white py-16 sm:py-20">

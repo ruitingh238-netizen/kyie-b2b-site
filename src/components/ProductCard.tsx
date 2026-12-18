@@ -36,14 +36,21 @@ export function ProductCard({
 
         {/* Certification Pills */}
         <div className="absolute right-3.5 top-3.5 z-20 flex flex-wrap justify-end gap-1">
-          {product.certifications.map((cert) => (
-            <span
-              key={cert}
-              className="rounded border border-kyie-blue/20 bg-kyie-blue-tint px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-kyie-blue"
-            >
-              {cert}
-            </span>
-          ))}
+          {product.certifications.map((cert) => {
+            const isOemOnly = cert === "OEM Available";
+            return (
+              <span
+                key={cert}
+                className={`rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                  isOemOnly
+                    ? "border-slate-300 bg-slate-100 text-slate-700"
+                    : "border-kyie-blue/20 bg-kyie-blue-tint text-kyie-blue"
+                }`}
+              >
+                {cert}
+              </span>
+            );
+          })}
         </div>
 
         <ProductImage
@@ -83,7 +90,11 @@ export function ProductCard({
             </span>
           </div>
           <div className="col-span-2 flex items-center gap-1.5 border-t border-slate-200/70 pt-1.5 text-[11px] text-slate-600">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+            <ShieldCheck
+              className={`h-3.5 w-3.5 shrink-0 ${
+                product.certificationNote ? "text-slate-400" : "text-emerald-600"
+              }`}
+            />
             <span className="truncate">
               {product.voltageHighlight}
               {product.certificateNo

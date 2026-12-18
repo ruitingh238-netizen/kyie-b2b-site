@@ -36,6 +36,7 @@ export interface SpecRow {
 
 export interface Product {
   model: string;
+  sortOrder: number;
   name: string;
   shortName: string;
   category: NonAllCategory;
@@ -46,6 +47,7 @@ export interface Product {
   speedHighlight: string;
   certifications: string[];
   certificateNo?: string;
+  certificationNote?: string;
   packingSize: string;
   packingQty: string;
   netGrossWeight: string;
@@ -63,12 +65,77 @@ export interface Product {
   seoDescription: string;
 }
 
+/**
+ * Tiered merchandising sortOrder:
+ * - Tier 1 (1–21): EU-certified core focus models
+ * - Tier 2 (22–25): Uncertified models (OEM Available)
+ * - Tier 3 (26–53): Extended OEM catalog
+ */
+export const PRODUCT_SORT_ORDER: Record<string, number> = {
+  // Tier 1 (1–21)
+  WS22581: 1,
+  AG12582: 2,
+  SD087: 3,
+  ID1381: 4,
+  ED1081: 5,
+  AG11581: 6,
+  MS12702: 7,
+  CLM3381: 8,
+  WS18004: 9,
+  MX072: 10,
+  P071: 11,
+  CS091: 12,
+  JS5581: 13,
+  SD089: 14,
+  SD090: 15,
+  SD085: 16,
+  SD083: 17,
+  SD081: 18,
+  OS081: 19,
+  MG081: 20,
+  SE7502: 21,
+  // Tier 2 (22–25)
+  WS22502: 22,
+  ID1387: 23,
+  AG23081: 24,
+  MX081: 25,
+  // Tier 3 (26–53)
+  ED1021: 26,
+  ED1331: 27,
+  ED1341: 28,
+  ID1321: 29,
+  ID1331: 30,
+  ID1332: 31,
+  TJID1301: 32,
+  TJID1302: 33,
+  P003: 34,
+  P002: 35,
+  AG12501: 36,
+  AG11531: 37,
+  AG11532: 38,
+  AG11543: 39,
+  AG11508: 40,
+  AG11504: 41,
+  JS5504: 42,
+  JS5531: 43,
+  JS5532: 44,
+  JS5541: 45,
+  JS5571: 46,
+  JS6521: 47,
+  SD001: 48,
+  SD031: 49,
+  SD021: 50,
+  SD004: 51,
+  SD022: 52,
+  SD034: 53,
+};
+
 const DEFAULT_OEM_SPEC_ROW: SpecRow = {
   label: "OEM Motor & Cord",
   value: "CCA default (100% Copper optional) / 2m VDE cord",
 };
 
-export const ALL_PRODUCTS: Product[] = [
+const RAW_PRODUCTS: Array<Omit<Product, "sortOrder">> = [
   // ==========================================
   // TOP 5 FEATURED BESTSELLERS
   // ==========================================
@@ -919,8 +986,8 @@ export const ALL_PRODUCTS: Product[] = [
     powerHighlight: "750 W",
     voltageHighlight: "230–240V / 110V~",
     speedHighlight: "0–3,000 rpm",
-    certifications: ["GS", "CE", "EMC"],
-    certificateNo: "Z1J-DH87-13",
+    certifications: ["OEM Available"],
+    certificationNote: "Certification available upon project / OEM request",
     packingSize: "41 × 28 × 25 cm",
     packingQty: "6 pcs / carton",
     netGrossWeight: "9 / 10 kg",
@@ -930,7 +997,7 @@ export const ALL_PRODUCTS: Product[] = [
     pcsPerCarton: 6,
     grossWeightKg: 10,
     summary:
-      "GS/CE/EMC certified 750W high-torque 13mm impact drill built for European DIY chains and hardware wholesalers, featuring variable speed, forward/reverse control, and ergonomic soft-grip.",
+      "750W high-torque 13mm impact drill built for B2B hardware wholesalers and private-label programs, featuring variable speed, forward/reverse control, and ergonomic soft-grip. Project/OEM certification available upon request.",
     keyFeatures: [
       "Powerful 750W motor with adjustable rotation speed (0–3,000 rpm)",
       "Forward and reverse rotation control for versatile fastening and drilling",
@@ -946,7 +1013,10 @@ export const ALL_PRODUCTS: Product[] = [
     specs: [
       { label: "Model Number", value: "ID1387" },
       { label: "Product Category", value: "Impact Drills" },
-      { label: "Certificate No.", value: "Z1J-DH87-13 (GS, CE, EMC)" },
+      {
+        label: "Certification Status",
+        value: "OEM Available — Certification available upon project / OEM request",
+      },
       { label: "Rated Voltage / Frequency", value: "230–240V / 110V~, 50/60Hz" },
       { label: "Input Power", value: "750 W" },
       { label: "No Load Speed", value: "0–3,000 rpm" },
@@ -955,9 +1025,9 @@ export const ALL_PRODUCTS: Product[] = [
       { label: "N.W. / G.W.", value: "9 / 10 kg" },
       DEFAULT_OEM_SPEC_ROW,
     ],
-    seoTitle: "ID1387 750W 13mm Impact Drill — GS/CE/EMC OEM | KYIE",
+    seoTitle: "ID1387 750W 13mm Impact Drill — OEM Factory Direct | KYIE",
     seoDescription:
-      "GS/CE/EMC certified 750W 13mm impact drill Mod. ID1387 (Z1J-DH87-13). Factory direct OEM/ODM supplier in Yongkang, MOQ 500 pcs.",
+      "Factory direct OEM/ODM 750W 13mm impact drill Mod. ID1387 in Yongkang, MOQ 500 pcs. Certification available upon project / OEM request.",
   },
 
   // --- CATEGORY: Angle Grinders & Cutting Tools ---
@@ -1020,8 +1090,8 @@ export const ALL_PRODUCTS: Product[] = [
     powerHighlight: "2,000 W",
     voltageHighlight: "230–240V / 110V~",
     speedHighlight: "6,500 rpm",
-    certifications: ["CE", "EMC"],
-    certificateNo: "S1M-DH81-230",
+    certifications: ["OEM Available"],
+    certificationNote: "Certification available upon project / OEM request",
     packingSize: "54 × 17 × 25 cm",
     packingQty: "2 pcs / carton",
     netGrossWeight: "10 / 11 kg",
@@ -1031,7 +1101,7 @@ export const ALL_PRODUCTS: Product[] = [
     pcsPerCarton: 2,
     grossWeightKg: 11,
     summary:
-      "Industrial 2000W 230mm angle grinder with die-cast aluminum gear housing, 3-position rotatable main handle, and tool-free safety guard adjustment for heavy masonry and steel cutting.",
+      "Industrial 2000W 230mm angle grinder with die-cast aluminum gear housing, 3-position rotatable main handle, and tool-free safety guard adjustment for heavy masonry and steel cutting. Project/OEM certification available upon request.",
     keyFeatures: [
       "Robust 2,000W motor delivering 6,500 rpm for 230mm cutting & grinding discs",
       "High-strength die-cast aluminum front gear housing for heat dissipation",
@@ -1043,7 +1113,10 @@ export const ALL_PRODUCTS: Product[] = [
     specs: [
       { label: "Model Number", value: "AG23081" },
       { label: "Product Category", value: "Angle Grinders" },
-      { label: "Certificate No.", value: "S1M-DH81-230 (CE, EMC)" },
+      {
+        label: "Certification Status",
+        value: "OEM Available — Certification available upon project / OEM request",
+      },
       { label: "Rated Voltage / Frequency", value: "230–240V / 110V~, 50/60Hz" },
       { label: "Input Power", value: "2,000 W" },
       { label: "No Load Speed", value: "6,500 rpm" },
@@ -1053,9 +1126,9 @@ export const ALL_PRODUCTS: Product[] = [
       DEFAULT_OEM_SPEC_ROW,
     ],
     seoTitle:
-      "AG23081 2000W Heavy-Duty 230mm Angle Grinder — CE/EMC OEM | KYIE",
+      "AG23081 2000W Heavy-Duty 230mm Angle Grinder — OEM Direct | KYIE",
     seoDescription:
-      "Factory direct 2000W 230mm heavy-duty angle grinder Mod. AG23081 (S1M-DH81-230, CE/EMC) with 3-position main handle and aluminum gear head.",
+      "Factory direct 2000W 230mm heavy-duty angle grinder Mod. AG23081 with 3-position main handle and aluminum gear head. Certification available upon project / OEM request.",
   },
   {
     model: "JS5581",
@@ -1571,7 +1644,8 @@ export const ALL_PRODUCTS: Product[] = [
     powerHighlight: "710 W",
     voltageHighlight: "230–240V / 110V~",
     speedHighlight: "800–1,600 rpm",
-    certifications: ["CE", "EMC"],
+    certifications: ["OEM Available"],
+    certificationNote: "Certification available upon project / OEM request",
     packingSize: "62.5 × 27 × 24 cm",
     packingQty: "1 pc / carton",
     netGrossWeight: "5.5 / 6 kg",
@@ -1581,7 +1655,7 @@ export const ALL_PRODUCTS: Product[] = [
     pcsPerCarton: 1,
     grossWeightKg: 6,
     summary:
-      "Telescopic 710W drywall and ceiling sander extending up to 170 cm with built-in 360° LED ring light, articulating sanding head, and dual round/triangular disc compatibility.",
+      "Telescopic 710W drywall and ceiling sander extending up to 170 cm with built-in 360° LED ring light, articulating sanding head, and dual round/triangular disc compatibility. Project/OEM certification available upon request.",
     keyFeatures: [
       "710W variable-speed motor (800–1,600 rpm) engineered for smooth ceiling & wall finishing",
       "Telescopic aluminum shaft extends up to 170 cm for high ceilings without ladders",
@@ -1598,7 +1672,10 @@ export const ALL_PRODUCTS: Product[] = [
     specs: [
       { label: "Model Number", value: "WS22502" },
       { label: "Product Category", value: "Drywall & Wall Sanders" },
-      { label: "Certifications", value: "CE, EMC" },
+      {
+        label: "Certification Status",
+        value: "OEM Available — Certification available upon project / OEM request",
+      },
       { label: "Rated Voltage / Frequency", value: "230–240V / 110V~, 50/60Hz" },
       { label: "Input Power", value: "710 W" },
       { label: "No Load Speed", value: "800–1,600 rpm" },
@@ -1612,9 +1689,9 @@ export const ALL_PRODUCTS: Product[] = [
       DEFAULT_OEM_SPEC_ROW,
     ],
     seoTitle:
-      "WS22502 710W Telescopic Drywall Sander (170cm, 360° LED) — CE/EMC | KYIE",
+      "WS22502 710W Telescopic Drywall Sander (170cm, 360° LED) — OEM | KYIE",
     seoDescription:
-      "OEM 710W telescopic drywall sander Mod. WS22502 (CE/EMC) extending to 170cm with 360° LED light, round/triangular heads & 4m dust hose.",
+      "OEM 710W telescopic drywall sander Mod. WS22502 extending to 170cm with 360° LED light, round/triangular heads & 4m dust hose. Certification available upon project / OEM request.",
   },
 
   // --- CATEGORY: Multi-Tools & Bench Grinders (2 additional models) ---
@@ -1740,8 +1817,8 @@ export const ALL_PRODUCTS: Product[] = [
     powerHighlight: "1,800 W",
     voltageHighlight: "230–240V / 110V~",
     speedHighlight: "0–450 / 0–750 rpm",
-    certifications: ["CE"],
-    certificateNo: "J1Z-DH81-125",
+    certifications: ["OEM Available"],
+    certificationNote: "Certification available upon project / OEM request",
     packingSize: "57 × 36 × 39 cm",
     packingQty: "2 pcs / carton",
     netGrossWeight: "13 / 14 kg",
@@ -1751,7 +1828,7 @@ export const ALL_PRODUCTS: Product[] = [
     pcsPerCarton: 2,
     grossWeightKg: 14,
     summary:
-      "Heavy-duty 1800W counter-rotating twin paddle mixer rated for up to 90 L mixing batches with 2-speed electronic control and quick-release paddle holders for mortar, plaster, and tile adhesive.",
+      "Heavy-duty 1800W counter-rotating twin paddle mixer rated for up to 90 L mixing batches with 2-speed electronic control and quick-release paddle holders for mortar, plaster, and tile adhesive. Project/OEM certification available upon request.",
     keyFeatures: [
       "High-power 1,800W drive engineered for up to 90 L heavy building compounds",
       "Counter-rotating 210 mm twin paddles eliminate bucket torque twist",
@@ -1763,7 +1840,10 @@ export const ALL_PRODUCTS: Product[] = [
     specs: [
       { label: "Model Number", value: "MX081" },
       { label: "Product Category", value: "Mixers" },
-      { label: "Certificate No.", value: "J1Z-DH81-125 (CE)" },
+      {
+        label: "Certification Status",
+        value: "OEM Available — Certification available upon project / OEM request",
+      },
       { label: "Rated Voltage / Frequency", value: "230–240V / 110V~, 50/60Hz" },
       { label: "Input Power", value: "1,800 W" },
       { label: "Max. Mixing Volume", value: "90 L" },
@@ -1773,9 +1853,9 @@ export const ALL_PRODUCTS: Product[] = [
       { label: "N.W. / G.W.", value: "13 / 14 kg" },
       DEFAULT_OEM_SPEC_ROW,
     ],
-    seoTitle: "MX081 1800W Twin Paddle Mortar Mixer (90L) — CE OEM | KYIE",
+    seoTitle: "MX081 1800W Twin Paddle Mortar Mixer (90L) — OEM Direct | KYIE",
     seoDescription:
-      "Factory direct 1800W twin paddle mixer Mod. MX081 (J1Z-DH81-125, CE) with 90L capacity, 210mm working diameter & quick-release paddles.",
+      "Factory direct 1800W twin paddle mixer Mod. MX081 with 90L capacity, 210mm working diameter & quick-release paddles. Certification available upon project / OEM request.",
   },
   {
     model: "MX072",
@@ -3075,9 +3155,78 @@ export const ALL_PRODUCTS: Product[] = [
   },
 ];
 
+export const ALL_PRODUCTS: Product[] = RAW_PRODUCTS.map((p) => ({
+  ...p,
+  sortOrder: PRODUCT_SORT_ORDER[p.model] ?? 999,
+})).sort((a, b) => a.sortOrder - b.sortOrder);
+
 export const FEATURED_PRODUCTS: Product[] = ALL_PRODUCTS.filter(
   (p) => p.isFeatured
 );
+
+export interface LineupGroup {
+  id: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  categories: NonAllCategory[];
+  href: string;
+}
+
+export const LINEUP_GROUPS: LineupGroup[] = [
+  {
+    id: "drywall-sanders",
+    title: "Drywall & Wall Sanders",
+    subtitle: "Telescopic & Wall/Floor Solutions",
+    image: "/images/WS22581.jpg",
+    categories: ["Drywall & Wall Sanders"],
+    href: "/products/?category=Drywall%20%26%20Wall%20Sanders",
+  },
+  {
+    id: "grinders-polishers",
+    title: "Angle Grinders & Polishers",
+    subtitle: "500W–1200W · GS/CE Certified",
+    image: "/images/AG12582.jpg",
+    categories: ["Angle Grinders", "Polishers"],
+    href: "/products/?group=grinders-polishers",
+  },
+  {
+    id: "drills",
+    title: "Drills & Impact Drills",
+    subtitle: "280W–750W · GS & cETLus Options",
+    image: "/images/ID1381.jpg",
+    categories: ["Impact Drills", "Electric Drills"],
+    href: "/products/?group=drills",
+  },
+  {
+    id: "sanders",
+    title: "Orbital, Delta & Multi Sanders",
+    subtitle: "3-in-1, Sheet, Rotary & Detail",
+    image: "/images/SD087.jpg",
+    categories: ["Sanders"],
+    href: "/products/?category=Sanders",
+  },
+  {
+    id: "saws-multitools",
+    title: "Saws & Multi-Tools",
+    subtitle: "Band Saws, Jig Saws, Circular & Oscillating",
+    image: "/images/MS12702.jpg",
+    categories: [
+      "Grinding & Cutting Tools",
+      "Jig Saws",
+      "Multi-Tools & Bench Grinders",
+    ],
+    href: "/products/?group=saws-multitools",
+  },
+  {
+    id: "mixers-rotary-garden",
+    title: "Mixers, Rotary Kits & Garden",
+    subtitle: "1600W Mixers, Rotary Kits & 20V Cordless",
+    image: "/images/CLM3381.jpg",
+    categories: ["Mixers", "Garden Tools", "Multi-Tools & Bench Grinders"],
+    href: "/products/?group=mixers-rotary-garden",
+  },
+];
 
 export const CATALOG_OVERVIEW_GROUPS: Array<{
   title: string;
@@ -3091,7 +3240,7 @@ export const CATALOG_OVERVIEW_GROUPS: Array<{
     category: "Electric Drills",
     summary:
       "280W–500W corded drills & screwdrivers including 40 Nm 2-speed and Intertek cETLus 120V North America configurations.",
-    models: ["ED1021", "ED1331", "ED1341", "ED1081"],
+    models: ["ED1081", "ED1021", "ED1331", "ED1341"],
     powerRange: "280W – 500W",
   },
   {
@@ -3100,13 +3249,13 @@ export const CATALOG_OVERVIEW_GROUPS: Array<{
     summary:
       "500W–750W 13mm GS/CE/EMC & FFU GOOD impact drills with single/two-speed switches, soft-grip & 100% Copper motor options.",
     models: [
+      "ID1381",
+      "ID1387",
       "ID1321",
       "ID1331",
       "ID1332",
       "TJID1301",
       "TJID1302",
-      "ID1381",
-      "ID1387",
     ],
     powerRange: "500W – 750W",
   },
@@ -3117,14 +3266,14 @@ export const CATALOG_OVERVIEW_GROUPS: Array<{
       "500W–2000W 115mm, 125mm & 230mm angle grinders including variable speed, slim-body, and optional soft-grip OEM models.",
     models: [
       "AG12582",
+      "AG11581",
+      "AG23081",
       "AG12501",
       "AG11531",
       "AG11532",
       "AG11543",
       "AG11508",
       "AG11504",
-      "AG11581",
-      "AG23081",
     ],
     powerRange: "500W – 2000W",
   },
@@ -3133,7 +3282,7 @@ export const CATALOG_OVERVIEW_GROUPS: Array<{
     category: "Polishers",
     summary:
       "800W–1200W rotary polishers (75mm spot repair & 180mm variable/heavy-duty D-handle polishers) with wool bonnets.",
-    models: ["P003", "P002", "P071"],
+    models: ["P071", "P003", "P002"],
     powerRange: "800W – 1200W",
   },
   {
@@ -3142,13 +3291,13 @@ export const CATALOG_OVERVIEW_GROUPS: Array<{
     summary:
       "350W–600W 55mm/65mm GS/CE/EMC, FFU GOOD & Intertek cETLus jig saws with variable speed, laser guide, and pendulum options.",
     models: [
+      "JS5581",
       "JS5504",
       "JS5531",
       "JS5532",
       "JS5541",
       "JS5571",
       "JS6521",
-      "JS5581",
     ],
     powerRange: "350W – 600W",
   },
@@ -3159,17 +3308,17 @@ export const CATALOG_OVERVIEW_GROUPS: Array<{
       "120W–450W 3-in-1 multifunction, orbital finishing sheet, random orbital, delta palm & mouse detail sanders with dust extraction.",
     models: [
       "SD087",
+      "SD089",
+      "SD090",
+      "SD085",
+      "SD083",
+      "SD081",
       "SD001",
       "SD031",
       "SD021",
       "SD004",
       "SD022",
       "SD034",
-      "SD085",
-      "SD089",
-      "SD090",
-      "SD081",
-      "SD083",
     ],
     powerRange: "120W – 450W",
   },
@@ -3194,7 +3343,7 @@ export const CATALOG_OVERVIEW_GROUPS: Array<{
     category: "Multi-Tools & Bench Grinders",
     summary:
       "250W oscillating multi-tools, 160W rotary tool kits (42 pcs), and 120W mini bench grinders (103 pcs).",
-    models: ["OS081", "SE7502", "MG081"],
+    models: ["OS081", "MG081", "SE7502"],
     powerRange: "120W – 250W",
   },
   {
@@ -3202,7 +3351,7 @@ export const CATALOG_OVERVIEW_GROUPS: Array<{
     category: "Mixers",
     summary:
       "1600W 6-speed M14 paint & mortar mixers and 1800W counter-rotating 90L twin paddle building mixers.",
-    models: ["MX081", "MX072"],
+    models: ["MX072", "MX081"],
     powerRange: "1600W – 1800W",
   },
   {

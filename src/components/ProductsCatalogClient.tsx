@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import {
   ALL_PRODUCTS,
+  LINEUP_GROUPS,
   PRODUCT_CATEGORIES,
   type Product,
   type ProductCategory,
@@ -56,6 +57,8 @@ function productMatchesQuery(product: Product, rawQuery: string): boolean {
 export function ProductsCatalogClient() {
   const searchParams = useSearchParams();
   const initialCategoryParam = searchParams.get("category");
+  const initialGroupParam = searchParams.get("group");
+
   const resolvedCategoryParam =
     initialCategoryParam === "Sanders & Polishers"
       ? "Sanders"
@@ -67,18 +70,42 @@ export function ProductsCatalogClient() {
       ? (resolvedCategoryParam as ProductCategory)
       : "All";
 
-  const [activeCategory, setActiveCategory] =
-    useState<ProductCategory>(validInitialCategory);
+  const validInitialGroupId: string | null =
+    initialGroupParam && LINEUP_GROUPS.some((g) => g.id === initialGroupParam)
+      ? initialGroupParam
+      : null;
+
+  const [activeCategory, setActiveCategory] = useState<ProductCategory>(
+    validInitialGroupId ? "All" : validInitialCategory
+  );
+  const [activeGroupId, setActiveGroupId] = useState<string | null>(
+    validInitialGroupId
+  );
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     if (
+      initialGroupParam &&
+      LINEUP_GROUPS.some((g) => g.id === initialGroupParam)
+    ) {
+      setActiveGroupId(initialGroupParam);
+      setActiveCategory("All");
+      return;
+    }
+
+    if (
       resolvedCategoryParam &&
       PRODUCT_CATEGORIES.includes(resolvedCategoryParam as ProductCategory)
     ) {
+      setActiveGroupId(null);
       setActiveCategory(resolvedCategoryParam as ProductCategory);
     }
-  }, [resolvedCategoryParam]);
+  }, [initialGroupParam, resolvedCategoryParam]);
+
+  const activeGroup = useMemo(() => {
+    if (!activeGroupId) return null;
+    return LINEUP_GROUPS.find((g) => g.id === activeGroupId) ?? null;
+  }, [activeGroupId]);
 
   const searchMatchedProducts = useMemo(() => {
     return ALL_PRODUCTS.filter((p) => productMatchesQuery(p, searchQuery));
@@ -106,12 +133,21 @@ export function ProductsCatalogClient() {
   }, [searchMatchedProducts]);
 
   const filteredProducts = useMemo(() => {
-    if (activeCategory === "All") return searchMatchedProducts;
-    return searchMatchedProducts.filter((p) => p.category === activeCategory);
-  }, [searchMatchedProducts, activeCategory]);
+    let base = searchMatchedProducts;
+    if (activeGroup) {
+      base = searchMatchedProducts.filter((p) =>
+        activeGroup.categories.includes(p.category)
+      );
+    } else if (activeCategory !== "All") {
+      base = searchMatchedProducts.filter((p) => p.category === activeCategory);
+    }
+    return [...base].sort((a, b) => a.sortOrder - b.sortOrder);
+  }, [searchMatchedProducts, activeGroup, activeCategory]);
 
   const hasActiveFilter =
-    activeCategory !== "All" || searchQuery.trim().length > 0;
+    activeCategory !== "All" ||
+    activeGroup !== null ||
+    searchQuery.trim().length > 0;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -152,6 +188,7 @@ export function ProductsCatalogClient() {
             <button
               type="button"
               onClick={() => {
+                setActiveGroupId(null);
                 setActiveCategory("All");
                 setSearchQuery("");
               }}
@@ -165,12 +202,17 @@ export function ProductsCatalogClient() {
         {/* Category Pills */}
         <div className="mt-3 flex flex-wrap gap-2">
           {PRODUCT_CATEGORIES.map((category) => {
-            const isSelected = activeCategory === category;
+            const isSelected = activeGroup
+              ? category !== "All" && activeGroup.categories.includes(category)
+              : activeCategory === category;
             return (
               <button
                 key={category}
                 type="button"
-                onClick={() => setActiveCategory(category)}
+                onClick={() => {
+                  setActiveGroupId(null);
+                  setActiveCategory(category);
+                }}
                 className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-bold transition-all sm:text-sm ${
                   isSelected
                     ? "bg-kyie-blue text-white shadow-sm"
@@ -199,11 +241,18 @@ export function ProductsCatalogClient() {
           Showing{" "}
           <strong className="text-slate-900">{filteredProducts.length}</strong>{" "}
           OEM power tool {filteredProducts.length === 1 ? "model" : "models"}
-          {activeCategory !== "All" && (
+          {activeGroup ? (
             <>
               {" "}
-              in <strong className="text-kyie-blue">{activeCategory}</strong>
+              in <strong className="text-kyie-blue">{activeGroup.title}</strong>
             </>
+          ) : (
+            activeCategory !== "All" && (
+              <>
+                {" "}
+                in <strong className="text-kyie-blue">{activeCategory}</strong>
+              </>
+            )
           )}
           {searchQuery.trim() && (
             <>
@@ -223,6 +272,7 @@ export function ProductsCatalogClient() {
           <button
             type="button"
             onClick={() => {
+              setActiveGroupId(null);
               setActiveCategory("All");
               setSearchQuery("");
             }}
@@ -251,7 +301,11 @@ export function ProductsCatalogClient() {
           <p className="text-base font-extrabold text-slate-900">
             No power tool models matched
             {searchQuery.trim() ? ` "${searchQuery.trim()}"` : ""}
-            {activeCategory !== "All" ? ` in ${activeCategory}` : ""}
+            {activeGroup
+              ? ` in ${activeGroup.title}`
+              : activeCategory !== "All"
+              ? ` in ${activeCategory}`
+              : ""}
           </p>
           <p className="mt-1.5 text-sm text-slate-600">
             Try clearing your search keyword or switching back to All
@@ -261,6 +315,7 @@ export function ProductsCatalogClient() {
             <button
               type="button"
               onClick={() => {
+                setActiveGroupId(null);
                 setActiveCategory("All");
                 setSearchQuery("");
               }}
