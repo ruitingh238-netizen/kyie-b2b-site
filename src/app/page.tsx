@@ -263,7 +263,7 @@ export default function HomePage() {
               href="/products/"
               className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-kyie-blue px-4 py-2.5 text-sm font-bold text-kyie-blue transition-colors hover:bg-kyie-blue hover:text-white"
             >
-              <span>Browse All 53 Models</span>
+              <span>Browse All 54 Models</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -283,7 +283,7 @@ export default function HomePage() {
                   Building a Full Supermarket Tool Range?
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                  Combine any of our 53 corded &amp; cordless models into a
+                  Combine any of our 54 corded &amp; cordless models into a
                   unified private-label line with matched Pantone housings,
                   multilingual retail boxes, and mixed 20GP/40HQ loading.
                 </p>

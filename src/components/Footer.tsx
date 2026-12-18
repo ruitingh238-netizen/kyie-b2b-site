@@ -74,7 +74,7 @@ export function Footer() {
                   href="/products/"
                   className="hover:text-white transition-colors"
                 >
-                  Full Product Catalog (53 Models)
+                  Full Product Catalog (54 Models)
                 </Link>
               </li>
               <li>

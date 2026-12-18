@@ -128,6 +128,7 @@ export const PRODUCT_SORT_ORDER: Record<string, number> = {
   SD004: 51,
   SD022: 52,
   SD034: 53,
+  TJAG12501: 54,
 };
 
 const DEFAULT_OEM_SPEC_ROW: SpecRow = {
@@ -3154,6 +3155,73 @@ const RAW_PRODUCTS: Array<Omit<Product, "sortOrder">> = [
     seoDescription:
       "OEM 180W / 280W 125mm rotary random orbital sander Mod. SD034 (GS/CE/EMC/FFU GOOD, 11,000 r/min) with dust bag & soft-grip options. 6 pcs/ctn.",
   },
+  {
+    model: "TJAG12501",
+    name: "710W / 750W Angle Grinder (125mm / 115mm · FFU GOOD)",
+    shortName: "710W / 750W Angle Grinder",
+    category: "Angle Grinders",
+    isFeatured: false,
+    image: "/images/TJ-AG12501.jpg",
+    powerHighlight: "710 W / 750 W",
+    voltageHighlight: "230-240V~ / 110V~",
+    speedHighlight: "12,000 r/min",
+    certifications: ["GS", "CE", "EMC", "FFU GOOD"],
+    packingSize: "72 × 33 × 26 cm",
+    packingQty: "10 pcs / carton",
+    netGrossWeight: "18 / 19 kg",
+    cartonLengthCm: 72,
+    cartonWidthCm: 33,
+    cartonHeightCm: 26,
+    pcsPerCarton: 10,
+    grossWeightKg: 19,
+    summary:
+      "GS/CE/EMC and FFU GOOD qualified 710W / 750W angle grinder (12,000 r/min) featuring top slide switch, ergonomic black soft-grip housing, and selectable 125mm standard or 115mm wheel guard configurations.",
+    keyFeatures: [
+      "Dual motor power options (710W promotional or 750W heavy-duty) running at 12,000 r/min",
+      "Supports both 125 mm standard (10 pcs/ctn) and 115 mm optional wheel guard setups",
+      "Top slide switch with ergonomic black soft-grip housing for secure single-hand control",
+      "Integrated spindle lock and two-position auxiliary side handle for fast disc changes",
+      "GS, CE, EMC & FFU GOOD certified for European retail chains and trade distributors",
+    ],
+    includedAccessories: [
+      "1 × Protective Wheel Guard (125mm or 115mm)",
+      "1 × Auxiliary Side Handle",
+      "1 × Pin Spanner",
+    ],
+    oemOptions: [
+      "Power options: 710W or 750W motor configurations",
+      "Wheel size options: 125mm (standard) or 115mm wheel guard/disc configuration",
+      "Top slide switch with ergonomic black soft-grip housing, custom Pantone housing color, custom global power cords & lengths (EU/VDE, UK/BS, US/UL, SAA, Brazil; 1.8m–4m), and private-label color box packaging",
+      "Packing — 125mm Standard (Estimator Default): 72 × 33 × 26 cm | 10 pcs/ctn | N.W./G.W.: 18 / 19 kg | 0.0618 CBM/ctn",
+      "Packing — 115mm Option: 65 × 33 × 26 cm | 10 pcs/ctn | N.W./G.W.: 16 / 17 kg | 0.0558 CBM/ctn",
+    ],
+    specs: [
+      { label: "Model Number", value: "TJAG12501" },
+      { label: "Product Category", value: "Angle Grinders" },
+      { label: "Certifications", value: "GS, CE, EMC, FFU GOOD" },
+      { label: "Rated Voltage", value: "230-240V~ / 110V~" },
+      { label: "Rated Frequency", value: "50/60 Hz" },
+      { label: "Input Power", value: "710 W / 750 W" },
+      { label: "No-Load Speed", value: "12000 r/min" },
+      {
+        label: "Grinding Wheel Dia.",
+        value: "125 mm (Optional 115 mm)",
+      },
+      {
+        label: "Packing — 125mm Standard",
+        value: "72 × 33 × 26 cm | 10 pcs/ctn | N.W./G.W.: 18 / 19 kg | 0.0618 CBM/ctn",
+      },
+      {
+        label: "Packing — 115mm Option",
+        value: "65 × 33 × 26 cm | 10 pcs/ctn | N.W./G.W.: 16 / 17 kg | 0.0558 CBM/ctn",
+      },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "TJAG12501 710W / 750W Angle Grinder (125mm / 115mm) — GS/CE/FFU OEM | KYIE",
+    seoDescription:
+      "Factory direct OEM 710W / 750W angle grinder Mod. TJAG12501 (GS/CE/EMC/FFU GOOD, 12,000 r/min) in 125mm or 115mm with top slide switch & soft grip. 10 pcs/ctn.",
+  },
 ];
 
 export const ALL_PRODUCTS: Product[] = RAW_PRODUCTS.map((p) => ({
@@ -3275,6 +3343,7 @@ export const CATALOG_OVERVIEW_GROUPS: Array<{
       "AG11543",
       "AG11508",
       "AG11504",
+      "TJAG12501",
     ],
     powerRange: "500W – 2000W",
   },
