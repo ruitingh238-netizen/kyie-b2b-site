@@ -11,7 +11,7 @@ import {
   Wind,
   Sprout,
 } from "lucide-react";
-import type { NonAllCategory } from "@/data/products";
+import { withImageVersion, type NonAllCategory } from "@/data/products";
 
 interface ProductImageProps {
   src: string;
@@ -147,10 +147,12 @@ export function ProductImage({
     );
   }
 
+  const versionedSrc = withImageVersion(src);
+
   return (
     <img
       ref={imgRef}
-      src={src}
+      src={versionedSrc}
       alt={alt}
       loading={size === "detail" ? "eager" : "lazy"}
       onError={() => setHasError(true)}

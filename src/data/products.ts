@@ -31,6 +31,15 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   "Garden Tools",
 ];
 
+export const PRODUCT_IMAGE_VERSION = "2";
+
+export function withImageVersion(src: string): string {
+  if (!src || !src.startsWith("/images/") || src.includes("?")) {
+    return src;
+  }
+  return `${src}?v=${PRODUCT_IMAGE_VERSION}`;
+}
+
 export interface SpecRow {
   label: string;
   value: string;

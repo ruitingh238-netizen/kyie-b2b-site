@@ -11,7 +11,7 @@ import {
   MessageCircle,
   Crosshair,
 } from "lucide-react";
-import type { Product } from "@/data/products";
+import { withImageVersion, type Product } from "@/data/products";
 import { SITE_CONFIG, getWhatsAppUrl } from "@/data/site";
 import { ProductImage } from "@/components/ProductImage";
 import { AddToQuoteButton } from "@/components/AddToQuoteButton";
@@ -104,7 +104,7 @@ export function ProductDetailHeroClient({
             })}
           </div>
 
-          <div className="flex aspect-square items-center justify-center bg-white pt-8">
+          <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-white p-3">
             <ProductImage
               src={activeImage}
               alt={`KYIE ${product.name} Mod. ${product.model}${
@@ -113,7 +113,7 @@ export function ProductDetailHeroClient({
               model={product.model}
               category={product.category}
               size="detail"
-              className="max-h-[440px] w-full object-contain transition-opacity duration-200"
+              className="h-full w-full object-contain transition-opacity duration-200"
             />
           </div>
         </div>
@@ -132,7 +132,7 @@ export function ProductDetailHeroClient({
             >
               <div className="flex h-14 w-16 shrink-0 items-center justify-center rounded border border-slate-100 bg-white p-1">
                 <img
-                  src={product.image}
+                  src={withImageVersion(product.image)}
                   alt={`${product.model} Standard (No Laser)`}
                   className="h-full w-full object-contain"
                 />
@@ -158,7 +158,7 @@ export function ProductDetailHeroClient({
             >
               <div className="flex h-14 w-16 shrink-0 items-center justify-center rounded border border-slate-100 bg-white p-1">
                 <img
-                  src={product.laserImage}
+                  src={withImageVersion(product.laserImage)}
                   alt={`${product.model} With Laser Guide`}
                   className="h-full w-full object-contain"
                 />
@@ -199,7 +199,7 @@ export function ProductDetailHeroClient({
                 >
                   <div className="flex h-14 w-16 shrink-0 items-center justify-center rounded border border-slate-100 bg-white p-1">
                     <img
-                      src={option.image}
+                      src={withImageVersion(option.image)}
                       alt={`${product.model} ${option.label}`}
                       className="h-full w-full object-contain"
                     />

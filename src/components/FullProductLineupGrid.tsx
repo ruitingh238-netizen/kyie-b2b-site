@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { ALL_PRODUCTS, LINEUP_GROUPS } from "@/data/products";
+import { ALL_PRODUCTS, LINEUP_GROUPS, withImageVersion } from "@/data/products";
 
 export function FullProductLineupGrid() {
   const groupsWithCounts = LINEUP_GROUPS.map((group) => {
@@ -52,9 +52,9 @@ export function FullProductLineupGrid() {
               href={group.href}
               className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-kyie-blue hover:shadow-card-hover"
             >
-              <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-slate-100 bg-white p-4 sm:p-6">
+              <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-slate-100 bg-white p-3">
                 <img
-                  src={group.image}
+                  src={withImageVersion(group.image)}
                   alt={`KYIE ${group.title} — ${group.subtitle}`}
                   loading="lazy"
                   className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"

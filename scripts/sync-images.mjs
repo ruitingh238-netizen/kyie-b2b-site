@@ -45,9 +45,16 @@ function syncImages() {
 
   const files = fs.readdirSync(SOURCE_DIR);
   let syncedCount = 0;
+  let preservedCount = 0;
   const missingModels = [];
 
   for (const model of MODEL_CODES) {
+    const destPath = path.join(TARGET_DIR, `${model}.jpg`);
+    if (fs.existsSync(destPath)) {
+      preservedCount++;
+      continue;
+    }
+
     const upperModel = model.toUpperCase();
 
     // Prefer exact match (e.g. P071.jpg) over prefixed Chinese filename (e.g. AG12582角磨.jpg)
@@ -67,7 +74,6 @@ function syncImages() {
 
     if (prefixMatch) {
       const srcPath = path.join(SOURCE_DIR, prefixMatch);
-      const destPath = path.join(TARGET_DIR, `${model}.jpg`);
       fs.copyFileSync(srcPath, destPath);
       syncedCount++;
     } else {
@@ -76,7 +82,7 @@ function syncImages() {
   }
 
   console.log(
-    `[sync-images] Synced ${syncedCount}/${MODEL_CODES.length} model images to public/images/.`
+    `[sync-images] Preserved ${preservedCount} standardized images, synced ${syncedCount} new images (${preservedCount + syncedCount}/${MODEL_CODES.length} ready in public/images/).`
   );
   if (missingModels.length > 0) {
     console.log(

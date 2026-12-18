@@ -19,7 +19,7 @@ export function ProductCard({
       {/* Top Studio Image Canvas */}
       <Link
         href={`/products/${product.model}/`}
-        className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-slate-100 bg-white p-6"
+        className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-slate-100 bg-white p-3"
       >
         {/* Industrial Red Model Badge */}
         <div className="absolute left-3.5 top-3.5 z-20 flex items-center gap-1.5">
@@ -59,7 +59,7 @@ export function ProductCard({
           model={product.model}
           category={product.category}
           size="card"
-          className="h-full w-full object-contain pt-5 transition-transform duration-300 group-hover:scale-105"
+          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
         />
 
         {product.laserImage && (

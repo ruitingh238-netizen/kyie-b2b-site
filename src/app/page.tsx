@@ -16,7 +16,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { FullProductLineupGrid } from "@/components/FullProductLineupGrid";
 import { QuickInquiryBar } from "@/components/QuickInquiryBar";
 import { DownloadCatalogButton } from "@/components/CatalogModalProvider";
-import { FEATURED_PRODUCTS } from "@/data/products";
+import { FEATURED_PRODUCTS, withImageVersion } from "@/data/products";
 import { CORE_METRICS, SITE_CONFIG, SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -125,11 +125,11 @@ export default function HomePage() {
                       GS · CE · EMC
                     </span>
                   </div>
-                  <div className="my-2 flex h-52 items-center justify-center bg-white p-1 sm:h-56">
+                  <div className="my-2 flex h-52 items-center justify-center bg-white p-2 sm:h-56">
                     <img
-                      src={heroShowcase[0].image}
+                      src={withImageVersion(heroShowcase[0].image)}
                       alt={heroShowcase[0].name}
-                      className="h-full w-full scale-105 object-contain transition-transform duration-300 group-hover:scale-110"
+                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
                   <div className="flex items-center justify-between border-t border-slate-100 pt-2.5">
@@ -160,11 +160,11 @@ export default function HomePage() {
                         {item.powerHighlight}
                       </span>
                     </div>
-                    <div className="my-1.5 flex h-28 items-center justify-center bg-white p-0.5">
+                    <div className="my-1.5 flex h-28 items-center justify-center bg-white p-1.5">
                       <img
-                        src={item.image}
+                        src={withImageVersion(item.image)}
                         alt={item.name}
-                        className="h-full w-full scale-105 object-contain transition-transform duration-300 group-hover:scale-110"
+                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
                     <p className="truncate text-xs font-bold text-slate-800 group-hover:text-kyie-blue transition-colors">
