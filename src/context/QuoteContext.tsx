@@ -15,7 +15,9 @@ import type { NonAllCategory, Product } from "@/data/products";
 const STORAGE_KEY = "kyie_quote_basket_v1";
 
 export interface QuoteBasketItem {
+  itemKey?: string;
   model: string;
+  variant?: string;
   name: string;
   shortName: string;
   image: string;
@@ -24,16 +26,25 @@ export interface QuoteBasketItem {
   qty: number;
 }
 
+export function getBasketItemKey(model: string, variant?: string): string {
+  const cleanVariant = variant?.trim();
+  return cleanVariant ? `${model}::${cleanVariant}` : model;
+}
+
 interface QuoteContextValue {
   items: QuoteBasketItem[];
   isDrawerOpen: boolean;
   openDrawer: () => void;
   closeDrawer: () => void;
-  addItem: (product: Product, defaultQty?: number) => void;
-  removeItem: (model: string) => void;
-  updateQty: (model: string, qty: number) => void;
+  addItem: (
+    product: Product,
+    defaultQty?: number,
+    options?: { variant?: string; imageOverride?: string }
+  ) => void;
+  removeItem: (itemKey: string) => void;
+  updateQty: (itemKey: string, qty: number) => void;
   clearBasket: () => void;
-  isInBasket: (model: string) => boolean;
+  isInBasket: (model: string, variant?: string) => boolean;
   totalModels: number;
   totalUnits: number;
 }
@@ -42,6 +53,7 @@ const QuoteContext = createContext<QuoteContextValue | undefined>(undefined);
 
 interface ToastState {
   model: string;
+  variant?: string;
   qty: number;
 }
 
@@ -95,15 +107,18 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const showToast = useCallback((model: string, qty: number) => {
-    if (toastTimerRef.current) {
-      clearTimeout(toastTimerRef.current);
-    }
-    setToast({ model, qty });
-    toastTimerRef.current = setTimeout(() => {
-      setToast(null);
-    }, 3400);
-  }, []);
+  const showToast = useCallback(
+    (model: string, qty: number, variant?: string) => {
+      if (toastTimerRef.current) {
+        clearTimeout(toastTimerRef.current);
+      }
+      setToast({ model, variant, qty });
+      toastTimerRef.current = setTimeout(() => {
+        setToast(null);
+      }, 3400);
+    },
+    []
+  );
 
   const openDrawer = useCallback(() => {
     setIsDrawerOpen(true);
@@ -115,40 +130,61 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const addItem = useCallback(
-    (product: Product, defaultQty = 500) => {
+    (
+      product: Product,
+      defaultQty = 500,
+      options?: { variant?: string; imageOverride?: string }
+    ) => {
       const safeQty = Math.max(1, Math.round(defaultQty));
+      const cleanVariant = options?.variant?.trim() || undefined;
+      const targetKey = getBasketItemKey(product.model, cleanVariant);
+      const itemImage = options?.imageOverride || product.image;
+
       setItems((prev) => {
-        const existing = prev.find((i) => i.model === product.model);
+        const existing = prev.find(
+          (i) => (i.itemKey || getBasketItemKey(i.model, i.variant)) === targetKey
+        );
         if (existing) {
           return prev;
         }
         return [
           ...prev,
           {
+            itemKey: targetKey,
             model: product.model,
+            variant: cleanVariant,
             name: product.name,
             shortName: product.shortName,
-            image: product.image,
+            image: itemImage,
             category: product.category,
             powerHighlight: product.powerHighlight,
             qty: safeQty,
           },
         ];
       });
-      showToast(product.model, safeQty);
+      showToast(product.model, safeQty, cleanVariant);
     },
     [showToast]
   );
 
-  const removeItem = useCallback((model: string) => {
-    setItems((prev) => prev.filter((item) => item.model !== model));
+  const removeItem = useCallback((targetKey: string) => {
+    setItems((prev) =>
+      prev.filter(
+        (item) =>
+          (item.itemKey || getBasketItemKey(item.model, item.variant)) !==
+          targetKey
+      )
+    );
   }, []);
 
-  const updateQty = useCallback((model: string, qty: number) => {
+  const updateQty = useCallback((targetKey: string, qty: number) => {
     const safeQty = Number.isFinite(qty) && qty > 0 ? Math.round(qty) : 1;
     setItems((prev) =>
       prev.map((item) =>
-        item.model === model ? { ...item, qty: safeQty } : item
+        (item.itemKey || getBasketItemKey(item.model, item.variant)) ===
+        targetKey
+          ? { ...item, qty: safeQty }
+          : item
       )
     );
   }, []);
@@ -158,7 +194,14 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const isInBasket = useCallback(
-    (model: string) => items.some((item) => item.model === model),
+    (model: string, variant?: string) => {
+      const targetKey = getBasketItemKey(model, variant);
+      return items.some(
+        (item) =>
+          (item.itemKey || getBasketItemKey(item.model, item.variant)) ===
+          targetKey
+      );
+    },
     [items]
   );
 
@@ -211,7 +254,8 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
           <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
           <div className="min-w-0 flex-1 text-xs leading-snug">
             <p className="font-bold">
-              Added Mod. {toast.model} ({toast.qty} pcs)
+              Added Mod. {toast.model}
+              {toast.variant ? ` — ${toast.variant}` : ""} ({toast.qty} pcs)
             </p>
             <p className="text-blue-200">
               Continue browsing or open basket to mix container models.

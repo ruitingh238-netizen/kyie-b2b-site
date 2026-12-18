@@ -8,14 +8,18 @@ import { useQuoteBasket } from "@/context/QuoteContext";
 interface AddToQuoteButtonProps {
   product: Product;
   variant?: "card" | "detail";
+  selectedVariant?: string;
+  imageOverride?: string;
 }
 
 export function AddToQuoteButton({
   product,
   variant = "card",
+  selectedVariant,
+  imageOverride,
 }: AddToQuoteButtonProps) {
   const { addItem, isInBasket, openDrawer } = useQuoteBasket();
-  const added = isInBasket(product.model);
+  const added = isInBasket(product.model, selectedVariant);
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -24,7 +28,7 @@ export function AddToQuoteButton({
       openDrawer();
       return;
     }
-    addItem(product, 500);
+    addItem(product, 500, { variant: selectedVariant, imageOverride });
   };
 
   if (variant === "detail") {

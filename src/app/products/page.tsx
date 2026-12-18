@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title:
     "OEM Power Tools Catalog | Drills, Angle Grinders, Jig Saws & Sanders | KYIE",
   description:
-    "Browse 54 GS/CE/EMC & cETLus certified OEM/ODM power tools from KYIE (Yongkang Kangye): electric drills, impact drills, angle grinders, rotary polishers, jig saws, sanders, drywall sanders, oscillating tools, 20V lawn mowers & mixers. MOQ 500 pcs.",
+    "Browse 60 GS/CE/EMC & cETLus certified OEM/ODM power tools from KYIE (Yongkang Kangye): electric drills, impact drills, angle grinders, rotary polishers, jig saws, circular saws, sanders, drywall sanders, oscillating tools, 20V lawn mowers & mixers. MOQ 500 pcs.",
   alternates: {
     canonical: `${SITE_URL}/products/`,
   },
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title:
       "OEM Power Tools Catalog | Drills, Angle Grinders, Jig Saws & Sanders | KYIE",
     description:
-      "Browse 54 GS/CE/EMC & cETLus certified OEM/ODM power tools from KYIE (Yongkang Kangye): electric drills, impact drills, angle grinders, rotary polishers, jig saws, sanders, drywall sanders, oscillating tools, 20V lawn mowers & mixers. MOQ 500 pcs.",
+      "Browse 60 GS/CE/EMC & cETLus certified OEM/ODM power tools from KYIE (Yongkang Kangye): electric drills, impact drills, angle grinders, rotary polishers, jig saws, circular saws, sanders, drywall sanders, oscillating tools, 20V lawn mowers & mixers. MOQ 500 pcs.",
   },
 };
 
@@ -38,7 +38,7 @@ export default function ProductsPage() {
             <p className="mt-2.5 max-w-3xl text-sm text-blue-100 sm:text-base">
               Engineered for European supermarkets, DIY chain stores, and
               regional distributors. Filter across 11 core categories, review
-              detailed GS/CE/EMC &amp; cETLus technical datasheets for all 54
+              detailed GS/CE/EMC &amp; cETLus technical datasheets for all 60
               models, and request factory-direct FOB Ningbo pricing.
             </p>
           </div>

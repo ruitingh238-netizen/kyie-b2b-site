@@ -49,6 +49,7 @@ const QUANTITY_OPTIONS = [
 export function ContactFormClient() {
   const searchParams = useSearchParams();
   const modelParam = searchParams.get("model") || "";
+  const configParam = searchParams.get("config") || "";
   const qtyParam = searchParams.get("qty") || "";
 
   const modelOptions = getAllModelOptions();
@@ -62,7 +63,7 @@ export function ContactFormClient() {
     estimatedQuantity: qtyParam || "500–1,000 pcs (Standard MOQ)",
     targetMarket: TARGET_MARKET_PLUG_OPTIONS[0],
     customPlugSpec: "",
-    message: "",
+    message: configParam ? `Preferred Configuration: ${configParam}` : "",
   });
 
   const [includeBasket, setIncludeBasket] = useState(true);
@@ -77,10 +78,16 @@ export function ContactFormClient() {
     if (modelParam) {
       setForm((prev) => ({ ...prev, targetModel: modelParam }));
     }
+    if (configParam) {
+      setForm((prev) => ({
+        ...prev,
+        message: prev.message || `Preferred Configuration: ${configParam}`,
+      }));
+    }
     if (qtyParam) {
       setForm((prev) => ({ ...prev, estimatedQuantity: qtyParam }));
     }
-  }, [modelParam, qtyParam]);
+  }, [modelParam, configParam, qtyParam]);
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -96,6 +103,7 @@ export function ContactFormClient() {
       model: string;
       shortName: string;
       qty: number | string;
+      variant?: string;
     }> = [];
 
     const trimmedTarget = form.targetModel.trim();
@@ -105,6 +113,10 @@ export function ContactFormClient() {
         model: matched ? matched.model : trimmedTarget,
         shortName: matched ? matched.shortName : "",
         qty: form.estimatedQuantity,
+        variant:
+          matched && configParam && matched.model.toLowerCase() === modelParam.toLowerCase()
+            ? configParam
+            : undefined,
       });
     }
 
@@ -115,6 +127,7 @@ export function ContactFormClient() {
             model: b.model,
             shortName: b.shortName,
             qty: b.qty,
+            variant: b.variant,
           });
         }
       }

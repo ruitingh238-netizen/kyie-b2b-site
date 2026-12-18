@@ -61,6 +61,13 @@ export function ProductCard({
           size="card"
           className="h-full w-full object-contain pt-5 transition-transform duration-300 group-hover:scale-105"
         />
+
+        {product.laserImage && (
+          <span className="absolute bottom-3 left-3.5 z-20 inline-flex items-center gap-1.5 rounded-full border border-kyie-red/25 bg-white/95 px-2.5 py-0.5 text-[10px] font-extrabold text-kyie-red shadow-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-kyie-red" />
+            Optional Laser
+          </span>
+        )}
       </Link>
 
       {/* Content Area */}

@@ -28,7 +28,7 @@ export interface ContainerLoadingEstimate {
 }
 
 export function calculateContainerEstimate(
-  items: Array<{ model: string; qty: number }>
+  items: Array<{ itemKey?: string; model: string; qty: number }>
 ): ContainerLoadingEstimate {
   const lines: ContainerLineEstimate[] = [];
   const byModel: Record<string, ContainerLineEstimate> = {};
@@ -66,7 +66,11 @@ export function calculateContainerEstimate(
     };
 
     lines.push(line);
-    byModel[product.model] = line;
+    const lookupKey = item.itemKey || product.model;
+    byModel[lookupKey] = line;
+    if (!byModel[product.model]) {
+      byModel[product.model] = line;
+    }
 
     totalCartons += cartons;
     totalCbm += cbm;

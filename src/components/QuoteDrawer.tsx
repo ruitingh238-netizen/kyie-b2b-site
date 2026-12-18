@@ -132,6 +132,7 @@ export function QuoteDrawer() {
         model: item.model,
         shortName: item.shortName,
         qty: item.qty,
+        variant: item.variant,
       }))
     );
 
@@ -290,9 +291,15 @@ export function QuoteDrawer() {
 
                 <ul className="mt-3 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
                   {items.map((item) => {
-                    const lineEst = estimate.byModel[item.model];
+                    const itemKey = item.itemKey || item.model;
+                    const lineEst =
+                      estimate.byModel[itemKey] || estimate.byModel[item.model];
+                    const isLaser = Boolean(
+                      item.variant?.toLowerCase().includes("laser") &&
+                        !item.variant?.toLowerCase().includes("no laser")
+                    );
                     return (
-                      <li key={item.model} className="p-3">
+                      <li key={itemKey} className="p-3">
                         <div className="flex items-center gap-3">
                           <Link
                             href={`/products/${item.model}/`}
@@ -310,13 +317,27 @@ export function QuoteDrawer() {
                           </Link>
 
                           <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex flex-wrap items-center gap-1.5">
                               <span className="rounded bg-kyie-red px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
                                 {item.model}
                               </span>
                               <span className="text-[11px] font-semibold text-kyie-blue">
                                 {item.powerHighlight}
                               </span>
+                              {item.variant && (
+                                <span
+                                  className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                                    isLaser
+                                      ? "border border-kyie-red/25 bg-red-50 text-kyie-red"
+                                      : "border border-slate-200 bg-slate-100 text-slate-700"
+                                  }`}
+                                >
+                                  {isLaser && (
+                                    <span className="h-1.5 w-1.5 rounded-full bg-kyie-red" />
+                                  )}
+                                  {item.variant}
+                                </span>
+                              )}
                               {lineEst && (
                                 <span className="ml-auto text-[11px] font-semibold text-slate-500 tabular-nums">
                                   {lineEst.cartons} ctns ·{" "}
@@ -334,20 +355,20 @@ export function QuoteDrawer() {
 
                             <div className="mt-2 flex flex-wrap items-center gap-2">
                               <label
-                                htmlFor={`drawer-qty-${item.model}`}
+                                htmlFor={`drawer-qty-${itemKey}`}
                                 className="text-[11px] font-semibold text-slate-500"
                               >
                                 Qty:
                               </label>
                               <input
-                                id={`drawer-qty-${item.model}`}
+                                id={`drawer-qty-${itemKey}`}
                                 type="number"
                                 min={1}
                                 step={50}
                                 value={item.qty}
                                 onChange={(e) =>
                                   updateQty(
-                                    item.model,
+                                    itemKey,
                                     Number.parseInt(e.target.value, 10) || 1
                                   )
                                 }
@@ -366,7 +387,7 @@ export function QuoteDrawer() {
 
                           <button
                             type="button"
-                            onClick={() => removeItem(item.model)}
+                            onClick={() => removeItem(itemKey)}
                             aria-label={`Remove ${item.model} from basket`}
                             className="shrink-0 rounded-md p-2 text-slate-400 hover:bg-red-50 hover:text-kyie-red transition-colors"
                           >
@@ -386,7 +407,7 @@ export function QuoteDrawer() {
                             <button
                               type="button"
                               onClick={() =>
-                                updateQty(item.model, lineEst.roundedFullQty)
+                                updateQty(itemKey, lineEst.roundedFullQty)
                               }
                               className="font-bold text-kyie-blue hover:underline tabular-nums"
                             >

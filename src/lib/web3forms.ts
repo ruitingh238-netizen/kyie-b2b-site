@@ -36,6 +36,7 @@ export interface FormatProductLineInput {
   model: string;
   shortName: string;
   qty: number | string;
+  variant?: string;
 }
 
 export function formatProductsList(items: FormatProductLineInput[]): string {
@@ -47,9 +48,12 @@ export function formatProductsList(items: FormatProductLineInput[]): string {
     .map((item, idx) => {
       const qtyStr =
         typeof item.qty === "number" ? `${item.qty} pcs` : String(item.qty);
-      const label = item.shortName
-        ? `${item.model} (${item.shortName})`
+      const modelWithVariant = item.variant
+        ? `${item.model} — ${item.variant}`
         : item.model;
+      const label = item.shortName
+        ? `${modelWithVariant} (${item.shortName})`
+        : modelWithVariant;
       return `${idx + 1}. ${label} - Qty: ${qtyStr}`;
     })
     .join("\n");

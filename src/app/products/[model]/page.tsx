@@ -5,19 +5,15 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
-  CheckCircle2,
   ShieldCheck,
   Package,
   Truck,
   Wrench,
-  FileCheck2,
-  MessageCircle,
 } from "lucide-react";
 import { ALL_PRODUCTS, getProductByModel } from "@/data/products";
-import { SITE_CONFIG, SITE_URL, getWhatsAppUrl } from "@/data/site";
+import { SITE_URL } from "@/data/site";
 import { ProductCard } from "@/components/ProductCard";
-import { ProductImage } from "@/components/ProductImage";
-import { AddToQuoteButton } from "@/components/AddToQuoteButton";
+import { ProductDetailHeroClient } from "@/components/ProductDetailHeroClient";
 
 export function generateStaticParams() {
   return ALL_PRODUCTS.map((product) => ({
@@ -80,10 +76,6 @@ export default async function ProductDetailPage({
   );
   const relatedProducts = [...sameCategory, ...otherFeatured].slice(0, 3);
 
-  const whatsappInquiryUrl = getWhatsAppUrl(
-    `Hello KYIE Team, I would like to request an FOB Ningbo quotation and container loading details for Mod. ${product.model} (${product.name}).`
-  );
-
   return (
     <div className="bg-white">
       {/* Breadcrumb Bar */}
@@ -122,211 +114,7 @@ export default async function ProductDetailPage({
 
       {/* Main Product Hero Detail Section */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          {/* Left Column: High-Res Product Studio Viewer or Deep-Blue Industrial Placeholder */}
-          <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-card sm:p-10">
-              <div className="absolute left-5 top-5 z-20 flex items-center gap-2">
-                <span className="rounded bg-kyie-red px-3 py-1 font-mono text-sm font-bold tracking-wide text-white shadow-sm">
-                  Mod. {product.model}
-                </span>
-              </div>
-
-              <div className="absolute right-5 top-5 z-20 flex flex-wrap gap-1.5">
-                {product.certifications.map((cert) => {
-                  const isOemOnly = cert === "OEM Available";
-                  return (
-                    <span
-                      key={cert}
-                      className={`rounded border px-2 py-1 text-xs font-extrabold ${
-                        isOemOnly
-                          ? "border-slate-300 bg-slate-100 text-slate-700"
-                          : "border-kyie-blue/25 bg-kyie-blue-tint text-kyie-blue"
-                      }`}
-                    >
-                      {cert}
-                    </span>
-                  );
-                })}
-              </div>
-
-              <div className="flex aspect-square items-center justify-center bg-white pt-8">
-                <ProductImage
-                  src={product.image}
-                  alt={`KYIE ${product.name} Mod. ${product.model}`}
-                  model={product.model}
-                  category={product.category}
-                  size="detail"
-                  className="max-h-[440px] w-full object-contain"
-                />
-              </div>
-            </div>
-
-            {/* Commercial B2B Trade Terms Strip */}
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {[
-                { label: "Standard MOQ", value: "500 pcs" },
-                { label: "Lead Time", value: "45–90 Days" },
-                { label: "Packing Qty", value: product.packingQty },
-                { label: "Export Port", value: "FOB Ningbo" },
-              ].map((term) => (
-                <div
-                  key={term.label}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-3 text-center"
-                >
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                    {term.label}
-                  </p>
-                  <p className="mt-0.5 text-sm font-extrabold text-kyie-blue tabular-nums">
-                    {term.value}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Column: Overview, Key Features, Accessories & Primary CTA */}
-          <div className="lg:col-span-6">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-extrabold uppercase tracking-widest text-kyie-blue">
-                {product.category}
-              </span>
-              {product.certificateNo && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 border border-emerald-200">
-                  <FileCheck2 className="h-3.5 w-3.5" />
-                  Cert No.: {product.certificateNo}
-                </span>
-              )}
-              {!product.certificateNo && product.certificationNote && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700">
-                  {product.certificationNote}
-                </span>
-              )}
-            </div>
-
-            <h1 className="mt-2.5 text-2xl font-black tracking-tight text-slate-900 sm:text-4xl">
-              {product.name}
-            </h1>
-
-            <p className="mt-3.5 text-sm leading-relaxed text-slate-600 sm:text-base">
-              {product.summary}
-            </p>
-
-            {/* Quick Spec Highlights */}
-            <div className="mt-5 grid grid-cols-3 gap-3 rounded-lg border border-kyie-blue/15 bg-kyie-blue-tint p-4">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  Power / Rating
-                </p>
-                <p className="mt-0.5 text-base font-black text-kyie-blue tabular-nums">
-                  {product.powerHighlight}
-                </p>
-              </div>
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  No Load Speed
-                </p>
-                <p className="mt-0.5 text-sm font-black text-slate-900 tabular-nums sm:text-base">
-                  {product.speedHighlight}
-                </p>
-              </div>
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  N.W. / G.W.
-                </p>
-                <p className="mt-0.5 text-base font-black text-slate-900 tabular-nums">
-                  {product.netGrossWeight}
-                </p>
-              </div>
-            </div>
-
-            {/* Key Features */}
-            <div className="mt-6">
-              <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-900">
-                Key Product Features
-              </h2>
-              <ul className="mt-3 space-y-2.5">
-                {product.keyFeatures.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex items-start gap-2.5 text-sm text-slate-700"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-kyie-blue" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Included Standard Accessories */}
-            <div className="mt-6 rounded-lg border border-slate-200 bg-slate-50 p-4">
-              <div className="flex items-center gap-2 text-sm font-extrabold text-slate-900">
-                <Package className="h-4 w-4 text-kyie-red" />
-                <span>Included Standard Accessories</span>
-              </div>
-              <ul className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                {product.includedAccessories.map((acc) => (
-                  <li
-                    key={acc}
-                    className="flex items-start gap-2 text-xs font-medium text-slate-700"
-                  >
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-kyie-blue" />
-                    <span>{acc}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* B2B OEM / ODM Configuration Options (when model offers configurable tiers) */}
-            {product.oemOptions && product.oemOptions.length > 0 && (
-              <div className="mt-4 rounded-lg border border-kyie-blue/20 bg-kyie-blue-tint/70 p-4">
-                <div className="flex items-center gap-2 text-sm font-extrabold text-kyie-blue">
-                  <Wrench className="h-4 w-4 text-kyie-blue" />
-                  <span>OEM / ODM B2B Configuration Options</span>
-                </div>
-                <ul className="mt-2.5 space-y-1.5">
-                  {product.oemOptions.map((opt) => (
-                    <li
-                      key={opt}
-                      className="flex items-start gap-2 text-xs font-semibold text-slate-700"
-                    >
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-kyie-red" />
-                      <span>{opt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* Primary Inquiry CTAs */}
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <AddToQuoteButton product={product} variant="detail" />
-
-              <Link
-                href={`/contact/?model=${encodeURIComponent(product.model)}`}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-kyie-red px-6 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:bg-kyie-red-dark sm:text-base"
-              >
-                <span>Inquire About This Model</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-
-              <a
-                href={whatsappInquiryUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-[#25D366] bg-white px-5 py-3.5 text-sm font-bold text-[#15803D] transition-colors hover:bg-[#25D366] hover:text-white"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>WhatsApp Quote</span>
-              </a>
-            </div>
-
-            <p className="mt-3 text-xs text-slate-500">
-              {SITE_CONFIG.responseTime} Payment terms:{" "}
-              {SITE_CONFIG.terms.payment}.
-            </p>
-          </div>
-        </div>
+        <ProductDetailHeroClient product={product} />
 
         {/* Full Technical Specification Table */}
         <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
