@@ -36,6 +36,13 @@ export interface SpecRow {
   value: string;
 }
 
+export interface ProductConfigOption {
+  label: string;
+  subtitle: string;
+  image: string;
+  accent?: "blue" | "red";
+}
+
 export interface Product {
   model: string;
   sortOrder: number;
@@ -45,6 +52,8 @@ export interface Product {
   isFeatured: boolean;
   image: string;
   laserImage?: string;
+  configOptionTitle?: string;
+  configOptions?: ProductConfigOption[];
   powerHighlight: string;
   voltageHighlight: string;
   speedHighlight: string;
@@ -72,7 +81,7 @@ export interface Product {
  * Tiered merchandising sortOrder:
  * - Tier 1 (1–21): EU-certified core focus models
  * - Tier 2 (22–25): Uncertified models (OEM Available)
- * - Tier 3 (26–63): Extended OEM catalog
+ * - Tier 3 (26–69): Extended OEM catalog
  */
 export const PRODUCT_SORT_ORDER: Record<string, number> = {
   // Tier 1 (1–21)
@@ -141,6 +150,12 @@ export const PRODUCT_SORT_ORDER: Record<string, number> = {
   BL2301: 61,
   BL2302: 62,
   BL3501: 63,
+  ID1305: 64,
+  ID1311: 65,
+  ID1335: 66,
+  ID1341: 67,
+  ID1371: 68,
+  ID1372: 69,
 };
 
 const DEFAULT_OEM_SPEC_ROW: SpecRow = {
@@ -700,6 +715,21 @@ const RAW_PRODUCTS: Array<Omit<Product, "sortOrder">> = [
     category: "Impact Drills",
     isFeatured: false,
     image: "/images/ID1331.jpg",
+    configOptionTitle: "Housing / Grip Finish Option",
+    configOptions: [
+      {
+        label: "With Black Soft Grip",
+        subtitle: "Overmolded Rubber Grip",
+        image: "/images/ID1331.jpg",
+        accent: "blue",
+      },
+      {
+        label: "No Black Soft Grip",
+        subtitle: "Standard Molded Housing",
+        image: "/images/ID1331-no-black.jpg",
+        accent: "blue",
+      },
+    ],
     powerHighlight: "500 W",
     voltageHighlight: "230–240V~ / 110V~",
     speedHighlight: "0–3,100 r/min",
@@ -762,6 +792,21 @@ const RAW_PRODUCTS: Array<Omit<Product, "sortOrder">> = [
     category: "Impact Drills",
     isFeatured: false,
     image: "/images/ID1332.jpg",
+    configOptionTitle: "Series Housing Option",
+    configOptions: [
+      {
+        label: "ID1332 Housing",
+        subtitle: "Reinforced Standard Shell",
+        image: "/images/ID1332.jpg",
+        accent: "blue",
+      },
+      {
+        label: "ID1301 Series Housing",
+        subtitle: "Alternate Series Shell",
+        image: "/images/ID1301.jpg",
+        accent: "blue",
+      },
+    ],
     powerHighlight: "500 W",
     voltageHighlight: "230–240V~ / 110V~",
     speedHighlight: "0–3,000 r/min",
@@ -2449,6 +2494,21 @@ const RAW_PRODUCTS: Array<Omit<Product, "sortOrder">> = [
     category: "Jig Saws",
     isFeatured: false,
     image: "/images/JS5504.jpg",
+    configOptionTitle: "Housing Finish Option",
+    configOptions: [
+      {
+        label: "Standard (Silver Accent)",
+        subtitle: "With Silver Soft-Grip Front",
+        image: "/images/JS5504.jpg",
+        accent: "blue",
+      },
+      {
+        label: "No Silver Soft Grip",
+        subtitle: "Base Molded Finish",
+        image: "/images/JS5504-no-silver.jpg",
+        accent: "blue",
+      },
+    ],
     powerHighlight: "450 W",
     voltageHighlight: "230-240V~ / 110V~",
     speedHighlight: "3,000 r/min",
@@ -3797,6 +3857,381 @@ const RAW_PRODUCTS: Array<Omit<Product, "sortOrder">> = [
     seoDescription:
       "Factory direct OEM 800W 2-in-1 electric blower & vacuum Mod. BL3501 (GS/CE/EMC/FFU GOOD, 3.5 m³/min) with fabric dust bag. 4 pcs/carton.",
   },
+
+  // --- CATEGORY: Impact Drills (6 new models) ---
+  {
+    model: "ID1305",
+    name: "500W / 600W Two-Speed Impact Drill (13mm)",
+    shortName: "500W / 600W Two-Speed Impact Drill",
+    category: "Impact Drills",
+    isFeatured: false,
+    image: "/images/ID1305.jpg",
+    powerHighlight: "500 W / 600 W",
+    voltageHighlight: "230-240V~ / 110V~",
+    speedHighlight: "0–3,000 r/min",
+    certifications: ["GS", "CE", "EMC", "RoHS"],
+    packingSize: "37 × 28 × 50 cm",
+    packingQty: "10 pcs / carton",
+    netGrossWeight: "17 / 18 kg",
+    cartonLengthCm: 37,
+    cartonWidthCm: 28,
+    cartonHeightCm: 50,
+    pcsPerCarton: 10,
+    grossWeightKg: 18,
+    summary:
+      "GS, CE, EMC & RoHS certified 500W / 600W 13mm impact drill featuring optional two-speed mechanical gearbox and ergonomic side handle for masonry, wood, and metal drilling.",
+    keyFeatures: [
+      "Configurable 500W or 600W motor output at 0–3,000 r/min",
+      "Optional two-speed mechanical gearbox for high-torque and high-speed drilling",
+      "13 mm heavy-duty chuck with included auxiliary side handle & depth gauge",
+      "10 pcs/carton export layout (0.0518 CBM/ctn, 17/18 kg)",
+      "Full GS, CE, EMC & RoHS compliance for European DIY supermarkets",
+    ],
+    includedAccessories: [
+      "1 × Auxiliary Side Handle",
+      "1 × Depth Gauge",
+      "1 × Chuck Key",
+    ],
+    oemOptions: [
+      "Two-speed gear configuration (500W or 600W motor rating)",
+      "Custom Pantone housing color matching & private-label nameplate",
+      "Custom global power cords & lengths (EU/VDE, UK/BS, US/UL, SAA, Brazil; 1.8m–4m)",
+      "Private-label retail color box packaging (10 pcs / master carton)",
+    ],
+    specs: [
+      { label: "Model Number", value: "ID1305" },
+      { label: "Product Category", value: "Impact Drills" },
+      { label: "Certifications", value: "GS, CE, EMC, RoHS" },
+      { label: "Rated Voltage", value: "230-240V~ / 110V~" },
+      { label: "Rated Frequency", value: "50/60 Hz" },
+      { label: "Input Power", value: "500 W / 600 W" },
+      {
+        label: "No-Load Speed",
+        value: "0-3000 r/min (Two-speed gearbox option available)",
+      },
+      { label: "Chuck Size", value: "13 mm" },
+      {
+        label: "Packing Size & Qty",
+        value: "37 × 28 × 50 cm / 10 pcs (0.0518 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "17 / 18 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "ID1305 500W / 600W Two-Speed Impact Drill (13mm) — GS/CE/EMC OEM | KYIE",
+    seoDescription:
+      "Factory direct OEM 500W / 600W 13mm impact drill Mod. ID1305 (GS/CE/EMC/RoHS, 0-3,000 r/min) with two-speed gearbox option. 10 pcs/carton.",
+  },
+  {
+    model: "ID1311",
+    name: "710W / 750W Impact Drill (13mm)",
+    shortName: "710W / 750W Impact Drill",
+    category: "Impact Drills",
+    isFeatured: false,
+    image: "/images/ID1311.jpg",
+    powerHighlight: "710 W / 750 W",
+    voltageHighlight: "230-240V~ / 110V~",
+    speedHighlight: "0–2,900 r/min",
+    certifications: ["GS", "CE", "EMC", "RoHS"],
+    packingSize: "40 × 30 × 53 cm",
+    packingQty: "10 pcs / carton",
+    netGrossWeight: "19 / 20 kg",
+    cartonLengthCm: 40,
+    cartonWidthCm: 30,
+    cartonHeightCm: 53,
+    pcsPerCarton: 10,
+    grossWeightKg: 20,
+    summary:
+      "Mid-weight 710W / 750W 13mm GS/CE/EMC & RoHS certified impact drill running at 0–2,900 r/min with reinforced gear housing, auxiliary side handle, and depth gauge.",
+    keyFeatures: [
+      "Selectable 710W or 750W motor platform delivering 0–2,900 r/min",
+      "13 mm chuck with locking side handle and precision depth stop rod",
+      "Forward/reverse lever and variable-speed trigger with lock-on button",
+      "10 pcs/carton export layout (0.0636 CBM/ctn, 19/20 kg)",
+      "GS, CE, EMC & RoHS compliant with custom housing color & cord options",
+    ],
+    includedAccessories: [
+      "1 × Auxiliary Side Handle",
+      "1 × Depth Gauge",
+      "1 × Chuck Key",
+    ],
+    oemOptions: [
+      "710W or 750W motor configurations",
+      "Auxiliary side handle & depth gauge included",
+      "Custom Pantone housing color matching & private-label branding",
+      "Custom global power cords & lengths (EU/VDE, UK/BS, US/UL, SAA, Brazil; 1.8m–4m)",
+    ],
+    specs: [
+      { label: "Model Number", value: "ID1311" },
+      { label: "Product Category", value: "Impact Drills" },
+      { label: "Certifications", value: "GS, CE, EMC, RoHS" },
+      { label: "Rated Voltage", value: "230-240V~ / 110V~" },
+      { label: "Rated Frequency", value: "50/60 Hz" },
+      { label: "Input Power", value: "710 W / 750 W" },
+      { label: "No-Load Speed", value: "0-2900 r/min" },
+      { label: "Chuck Size", value: "13 mm" },
+      {
+        label: "Packing Size & Qty",
+        value: "40 × 30 × 53 cm / 10 pcs (0.0636 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "19 / 20 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "ID1311 710W / 750W Impact Drill (13mm) — GS/CE/EMC/RoHS OEM | KYIE",
+    seoDescription:
+      "Factory direct OEM 710W / 750W 13mm impact drill Mod. ID1311 (GS/CE/EMC/RoHS, 0-2,900 r/min) with side handle & depth gauge. 10 pcs/carton.",
+  },
+  {
+    model: "ID1335",
+    name: "750W / 850W Impact Drill (13mm · FFU GOOD)",
+    shortName: "750W / 850W Impact Drill",
+    category: "Impact Drills",
+    isFeatured: false,
+    image: "/images/ID1335.jpg",
+    powerHighlight: "750 W / 850 W",
+    voltageHighlight: "230-240V~ / 110V~",
+    speedHighlight: "0–2,800 r/min",
+    certifications: ["GS", "CE", "EMC", "RoHS", "FFU GOOD"],
+    packingSize: "42 × 30 × 53 cm",
+    packingQty: "10 pcs / carton",
+    netGrossWeight: "20 / 22 kg",
+    cartonLengthCm: 42,
+    cartonWidthCm: 30,
+    cartonHeightCm: 53,
+    pcsPerCarton: 10,
+    grossWeightKg: 22,
+    summary:
+      "GS, CE, EMC, RoHS & FFU GOOD qualified 750W / 850W 13mm heavy-duty impact drill delivering high torque at 0–2,800 r/min with soft-grip ergonomic handle.",
+    keyFeatures: [
+      "Heavy-duty 750W or 850W motor ratings built for brick, masonry & concrete",
+      "FFU GOOD endurance tested alongside full GS, CE, EMC & RoHS approvals",
+      "Soft-grip ergonomic rear handle and multi-position auxiliary front handle",
+      "13 mm rugged chuck running at 0–2,800 r/min with hammer/drill selector",
+      "10 pcs/carton export layout (0.0668 CBM/ctn, 20/22 kg)",
+    ],
+    includedAccessories: [
+      "1 × Auxiliary Side Handle",
+      "1 × Depth Gauge",
+      "1 × Chuck Key",
+    ],
+    oemOptions: [
+      "750W or 850W heavy-duty motor configurations",
+      "Soft-grip ergonomic handle overmolding",
+      "Custom global power cords & lengths (EU/VDE, UK/BS, US/UL, SAA, Brazil; 1.8m–4m)",
+      "Private-label retail color box packaging (10 pcs / master carton)",
+    ],
+    specs: [
+      { label: "Model Number", value: "ID1335" },
+      { label: "Product Category", value: "Impact Drills" },
+      { label: "Certifications", value: "GS, CE, EMC, RoHS, FFU GOOD" },
+      { label: "Rated Voltage", value: "230-240V~ / 110V~" },
+      { label: "Rated Frequency", value: "50/60 Hz" },
+      { label: "Input Power", value: "750 W / 850 W" },
+      { label: "No-Load Speed", value: "0-2800 r/min" },
+      { label: "Chuck Size", value: "13 mm" },
+      {
+        label: "Packing Size & Qty",
+        value: "42 × 30 × 53 cm / 10 pcs (0.0668 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "20 / 22 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "ID1335 750W / 850W Impact Drill (13mm, FFU GOOD) — GS/CE/RoHS OEM | KYIE",
+    seoDescription:
+      "Factory direct OEM 750W / 850W heavy-duty 13mm impact drill Mod. ID1335 (GS/CE/EMC/RoHS/FFU GOOD, 0-2,800 r/min). 10 pcs/carton.",
+  },
+  {
+    model: "ID1341",
+    name: "710W–1050W Heavy-Duty Impact Drill (13mm · cETLus Option)",
+    shortName: "710W–1050W Heavy-Duty Impact Drill",
+    category: "Impact Drills",
+    isFeatured: false,
+    image: "/images/ID1341.jpg",
+    powerHighlight: "710W – 1050W",
+    voltageHighlight: "230-240V~ / 120V~ cETLus",
+    speedHighlight: "0–2,800 r/min",
+    certifications: ["GS", "CE", "EMC", "RoHS", "cETLus (Intertek)"],
+    packingSize: "59.5 × 30 × 29 cm",
+    packingQty: "8 pcs / carton",
+    netGrossWeight: "20 / 22 kg",
+    cartonLengthCm: 59.5,
+    cartonWidthCm: 30,
+    cartonHeightCm: 29,
+    pcsPerCarton: 8,
+    grossWeightKg: 22,
+    summary:
+      "High-output 710W–1050W heavy-duty 13mm impact drill supporting 4 motor wattage tiers and dual GS/CE/EMC/RoHS European plus Intertek cETLus 120V 6A North American compliance.",
+    keyFeatures: [
+      "4 modular motor tiers (710W, 750W, 900W, and 1050W) on one heavy-duty platform",
+      "Dual-market compliance: GS/CE/EMC/RoHS (EU) & Intertek cETLus 120V~ 60Hz 6A (US/CA)",
+      "13 mm chuck (3/8\" or 1/2\" chuck options available for North America market)",
+      "High-torque 0–2,800 r/min gearing with heavy auxiliary side handle",
+      "8 pcs/carton export layout (0.0518 CBM/ctn, 20/22 kg)",
+    ],
+    includedAccessories: [
+      "1 × Auxiliary Side Handle",
+      "1 × Depth Gauge",
+      "1 × Chuck Key",
+    ],
+    oemOptions: [
+      "4 motor options: 710W, 750W, 900W, or 1050W rated input power",
+      "Intertek cETLus certified configuration for US/Canada (120V~ 60Hz, 6A, 3/8\" or 1/2\" chuck)",
+      "Custom Pantone housing color matching & private-label nameplate",
+      "Custom global power cords & lengths (EU/VDE, UK/BS, US/UL, SAA, Brazil; 1.8m–4m)",
+    ],
+    specs: [
+      { label: "Model Number", value: "ID1341" },
+      { label: "Product Category", value: "Impact Drills" },
+      {
+        label: "Certifications",
+        value: "GS, CE, EMC, RoHS, cETLus (Intertek)",
+      },
+      {
+        label: "Rated Voltage",
+        value:
+          "230-240V~ / 110V~ (North America cETLus version: 120V~ 60Hz, 6A)",
+      },
+      { label: "Rated Frequency", value: "50/60 Hz" },
+      { label: "Input Power", value: "710 W / 750 W / 900 W / 1050 W" },
+      { label: "No-Load Speed", value: "0-2800 r/min" },
+      {
+        label: "Chuck Size",
+        value: '13 mm (3/8" or 1/2" for North America)',
+      },
+      {
+        label: "Packing Size & Qty",
+        value: "59.5 × 30 × 29 cm / 8 pcs (0.0518 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "20 / 22 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "ID1341 710W–1050W Heavy-Duty Impact Drill (13mm, cETLus / GS / CE) | KYIE",
+    seoDescription:
+      "OEM 710W/750W/900W/1050W heavy-duty 13mm impact drill Mod. ID1341 with GS/CE/EMC/RoHS & Intertek cETLus (120V 6A) options. 8 pcs/carton.",
+  },
+  {
+    model: "ID1371",
+    name: "500W Ergonomic Impact Drill (13mm)",
+    shortName: "500W Ergonomic Impact Drill",
+    category: "Impact Drills",
+    isFeatured: false,
+    image: "/images/ID1371.jpg",
+    powerHighlight: "500 W",
+    voltageHighlight: "230-240V~ / 110V~",
+    speedHighlight: "0–3,100 r/min",
+    certifications: ["GS", "CE", "EMC", "RoHS"],
+    packingSize: "36 × 26 × 46 cm",
+    packingQty: "10 pcs / carton",
+    netGrossWeight: "16 / 17 kg",
+    cartonLengthCm: 36,
+    cartonWidthCm: 26,
+    cartonHeightCm: 46,
+    pcsPerCarton: 10,
+    grossWeightKg: 17,
+    summary:
+      "GS, CE, EMC & RoHS certified 500W ergonomic 13mm impact drill reaching 0–3,100 r/min with compact 0.0431 CBM/ctn packing density and selectable soft-grip handle options.",
+    keyFeatures: [
+      "Ergonomic 500W body running up to 0–3,100 r/min for fast household & trade drilling",
+      "Selectable black soft-grip rubber overmolding (with or without soft grip)",
+      "Single-speed or variable-speed reversible trigger switch options",
+      "Space-saving 36 × 26 × 46 cm master carton for 10 pcs (0.0431 CBM/ctn)",
+      "GS, CE, EMC & RoHS certified for European DIY chains",
+    ],
+    includedAccessories: [
+      "1 × Auxiliary Side Handle",
+      "1 × Depth Gauge",
+      "1 × Chuck Key",
+    ],
+    oemOptions: [
+      "Optional black soft-grip handle (with or without black soft grip)",
+      "Speed & single/variable trigger switch configurations",
+      "Custom Pantone housing color matching & private-label retail box",
+      "Custom global power cords & lengths (EU/VDE, UK/BS, US/UL, SAA, Brazil; 1.8m–4m)",
+    ],
+    specs: [
+      { label: "Model Number", value: "ID1371" },
+      { label: "Product Category", value: "Impact Drills" },
+      { label: "Certifications", value: "GS, CE, EMC, RoHS" },
+      { label: "Rated Voltage", value: "230-240V~ / 110V~" },
+      { label: "Rated Frequency", value: "50/60 Hz" },
+      { label: "Input Power", value: "500 W" },
+      { label: "No-Load Speed", value: "0-3100 r/min" },
+      { label: "Chuck Size", value: "13 mm" },
+      {
+        label: "Packing Size & Qty",
+        value: "36 × 26 × 46 cm / 10 pcs (0.0431 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "16 / 17 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "ID1371 500W Ergonomic Impact Drill (13mm) — GS/CE/EMC/RoHS OEM | KYIE",
+    seoDescription:
+      "Factory direct OEM 500W ergonomic 13mm impact drill Mod. ID1371 (GS/CE/EMC/RoHS, 0-3,100 r/min) with optional black soft-grip handle. 10 pcs/carton.",
+  },
+  {
+    model: "ID1372",
+    name: "600W Ergonomic Impact Drill (13mm)",
+    shortName: "600W Ergonomic Impact Drill",
+    category: "Impact Drills",
+    isFeatured: false,
+    image: "/images/ID1372.jpg",
+    powerHighlight: "600 W",
+    voltageHighlight: "230-240V~ / 110V~",
+    speedHighlight: "0–3,100 r/min",
+    certifications: ["GS", "CE", "EMC", "RoHS"],
+    packingSize: "36 × 26 × 46 cm",
+    packingQty: "10 pcs / carton",
+    netGrossWeight: "16 / 17 kg",
+    cartonLengthCm: 36,
+    cartonWidthCm: 26,
+    cartonHeightCm: 46,
+    pcsPerCarton: 10,
+    grossWeightKg: 17,
+    summary:
+      "Higher-output 600W ergonomic 13mm impact drill (0–3,100 r/min) sharing the compact 0.0431 CBM/ctn chassis with ID1371 for stepped retail price-point merchandising.",
+    keyFeatures: [
+      "Higher-output 600W motor delivering stronger torque at 0–3,100 r/min",
+      "Optional black soft-grip handle (with or without black soft grip)",
+      "13 mm chuck with locking side handle and depth gauge included",
+      "Compact 36 × 26 × 46 cm carton (10 pcs/ctn, 0.0431 CBM/ctn)",
+      "GS, CE, EMC & RoHS certified with custom cord & color options",
+    ],
+    includedAccessories: [
+      "1 × Auxiliary Side Handle",
+      "1 × Depth Gauge",
+      "1 × Chuck Key",
+    ],
+    oemOptions: [
+      "Optional black soft-grip handle (with or without black soft grip)",
+      "Higher-output 600W motor upgrade on ergonomic ID137x chassis",
+      "Custom Pantone housing color matching & private-label color box",
+      "Custom global power cords & lengths (EU/VDE, UK/BS, US/UL, SAA, Brazil; 1.8m–4m)",
+    ],
+    specs: [
+      { label: "Model Number", value: "ID1372" },
+      { label: "Product Category", value: "Impact Drills" },
+      { label: "Certifications", value: "GS, CE, EMC, RoHS" },
+      { label: "Rated Voltage", value: "230-240V~ / 110V~" },
+      { label: "Rated Frequency", value: "50/60 Hz" },
+      { label: "Input Power", value: "600 W" },
+      { label: "No-Load Speed", value: "0-3100 r/min" },
+      { label: "Chuck Size", value: "13 mm" },
+      {
+        label: "Packing Size & Qty",
+        value: "36 × 26 × 46 cm / 10 pcs (0.0431 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "16 / 17 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "ID1372 600W Ergonomic Impact Drill (13mm) — GS/CE/EMC/RoHS OEM | KYIE",
+    seoDescription:
+      "Factory direct OEM 600W ergonomic 13mm impact drill Mod. ID1372 (GS/CE/EMC/RoHS, 0-3,100 r/min) with optional black soft grip. 10 pcs/carton.",
+  },
 ];
 
 export const ALL_PRODUCTS: Product[] = RAW_PRODUCTS.map((p) => ({
@@ -3837,7 +4272,7 @@ export const LINEUP_GROUPS: LineupGroup[] = [
   {
     id: "drills",
     title: "Drills & Impact Drills",
-    subtitle: "280W–750W · GS & cETLus Options",
+    subtitle: "280W–1050W · GS & cETLus Options",
     image: "/images/ID1381.jpg",
     categories: ["Impact Drills", "Electric Drills"],
     href: "/products/?group=drills",
@@ -3891,7 +4326,7 @@ export const CATALOG_OVERVIEW_GROUPS: Array<{
     title: "Impact Drills",
     category: "Impact Drills",
     summary:
-      "500W–750W 13mm GS/CE/EMC & FFU GOOD impact drills with single/two-speed switches, soft-grip & 100% Copper motor options.",
+      "500W–1050W 13mm GS/CE/EMC, RoHS, FFU GOOD & Intertek cETLus impact drills with single/two-speed switches, soft-grip & 100% Copper motor options.",
     models: [
       "ID1381",
       "ID1387",
@@ -3900,8 +4335,14 @@ export const CATALOG_OVERVIEW_GROUPS: Array<{
       "ID1332",
       "TJID1301",
       "TJID1302",
+      "ID1305",
+      "ID1311",
+      "ID1335",
+      "ID1341",
+      "ID1371",
+      "ID1372",
     ],
-    powerRange: "500W – 750W",
+    powerRange: "500W – 1050W",
   },
   {
     title: "Angle Grinders",

@@ -24,18 +24,30 @@ export function ProductDetailHeroClient({
   product,
 }: ProductDetailHeroClientProps) {
   const hasLaserOption = Boolean(product.laserImage);
+  const hasConfigOptions =
+    !hasLaserOption &&
+    Boolean(product.configOptions && product.configOptions.length >= 2);
   const [laserEnabled, setLaserEnabled] = useState(false);
+  const [selectedOptionIdx, setSelectedOptionIdx] = useState(0);
+
+  const activeConfigOption = hasConfigOptions
+    ? product.configOptions![selectedOptionIdx] ?? product.configOptions![0]
+    : undefined;
 
   const activeImage =
     hasLaserOption && laserEnabled && product.laserImage
       ? product.laserImage
-      : product.image;
+      : activeConfigOption
+        ? activeConfigOption.image
+        : product.image;
 
   const selectedVariant = hasLaserOption
     ? laserEnabled
       ? "With Laser Guide"
       : "Standard (No Laser)"
-    : undefined;
+    : activeConfigOption
+      ? activeConfigOption.label
+      : undefined;
 
   const contactHref = selectedVariant
     ? `/contact/?model=${encodeURIComponent(
@@ -161,6 +173,48 @@ export function ProductDetailHeroClient({
                 </p>
               </div>
             </button>
+          </div>
+        )}
+
+        {/* Clickable Thumbnails for Housing / Grip / Series Variants */}
+        {hasConfigOptions && product.configOptions && (
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {product.configOptions.map((option, idx) => {
+              const isSelected = idx === selectedOptionIdx;
+              const isRed = option.accent === "red";
+              return (
+                <button
+                  key={option.label}
+                  type="button"
+                  onClick={() => setSelectedOptionIdx(idx)}
+                  className={`flex items-center gap-3 rounded-lg border bg-white p-2.5 text-left transition-all ${
+                    isSelected
+                      ? isRed
+                        ? "border-kyie-red ring-2 ring-kyie-red/20 shadow-sm"
+                        : "border-kyie-blue ring-2 ring-kyie-blue/20 shadow-sm"
+                      : isRed
+                        ? "border-slate-200 hover:border-kyie-red/50"
+                        : "border-slate-200 hover:border-kyie-blue/50"
+                  }`}
+                >
+                  <div className="flex h-14 w-16 shrink-0 items-center justify-center rounded border border-slate-100 bg-white p-1">
+                    <img
+                      src={option.image}
+                      alt={`${product.model} ${option.label}`}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-extrabold text-slate-900">
+                      {option.label}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-slate-500">
+                      {option.subtitle}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         )}
 
@@ -349,6 +403,51 @@ export function ProductDetailHeroClient({
                 />
                 <span>With Laser Guide</span>
               </button>
+            </div>
+          </div>
+        )}
+
+        {/* Configuration / Housing Finish Option Switcher */}
+        {hasConfigOptions && product.configOptions && (
+          <div className="mt-6 rounded-lg border border-slate-200 bg-slate-50 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-slate-800">
+                {product.configOptionTitle || "OEM Configuration Option"}
+              </span>
+              <span className="font-mono text-[11px] font-bold text-kyie-blue">
+                {selectedVariant}
+              </span>
+            </div>
+
+            <div
+              role="radiogroup"
+              aria-label={product.configOptionTitle || "OEM Configuration Option"}
+              className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+            >
+              {product.configOptions.map((option, idx) => {
+                const isSelected = idx === selectedOptionIdx;
+                const isRed = option.accent === "red";
+                return (
+                  <button
+                    key={option.label}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    onClick={() => setSelectedOptionIdx(idx)}
+                    className={`flex items-center justify-center gap-2 rounded-md border px-4 py-2.5 text-xs font-extrabold transition-all sm:text-sm ${
+                      isSelected
+                        ? isRed
+                          ? "border-kyie-red bg-kyie-red text-white shadow-sm"
+                          : "border-kyie-blue bg-kyie-blue text-white shadow-sm"
+                        : isRed
+                          ? "border-slate-300 bg-white text-slate-700 hover:border-kyie-red hover:text-kyie-red"
+                          : "border-slate-300 bg-white text-slate-700 hover:border-kyie-blue hover:text-kyie-blue"
+                    }`}
+                  >
+                    <span>{option.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}
