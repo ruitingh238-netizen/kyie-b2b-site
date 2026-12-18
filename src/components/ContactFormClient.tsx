@@ -17,6 +17,9 @@ import {
   formatProductsList,
   submitWeb3FormsRfq,
   RFQ_THANK_YOU_MESSAGE,
+  TARGET_MARKET_PLUG_OPTIONS,
+  CUSTOM_PLUG_OPTION,
+  formatTargetMarketSelection,
 } from "@/lib/web3forms";
 import {
   calculateContainerEstimate,
@@ -30,15 +33,9 @@ interface RfqFormState {
   targetModel: string;
   estimatedQuantity: string;
   targetMarket: string;
+  customPlugSpec: string;
   message: string;
 }
-
-const MARKET_PLUG_OPTIONS = [
-  "Euro VDE (230–240V, 50Hz)",
-  "UK BS (230V, 50Hz)",
-  "US UL (110–120V, 60Hz)",
-  "Other",
-];
 
 const QUANTITY_OPTIONS = [
   "500–1,000 pcs (Standard MOQ)",
@@ -63,7 +60,8 @@ export function ContactFormClient() {
     email: "",
     targetModel: modelParam,
     estimatedQuantity: qtyParam || "500–1,000 pcs (Standard MOQ)",
-    targetMarket: MARKET_PLUG_OPTIONS[0],
+    targetMarket: TARGET_MARKET_PLUG_OPTIONS[0],
+    customPlugSpec: "",
     message: "",
   });
 
@@ -145,6 +143,10 @@ export function ContactFormClient() {
       company: form.company,
       email: form.email,
       targetMarket: form.targetMarket,
+      customPlugSpec:
+        form.targetMarket === CUSTOM_PLUG_OPTION
+          ? form.customPlugSpec
+          : undefined,
       productsList,
       containerEstimate,
       message: form.message,
@@ -167,10 +169,14 @@ export function ContactFormClient() {
   };
 
   if (submittedProductsText !== null) {
+    const resolvedTargetMarket = formatTargetMarketSelection(
+      form.targetMarket,
+      form.customPlugSpec
+    );
     const whatsappSummary = [
       `KYIE B2B RFQ from ${form.company} (${form.name})`,
       `Email: ${form.email}`,
-      `Target Market / Plug: ${form.targetMarket}`,
+      `Target Market / Plug: ${resolvedTargetMarket}`,
       `Products:\n${submittedProductsText}`,
       form.message ? `Notes: ${form.message}` : "",
     ]
@@ -194,7 +200,7 @@ export function ContactFormClient() {
         </div>
 
         <pre className="mt-5 overflow-x-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-800">
-          {`Subject: New B2B RFQ from ${form.company}\nTarget Market: ${form.targetMarket}\n\nProducts:\n${submittedProductsText}`}
+          {`Subject: New B2B RFQ from ${form.company}\nTarget Market: ${resolvedTargetMarket}\n\nProducts:\n${submittedProductsText}`}
         </pre>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -421,14 +427,29 @@ export function ContactFormClient() {
             name="targetMarket"
             value={form.targetMarket}
             onChange={handleChange}
-            className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-kyie-blue focus:outline-none focus:ring-2 focus:ring-kyie-blue/20"
+            className="mt-1.5 w-full max-w-full rounded-md border border-slate-300 bg-white px-2.5 py-2.5 text-[13px] sm:px-3.5 sm:text-sm text-slate-900 focus:border-kyie-blue focus:outline-none focus:ring-2 focus:ring-kyie-blue/20"
           >
-            {MARKET_PLUG_OPTIONS.map((opt) => (
+            {TARGET_MARKET_PLUG_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
                 {opt}
               </option>
             ))}
           </select>
+
+          {form.targetMarket === CUSTOM_PLUG_OPTION && (
+            <div className="mt-2.5">
+              <input
+                id="rfq-custom-plug"
+                name="customPlugSpec"
+                type="text"
+                aria-label="Custom target country, plug type and cord length"
+                value={form.customPlugSpec}
+                onChange={handleChange}
+                placeholder="Please specify target country, plug type & cord length (e.g., 2m / 3m / 4m)"
+                className="w-full rounded-md border border-kyie-blue/40 bg-kyie-blue-tint/25 px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-kyie-blue focus:bg-white focus:outline-none focus:ring-2 focus:ring-kyie-blue/20"
+              />
+            </div>
+          )}
         </div>
 
         {/* Message */}

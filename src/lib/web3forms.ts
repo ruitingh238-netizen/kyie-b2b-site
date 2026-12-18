@@ -6,6 +6,32 @@ export const CATALOG_PDF_FILENAME = "KYIE-Power-Tools-Catalog.pdf";
 export const RFQ_THANK_YOU_MESSAGE =
   "Thank you! Your RFQ has been sent. We will reply with a formal quotation within 12–24 hours.";
 
+export const CUSTOM_PLUG_OPTION = "Other / Custom Plug & Cord Length";
+
+export const TARGET_MARKET_PLUG_OPTIONS = [
+  "Euro VDE (EU / Turkey, 230–240V, 50Hz)",
+  "UK BS (UK / Ireland / UAE, 230V, 50Hz)",
+  "Middle East / Saudi (Type G, 230V, 60Hz)",
+  "Switzerland SEV (230V, 50Hz)",
+  "US / Canada UL (110–120V, 60Hz)",
+  "Australia / NZ SAA (230–240V, 50Hz)",
+  "Brazil (Type N, 127V / 220V, 60Hz)",
+  "South Africa SABS (230V, 50Hz)",
+  "Argentina / LATAM (110–220V, 50/60Hz)",
+  CUSTOM_PLUG_OPTION,
+] as const;
+
+export function formatTargetMarketSelection(
+  targetMarket: string,
+  customPlugSpec?: string
+): string {
+  const custom = customPlugSpec?.trim();
+  if (targetMarket === CUSTOM_PLUG_OPTION && custom) {
+    return `${targetMarket}: ${custom}`;
+  }
+  return targetMarket;
+}
+
 export interface FormatProductLineInput {
   model: string;
   shortName: string;
@@ -34,6 +60,7 @@ export interface SubmitWeb3FormsPayload {
   company: string;
   email: string;
   targetMarket: string;
+  customPlugSpec?: string;
   productsList: string;
   containerEstimate?: string;
   message?: string;
@@ -48,6 +75,11 @@ export interface SubmitWeb3FormsResult {
 export async function submitWeb3FormsRfq(
   payload: SubmitWeb3FormsPayload
 ): Promise<SubmitWeb3FormsResult> {
+  const customPlugDetails =
+    payload.targetMarket === CUSTOM_PLUG_OPTION
+      ? payload.customPlugSpec?.trim() || ""
+      : "";
+
   const body = {
     access_key: WEB3FORMS_ACCESS_KEY,
     subject: `New B2B RFQ from ${payload.company.trim() || payload.name.trim()}`,
@@ -56,7 +88,13 @@ export async function submitWeb3FormsRfq(
     company: payload.company.trim(),
     email: payload.email.trim(),
     replyto: payload.email.trim(),
-    target_market: payload.targetMarket,
+    target_market: formatTargetMarketSelection(
+      payload.targetMarket,
+      customPlugDetails
+    ),
+    ...(customPlugDetails
+      ? { custom_plug_cord_details: customPlugDetails }
+      : {}),
     products_list: payload.productsList,
     ...(payload.containerEstimate
       ? { container_estimate: payload.containerEstimate }

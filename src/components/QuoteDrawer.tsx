@@ -21,6 +21,8 @@ import {
   formatProductsList,
   submitWeb3FormsRfq,
   RFQ_THANK_YOU_MESSAGE,
+  TARGET_MARKET_PLUG_OPTIONS,
+  CUSTOM_PLUG_OPTION,
 } from "@/lib/web3forms";
 import {
   CONTAINER_CAPACITIES,
@@ -28,13 +30,6 @@ import {
   formatContainerEstimateSummary,
   type ContainerType,
 } from "@/lib/container";
-
-const PLUG_STANDARD_OPTIONS = [
-  "Euro VDE (230–240V, 50Hz)",
-  "UK BS (230V, 50Hz)",
-  "US UL (110–120V, 60Hz)",
-  "Other",
-];
 
 export function QuoteDrawer() {
   const {
@@ -51,7 +46,10 @@ export function QuoteDrawer() {
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
-  const [targetMarket, setTargetMarket] = useState(PLUG_STANDARD_OPTIONS[0]);
+  const [targetMarket, setTargetMarket] = useState<string>(
+    TARGET_MARKET_PLUG_OPTIONS[0]
+  );
+  const [customPlugSpec, setCustomPlugSpec] = useState("");
   const [message, setMessage] = useState("");
   const [botcheck, setBotcheck] = useState(false);
 
@@ -147,6 +145,8 @@ export function QuoteDrawer() {
       company,
       email,
       targetMarket,
+      customPlugSpec:
+        targetMarket === CUSTOM_PLUG_OPTION ? customPlugSpec : undefined,
       productsList,
       containerEstimate,
       message,
@@ -158,6 +158,7 @@ export function QuoteDrawer() {
     if (result.ok) {
       clearBasket();
       setSuccessMsg(RFQ_THANK_YOU_MESSAGE);
+      setCustomPlugSpec("");
       setMessage("");
     } else {
       setErrorMsg(
@@ -610,14 +611,29 @@ export function QuoteDrawer() {
                     name="targetMarket"
                     value={targetMarket}
                     onChange={(e) => setTargetMarket(e.target.value)}
-                    className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-kyie-blue focus:outline-none focus:ring-2 focus:ring-kyie-blue/20"
+                    className="mt-1 w-full max-w-full rounded-md border border-slate-300 bg-white px-2.5 py-2 text-[13px] sm:px-3 sm:text-sm text-slate-900 focus:border-kyie-blue focus:outline-none focus:ring-2 focus:ring-kyie-blue/20"
                   >
-                    {PLUG_STANDARD_OPTIONS.map((opt) => (
+                    {TARGET_MARKET_PLUG_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
                         {opt}
                       </option>
                     ))}
                   </select>
+
+                  {targetMarket === CUSTOM_PLUG_OPTION && (
+                    <div className="mt-2">
+                      <input
+                        id="drawer-custom-plug"
+                        name="customPlugSpec"
+                        type="text"
+                        aria-label="Custom target country, plug type and cord length"
+                        value={customPlugSpec}
+                        onChange={(e) => setCustomPlugSpec(e.target.value)}
+                        placeholder="Please specify target country, plug type & cord length (e.g., 2m / 3m / 4m)"
+                        className="w-full rounded-md border border-kyie-blue/40 bg-kyie-blue-tint/25 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-kyie-blue focus:bg-white focus:outline-none focus:ring-2 focus:ring-kyie-blue/20"
+                      />
+                    </div>
+                  )}
                 </div>
 
                 <div>
