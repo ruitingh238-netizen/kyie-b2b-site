@@ -8,6 +8,7 @@ import {
   Layers,
   Cog,
   PaintBucket,
+  Wind,
   Sprout,
 } from "lucide-react";
 import type { NonAllCategory } from "@/data/products";
@@ -39,6 +40,8 @@ function getCategoryIcon(category: NonAllCategory) {
       return Cog;
     case "Mixers":
       return PaintBucket;
+    case "Blowers":
+      return Wind;
     case "Garden Tools":
       return Sprout;
     default:

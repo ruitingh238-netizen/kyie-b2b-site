@@ -10,6 +10,7 @@ export type ProductCategory =
   | "Drywall & Wall Sanders"
   | "Multi-Tools & Bench Grinders"
   | "Mixers"
+  | "Blowers"
   | "Garden Tools";
 
 export type NonAllCategory = Exclude<ProductCategory, "All">;
@@ -26,6 +27,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   "Drywall & Wall Sanders",
   "Multi-Tools & Bench Grinders",
   "Mixers",
+  "Blowers",
   "Garden Tools",
 ];
 
@@ -70,7 +72,7 @@ export interface Product {
  * Tiered merchandising sortOrder:
  * - Tier 1 (1–21): EU-certified core focus models
  * - Tier 2 (22–25): Uncertified models (OEM Available)
- * - Tier 3 (26–53): Extended OEM catalog
+ * - Tier 3 (26–63): Extended OEM catalog
  */
 export const PRODUCT_SORT_ORDER: Record<string, number> = {
   // Tier 1 (1–21)
@@ -136,6 +138,9 @@ export const PRODUCT_SORT_ORDER: Record<string, number> = {
   CS004: 58,
   CS022: 59,
   CS021: 60,
+  BL2301: 61,
+  BL2302: 62,
+  BL3501: 63,
 };
 
 const DEFAULT_OEM_SPEC_ROW: SpecRow = {
@@ -3609,6 +3614,189 @@ const RAW_PRODUCTS: Array<Omit<Product, "sortOrder">> = [
     seoDescription:
       "Factory direct OEM 1200W ergonomic 185mm circular saw Mod. CS021 (GS/CE/EMC/FFU GOOD, 5,000 r/min) with optional laser guide & soft-grip options. 4 pcs/ctn.",
   },
+
+  // --- CATEGORY: Blowers (3 new models) ---
+  {
+    model: "BL2301",
+    name: "500W Compact Electric Blower (2.3 m³/min)",
+    shortName: "500W Electric Blower",
+    category: "Blowers",
+    isFeatured: false,
+    image: "/images/BL2301.jpeg",
+    powerHighlight: "500 W",
+    voltageHighlight: "230-240V~ / 110V~",
+    speedHighlight: "13,000 r/min",
+    certifications: ["GS", "CE", "EMC"],
+    packingSize: "46 × 38 × 38 cm",
+    packingQty: "8 pcs / carton",
+    netGrossWeight: "11 / 12 kg",
+    cartonLengthCm: 46,
+    cartonWidthCm: 38,
+    cartonHeightCm: 38,
+    pcsPerCarton: 8,
+    grossWeightKg: 12,
+    summary:
+      "GS, CE & EMC certified 500W compact electric blower delivering 2.3 m³/min airflow at 13,000 r/min with a lightweight ergonomic lock-on handle and detachable tapered blower nozzle.",
+    keyFeatures: [
+      "500W motor running at 13,000 r/min with focused 2.3 m³/min airflow output",
+      "Lightweight ergonomic top handle with integrated lock-on trigger switch",
+      "Removable tapered blower nozzle for concentrated workshop and yard clearing",
+      "Compact 8 pcs/carton packaging (0.0664 CBM/ctn) for high container density",
+      "GS, CE & EMC certified for European DIY supermarkets and tool wholesalers",
+    ],
+    includedAccessories: [
+      "1 × Detachable Tapered Blower Nozzle",
+      "1 × Instruction Manual",
+    ],
+    oemOptions: [
+      "Lightweight ergonomic handle with lock-on switch for continuous blowing",
+      "Removable tapered blower nozzle for targeted dust and debris clearing",
+      "Custom Pantone housing color matching & private-label nameplate",
+      "Custom global power cords & lengths (EU/VDE, UK/BS, US/UL, SAA, Brazil; 1.8m–4m) & private-label color box",
+    ],
+    specs: [
+      { label: "Model Number", value: "BL2301" },
+      { label: "Product Category", value: "Blowers" },
+      { label: "Certifications", value: "GS, CE, EMC" },
+      { label: "Rated Voltage", value: "230-240V~ / 110V~" },
+      { label: "Rated Frequency", value: "50/60 Hz" },
+      { label: "Input Power", value: "500 W" },
+      { label: "No-Load Speed", value: "13000 r/min" },
+      { label: "Wind Volume", value: "2.3 m³/min" },
+      {
+        label: "Packing Size & Qty",
+        value: "46 × 38 × 38 cm / 8 pcs (0.0664 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "11 / 12 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "BL2301 500W Compact Electric Blower (2.3 m³/min) — GS/CE/EMC OEM | KYIE",
+    seoDescription:
+      "Factory direct OEM 500W compact electric blower Mod. BL2301 (GS/CE/EMC, 13,000 r/min, 2.3 m³/min airflow) with lock-on switch & tapered nozzle. 8 pcs/carton.",
+  },
+  {
+    model: "BL2302",
+    name: "600W Electric Blower (2.3 m³/min · Optional Variable Speed)",
+    shortName: "600W Electric Blower",
+    category: "Blowers",
+    isFeatured: false,
+    image: "/images/BL2302.jpg",
+    powerHighlight: "600 W",
+    voltageHighlight: "230-240V~ / 110V~",
+    speedHighlight: "13,000 r/min",
+    certifications: ["GS", "CE", "EMC"],
+    packingSize: "46 × 38 × 40 cm",
+    packingQty: "8 pcs / carton",
+    netGrossWeight: "13 / 14 kg",
+    cartonLengthCm: 46,
+    cartonWidthCm: 38,
+    cartonHeightCm: 40,
+    pcsPerCarton: 8,
+    grossWeightKg: 14,
+    summary:
+      "GS, CE & EMC certified 600W electric blower delivering 2.3 m³/min airflow at 13,000 r/min with optional 500–13,000 r/min variable speed switch for workshop and DIY retail assortments.",
+    keyFeatures: [
+      "Upgraded 600W motor generating 2.3 m³/min airflow at up to 13,000 r/min",
+      "Available in standard single-speed (13,000 r/min) or variable speed (500–13,000 r/min)",
+      "Detachable tapered blower nozzle and balanced handle for fatigue-free operation",
+      "8 pcs/carton export packaging (0.0699 CBM/ctn) suited for palletized shipping",
+      "GS, CE & EMC certified with full OEM housing color and cord customization",
+    ],
+    includedAccessories: [
+      "1 × Detachable Tapered Blower Nozzle",
+      "1 × Instruction Manual",
+    ],
+    oemOptions: [
+      "Speed configurations: Standard single-speed (13000 r/min) or Variable speed switch (500–13000 r/min)",
+      "Custom Pantone housing color matching & private-label branding",
+      "Custom global power cords & lengths (EU/VDE, UK/BS, US/UL, SAA, Brazil; 1.8m–4m)",
+      "Private-label retail color box packaging (8 pcs / master carton)",
+    ],
+    specs: [
+      { label: "Model Number", value: "BL2302" },
+      { label: "Product Category", value: "Blowers" },
+      { label: "Certifications", value: "GS, CE, EMC" },
+      { label: "Rated Voltage", value: "230-240V~ / 110V~" },
+      { label: "Rated Frequency", value: "50/60 Hz" },
+      { label: "Input Power", value: "600 W" },
+      {
+        label: "No-Load Speed",
+        value: "13000 r/min (Variable speed option: 500-13000 r/min)",
+      },
+      { label: "Wind Volume", value: "2.3 m³/min" },
+      {
+        label: "Packing Size & Qty",
+        value: "46 × 38 × 40 cm / 8 pcs (0.0699 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "13 / 14 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "BL2302 600W Electric Blower (2.3 m³/min, Optional Variable Speed) — OEM | KYIE",
+    seoDescription:
+      "Factory direct OEM 600W electric blower Mod. BL2302 (GS/CE/EMC, 2.3 m³/min) with optional 500-13,000 r/min variable speed switch. 8 pcs/carton.",
+  },
+  {
+    model: "BL3501",
+    name: "800W High-Volume Electric Blower & Vacuum (3.5 m³/min · FFU GOOD)",
+    shortName: "800W Blower & Vacuum",
+    category: "Blowers",
+    isFeatured: false,
+    image: "/images/BL3501.jpg",
+    powerHighlight: "800 W",
+    voltageHighlight: "230-240V~ / 110V~",
+    speedHighlight: "13,000 r/min",
+    certifications: ["GS", "CE", "EMC", "FFU GOOD"],
+    packingSize: "42 × 41.5 × 50 cm",
+    packingQty: "4 pcs / carton",
+    netGrossWeight: "10 / 11 kg",
+    cartonLengthCm: 42,
+    cartonWidthCm: 41.5,
+    cartonHeightCm: 50,
+    pcsPerCarton: 4,
+    grossWeightKg: 11,
+    summary:
+      "GS, CE, EMC & FFU GOOD qualified 800W 2-in-1 high-volume electric blower and vacuum delivering 3.5 m³/min airflow at 13,000 r/min with attached fabric dust collection bag.",
+    keyFeatures: [
+      "Powerful 800W motor pushing 3.5 m³/min high-volume airflow at 13,000 r/min",
+      "2-in-1 blowing and dust suction conversion with quick-mount nozzle & intake port",
+      "Includes attached reusable fabric dust collection bag for clean sawdust & debris pickup",
+      "Ergonomic handle with lock-on trigger for sustained workshop or garden cleanup",
+      "FFU GOOD & GS/CE/EMC certified for heavy-volume European retail programs",
+    ],
+    includedAccessories: [
+      "1 × Detachable Blower Nozzle",
+      "1 × Reusable Fabric Dust Collection Bag",
+      "1 × Instruction Manual",
+    ],
+    oemOptions: [
+      "High-airflow 3.5 m³/min output with 2-in-1 blowing & dust suction design",
+      "Includes attached fabric dust collection bag for clean workshop dust recovery",
+      "Custom Pantone housing color matching & private-label nameplate",
+      "Custom global power cords & lengths (EU/VDE, UK/BS, US/UL, SAA, Brazil; 1.8m–4m) & retail color box",
+    ],
+    specs: [
+      { label: "Model Number", value: "BL3501" },
+      { label: "Product Category", value: "Blowers" },
+      { label: "Certifications", value: "GS, CE, EMC, FFU GOOD" },
+      { label: "Rated Voltage", value: "230-240V~ / 110V~" },
+      { label: "Rated Frequency", value: "50/60 Hz" },
+      { label: "Input Power", value: "800 W" },
+      { label: "No-Load Speed", value: "13000 r/min" },
+      { label: "Wind Volume", value: "3.5 m³/min" },
+      {
+        label: "Packing Size & Qty",
+        value: "42 × 41.5 × 50 cm / 4 pcs (0.0872 CBM/ctn)",
+      },
+      { label: "N.W. / G.W.", value: "10 / 11 kg" },
+      DEFAULT_OEM_SPEC_ROW,
+    ],
+    seoTitle:
+      "BL3501 800W Electric Blower & Vacuum (3.5 m³/min) — GS/CE/FFU GOOD OEM | KYIE",
+    seoDescription:
+      "Factory direct OEM 800W 2-in-1 electric blower & vacuum Mod. BL3501 (GS/CE/EMC/FFU GOOD, 3.5 m³/min) with fabric dust bag. 4 pcs/carton.",
+  },
 ];
 
 export const ALL_PRODUCTS: Product[] = RAW_PRODUCTS.map((p) => ({
@@ -3677,9 +3865,9 @@ export const LINEUP_GROUPS: LineupGroup[] = [
   {
     id: "mixers-rotary-garden",
     title: "Mixers, Rotary Kits & Garden",
-    subtitle: "1600W Mixers, Rotary Kits & 20V Cordless",
+    subtitle: "1600W Mixers, Blowers, Rotary Kits & 20V Cordless",
     image: "/images/CLM3381.jpg",
-    categories: ["Mixers", "Garden Tools", "Multi-Tools & Bench Grinders"],
+    categories: ["Mixers", "Blowers", "Garden Tools", "Multi-Tools & Bench Grinders"],
     href: "/products/?group=mixers-rotary-garden",
   },
 ];
@@ -3819,6 +4007,14 @@ export const CATALOG_OVERVIEW_GROUPS: Array<{
       "1600W 6-speed M14 paint & mortar mixers and 1800W counter-rotating 90L twin paddle building mixers.",
     models: ["MX072", "MX081"],
     powerRange: "1600W – 1800W",
+  },
+  {
+    title: "Blowers",
+    category: "Blowers",
+    summary:
+      "500W–800W GS/CE/EMC & FFU GOOD electric blowers and 2-in-1 blower-vacuums (2.3–3.5 m³/min) with optional variable speed and dust bag.",
+    models: ["BL2301", "BL2302", "BL3501"],
+    powerRange: "500W – 800W",
   },
   {
     title: "Garden Tools",

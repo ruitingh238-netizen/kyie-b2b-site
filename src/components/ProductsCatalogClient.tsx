@@ -124,6 +124,7 @@ export function ProductsCatalogClient() {
       "Drywall & Wall Sanders": 0,
       "Multi-Tools & Bench Grinders": 0,
       Mixers: 0,
+      Blowers: 0,
       "Garden Tools": 0,
     };
     for (const product of searchMatchedProducts) {
