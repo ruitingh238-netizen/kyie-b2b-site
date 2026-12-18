@@ -56,11 +56,15 @@ function productMatchesQuery(product: Product, rawQuery: string): boolean {
 export function ProductsCatalogClient() {
   const searchParams = useSearchParams();
   const initialCategoryParam = searchParams.get("category");
+  const resolvedCategoryParam =
+    initialCategoryParam === "Sanders & Polishers"
+      ? "Sanders"
+      : initialCategoryParam;
 
   const validInitialCategory: ProductCategory =
-    initialCategoryParam &&
-    PRODUCT_CATEGORIES.includes(initialCategoryParam as ProductCategory)
-      ? (initialCategoryParam as ProductCategory)
+    resolvedCategoryParam &&
+    PRODUCT_CATEGORIES.includes(resolvedCategoryParam as ProductCategory)
+      ? (resolvedCategoryParam as ProductCategory)
       : "All";
 
   const [activeCategory, setActiveCategory] =
@@ -69,12 +73,12 @@ export function ProductsCatalogClient() {
 
   useEffect(() => {
     if (
-      initialCategoryParam &&
-      PRODUCT_CATEGORIES.includes(initialCategoryParam as ProductCategory)
+      resolvedCategoryParam &&
+      PRODUCT_CATEGORIES.includes(resolvedCategoryParam as ProductCategory)
     ) {
-      setActiveCategory(initialCategoryParam as ProductCategory);
+      setActiveCategory(resolvedCategoryParam as ProductCategory);
     }
-  }, [initialCategoryParam]);
+  }, [resolvedCategoryParam]);
 
   const searchMatchedProducts = useMemo(() => {
     return ALL_PRODUCTS.filter((p) => productMatchesQuery(p, searchQuery));
@@ -87,8 +91,9 @@ export function ProductsCatalogClient() {
       "Impact Drills": 0,
       "Angle Grinders": 0,
       Polishers: 0,
+      "Jig Saws": 0,
+      Sanders: 0,
       "Grinding & Cutting Tools": 0,
-      "Sanders & Polishers": 0,
       "Drywall & Wall Sanders": 0,
       "Multi-Tools & Bench Grinders": 0,
       Mixers: 0,

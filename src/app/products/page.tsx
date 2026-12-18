@@ -6,9 +6,9 @@ import { SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
   title:
-    "OEM Power Tools Catalog | Drills, Angle Grinders, Polishers & Sanders | KYIE",
+    "OEM Power Tools Catalog | Drills, Angle Grinders, Jig Saws & Sanders | KYIE",
   description:
-    "Browse 41 GS/CE/EMC & cETLus certified OEM/ODM power tools from KYIE (Yongkang Kangye): electric drills, impact drills, angle grinders, rotary polishers, drywall sanders, oscillating tools, 20V lawn mowers & mixers. MOQ 500 pcs.",
+    "Browse 51 GS/CE/EMC & cETLus certified OEM/ODM power tools from KYIE (Yongkang Kangye): electric drills, impact drills, angle grinders, rotary polishers, jig saws, sanders, drywall sanders, oscillating tools, 20V lawn mowers & mixers. MOQ 500 pcs.",
   alternates: {
     canonical: `${SITE_URL}/products/`,
   },
@@ -16,9 +16,9 @@ export const metadata: Metadata = {
     type: "website",
     url: `${SITE_URL}/products/`,
     title:
-      "OEM Power Tools Catalog | Drills, Angle Grinders, Polishers & Sanders | KYIE",
+      "OEM Power Tools Catalog | Drills, Angle Grinders, Jig Saws & Sanders | KYIE",
     description:
-      "Browse 41 GS/CE/EMC & cETLus certified OEM/ODM power tools from KYIE (Yongkang Kangye): electric drills, impact drills, angle grinders, rotary polishers, drywall sanders, oscillating tools, 20V lawn mowers & mixers. MOQ 500 pcs.",
+      "Browse 51 GS/CE/EMC & cETLus certified OEM/ODM power tools from KYIE (Yongkang Kangye): electric drills, impact drills, angle grinders, rotary polishers, jig saws, sanders, drywall sanders, oscillating tools, 20V lawn mowers & mixers. MOQ 500 pcs.",
   },
 };
 
@@ -37,8 +37,8 @@ export default function ProductsPage() {
             </h1>
             <p className="mt-2.5 max-w-3xl text-sm text-blue-100 sm:text-base">
               Engineered for European supermarkets, DIY chain stores, and
-              regional distributors. Filter across 10 core categories, review
-              detailed GS/CE/EMC &amp; cETLus technical datasheets for all 41
+              regional distributors. Filter across 11 core categories, review
+              detailed GS/CE/EMC &amp; cETLus technical datasheets for all 51
               models, and request factory-direct FOB Ningbo pricing.
             </p>
           </div>

@@ -28,9 +28,10 @@ function getCategoryIcon(category: NonAllCategory) {
       return Hammer;
     case "Angle Grinders":
     case "Polishers":
+    case "Jig Saws":
     case "Grinding & Cutting Tools":
       return Disc3;
-    case "Sanders & Polishers":
+    case "Sanders":
       return Layers;
     case "Drywall & Wall Sanders":
       return Wrench;
