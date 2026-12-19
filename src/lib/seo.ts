@@ -90,42 +90,31 @@ export function buildOrganizationJsonLd() {
   };
 }
 
-export function buildProductJsonLd(product: Product) {
-  const rawImages = [
-    product.image,
-    ...(product.laserImage ? [product.laserImage] : []),
-    ...(product.configOptions ? product.configOptions.map((o) => o.image) : []),
-  ];
-
-  const uniqueImageUrls = Array.from(
-    new Set(rawImages.map((img) => `${SITE_URL}${withImageVersion(img)}`))
-  );
+export function buildProductItemPageJsonLd(product: Product) {
+  const pageUrl = `${SITE_URL}/products/${product.model}/`;
+  const primaryImageUrl = `${SITE_URL}${withImageVersion(product.image)}`;
 
   return {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "@id": `${SITE_URL}/products/${product.model}/#product`,
-    name: `KYIE ${product.model} ${product.name}`,
-    sku: product.model,
-    mpn: product.model,
-    category: product.category,
-    url: `${SITE_URL}/products/${product.model}/`,
-    image: uniqueImageUrls,
+    "@type": "ItemPage",
+    "@id": `${pageUrl}#webpage`,
+    name: buildProductSeoTitle(product),
+    url: pageUrl,
     description: buildProductSeoDescription(product),
-    brand: {
-      "@type": "Brand",
-      name: "KYIE",
+    inLanguage: "en",
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: primaryImageUrl,
+      width: 1200,
+      height: 900,
+      caption: buildProductImageAlt(product),
     },
-    manufacturer: {
-      "@type": "Organization",
-      name: SITE_CONFIG.factoryName,
-      url: `${SITE_URL}/factory/`,
+    breadcrumb: {
+      "@id": `${pageUrl}#breadcrumb`,
     },
-    additionalProperty: product.specs.map((row) => ({
-      "@type": "PropertyValue",
-      name: row.label,
-      value: row.value,
-    })),
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
   };
 }
 
@@ -133,6 +122,7 @@ export function buildProductBreadcrumbJsonLd(product: Product) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${SITE_URL}/products/${product.model}/#breadcrumb`,
     itemListElement: [
       {
         "@type": "ListItem",

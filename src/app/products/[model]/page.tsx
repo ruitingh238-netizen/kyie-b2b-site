@@ -15,7 +15,7 @@ import { SITE_URL } from "@/data/site";
 import {
   buildProductBreadcrumbJsonLd,
   buildProductImageAlt,
-  buildProductJsonLd,
+  buildProductItemPageJsonLd,
   buildProductSeoDescription,
   buildProductSeoTitle,
   serializeJsonLd,
@@ -89,7 +89,7 @@ export default async function ProductDetailPage({
     notFound();
   }
 
-  const productJsonLd = buildProductJsonLd(product);
+  const itemPageJsonLd = buildProductItemPageJsonLd(product);
   const breadcrumbJsonLd = buildProductBreadcrumbJsonLd(product);
 
   const sameCategory = ALL_PRODUCTS.filter(
@@ -109,7 +109,7 @@ export default async function ProductDetailPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(productJsonLd),
+          __html: serializeJsonLd(itemPageJsonLd),
         }}
       />
       <script
