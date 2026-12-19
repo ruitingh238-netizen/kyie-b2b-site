@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, Zap, Gauge, Star } from "lucide-react";
 import type { Product } from "@/data/products";
+import { buildProductImageAlt } from "@/lib/seo";
 import { ProductImage } from "./ProductImage";
 import { AddToQuoteButton } from "./AddToQuoteButton";
 
@@ -55,7 +56,7 @@ export function ProductCard({
 
         <ProductImage
           src={product.image}
-          alt={`KYIE ${product.name} Mod. ${product.model}`}
+          alt={buildProductImageAlt(product)}
           model={product.model}
           category={product.category}
           size="card"

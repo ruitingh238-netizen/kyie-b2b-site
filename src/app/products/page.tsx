@@ -1,24 +1,41 @@
-import React, { Suspense } from "react";
+import React from "react";
 import type { Metadata } from "next";
 import { ProductsCatalogClient } from "@/components/ProductsCatalogClient";
 import { QuickInquiryBar } from "@/components/QuickInquiryBar";
+import { PRODUCT_IMAGE_VERSION } from "@/data/products";
 import { SITE_URL } from "@/data/site";
 
+const PRODUCTS_SEO_TITLE =
+  "OEM Power Tools Catalog (69 Models) | Drills, Grinders, Sanders & Saws - KYIE";
+const PRODUCTS_SEO_DESCRIPTION =
+  "Explore 69 factory-direct OEM/ODM power tools from KYIE China: drywall sanders, angle grinders, electric & impact drills, polishers, jig saws, circular saws, blowers & 20V lawn mowers. GS/CE/EMC & cETLus options, MOQ 500 pcs, FOB Ningbo.";
+const PRODUCTS_OG_IMAGE = `${SITE_URL}/images/AG12582.jpg?v=${PRODUCT_IMAGE_VERSION}`;
+
 export const metadata: Metadata = {
-  title:
-    "OEM Power Tools Catalog | Drills, Angle Grinders, Jig Saws & Sanders | KYIE",
-  description:
-    "Browse 69 GS/CE/EMC & cETLus certified OEM/ODM power tools from KYIE (Yongkang Kangye): electric drills, impact drills, angle grinders, rotary polishers, jig saws, circular saws, sanders, drywall sanders, oscillating tools, electric blowers, 20V lawn mowers & mixers. MOQ 500 pcs.",
+  title: PRODUCTS_SEO_TITLE,
+  description: PRODUCTS_SEO_DESCRIPTION,
   alternates: {
     canonical: `${SITE_URL}/products/`,
   },
   openGraph: {
     type: "website",
     url: `${SITE_URL}/products/`,
-    title:
-      "OEM Power Tools Catalog | Drills, Angle Grinders, Jig Saws & Sanders | KYIE",
-    description:
-      "Browse 69 GS/CE/EMC & cETLus certified OEM/ODM power tools from KYIE (Yongkang Kangye): electric drills, impact drills, angle grinders, rotary polishers, jig saws, circular saws, sanders, drywall sanders, oscillating tools, electric blowers, 20V lawn mowers & mixers. MOQ 500 pcs.",
+    title: PRODUCTS_SEO_TITLE,
+    description: PRODUCTS_SEO_DESCRIPTION,
+    images: [
+      {
+        url: PRODUCTS_OG_IMAGE,
+        width: 1200,
+        height: 900,
+        alt: "KYIE OEM/ODM Power Tools Catalog — Drills, Grinders, Sanders & Saws",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: PRODUCTS_SEO_TITLE,
+    description: PRODUCTS_SEO_DESCRIPTION,
+    images: [PRODUCTS_OG_IMAGE],
   },
 };
 
@@ -45,16 +62,8 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* Filterable Catalog */}
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-7xl px-4 py-16 text-center text-sm text-slate-500">
-            Loading KYIE OEM product catalog...
-          </div>
-        }
-      >
-        <ProductsCatalogClient />
-      </Suspense>
+      {/* Filterable Catalog (SSG renders all 69 cards directly in HTML) */}
+      <ProductsCatalogClient />
 
       <QuickInquiryBar />
     </div>

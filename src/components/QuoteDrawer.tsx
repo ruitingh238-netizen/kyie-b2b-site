@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useQuoteBasket } from "@/context/QuoteContext";
 import { ProductImage } from "./ProductImage";
+import { buildProductImageAlt } from "@/lib/seo";
 import { SITE_CONFIG } from "@/data/site";
 import {
   formatProductsList,
@@ -308,7 +309,10 @@ export function QuoteDrawer() {
                           >
                             <ProductImage
                               src={item.image}
-                              alt={item.name}
+                              alt={buildProductImageAlt(
+                                { model: item.model, name: item.name },
+                                item.variant
+                              )}
                               model={item.model}
                               category={item.category}
                               size="thumb"

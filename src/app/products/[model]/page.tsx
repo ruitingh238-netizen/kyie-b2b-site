@@ -10,8 +10,16 @@ import {
   Truck,
   Wrench,
 } from "lucide-react";
-import { ALL_PRODUCTS, getProductByModel } from "@/data/products";
+import { ALL_PRODUCTS, getProductByModel, withImageVersion } from "@/data/products";
 import { SITE_URL } from "@/data/site";
+import {
+  buildProductBreadcrumbJsonLd,
+  buildProductImageAlt,
+  buildProductJsonLd,
+  buildProductSeoDescription,
+  buildProductSeoTitle,
+  serializeJsonLd,
+} from "@/lib/seo";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductDetailHeroClient } from "@/components/ProductDetailHeroClient";
 
@@ -35,19 +43,36 @@ export async function generateMetadata({
   }
 
   const pageUrl = `${SITE_URL}/products/${product.model}/`;
+  const seoTitle = buildProductSeoTitle(product);
+  const seoDescription = buildProductSeoDescription(product);
+  const ogImageUrl = `${SITE_URL}${withImageVersion(product.image)}`;
+  const ogImageAlt = buildProductImageAlt(product);
 
   return {
-    title: product.seoTitle,
-    description: product.seoDescription,
+    title: seoTitle,
+    description: seoDescription,
     alternates: {
       canonical: pageUrl,
     },
     openGraph: {
       type: "website",
       url: pageUrl,
-      title: product.seoTitle,
-      description: product.seoDescription,
-      images: [product.image],
+      title: seoTitle,
+      description: seoDescription,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 900,
+          alt: ogImageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoTitle,
+      description: seoDescription,
+      images: [ogImageUrl],
     },
   };
 }
@@ -64,6 +89,9 @@ export default async function ProductDetailPage({
     notFound();
   }
 
+  const productJsonLd = buildProductJsonLd(product);
+  const breadcrumbJsonLd = buildProductBreadcrumbJsonLd(product);
+
   const sameCategory = ALL_PRODUCTS.filter(
     (item) =>
       item.model !== product.model && item.category === product.category
@@ -78,6 +106,18 @@ export default async function ProductDetailPage({
 
   return (
     <div className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(productJsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(breadcrumbJsonLd),
+        }}
+      />
       {/* Breadcrumb Bar */}
       <div className="border-b border-slate-200 bg-slate-50">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 text-xs text-slate-600 sm:px-6 lg:px-8">

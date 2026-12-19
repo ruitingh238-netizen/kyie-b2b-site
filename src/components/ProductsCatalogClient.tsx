@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState, useEffect } from "react";
+import React, { Suspense, useCallback, useMemo, useState, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
@@ -54,42 +54,29 @@ function productMatchesQuery(product: Product, rawQuery: string): boolean {
   });
 }
 
-export function ProductsCatalogClient() {
+function CatalogQuerySync({
+  onSync,
+}: {
+  onSync: (payload: {
+    groupId: string | null;
+    category: ProductCategory | null;
+  }) => void;
+}) {
   const searchParams = useSearchParams();
   const initialCategoryParam = searchParams.get("category");
   const initialGroupParam = searchParams.get("group");
 
-  const resolvedCategoryParam =
-    initialCategoryParam === "Sanders & Polishers"
-      ? "Sanders"
-      : initialCategoryParam;
-
-  const validInitialCategory: ProductCategory =
-    resolvedCategoryParam &&
-    PRODUCT_CATEGORIES.includes(resolvedCategoryParam as ProductCategory)
-      ? (resolvedCategoryParam as ProductCategory)
-      : "All";
-
-  const validInitialGroupId: string | null =
-    initialGroupParam && LINEUP_GROUPS.some((g) => g.id === initialGroupParam)
-      ? initialGroupParam
-      : null;
-
-  const [activeCategory, setActiveCategory] = useState<ProductCategory>(
-    validInitialGroupId ? "All" : validInitialCategory
-  );
-  const [activeGroupId, setActiveGroupId] = useState<string | null>(
-    validInitialGroupId
-  );
-  const [searchQuery, setSearchQuery] = useState("");
-
   useEffect(() => {
+    const resolvedCategoryParam =
+      initialCategoryParam === "Sanders & Polishers"
+        ? "Sanders"
+        : initialCategoryParam;
+
     if (
       initialGroupParam &&
       LINEUP_GROUPS.some((g) => g.id === initialGroupParam)
     ) {
-      setActiveGroupId(initialGroupParam);
-      setActiveCategory("All");
+      onSync({ groupId: initialGroupParam, category: null });
       return;
     }
 
@@ -97,10 +84,39 @@ export function ProductsCatalogClient() {
       resolvedCategoryParam &&
       PRODUCT_CATEGORIES.includes(resolvedCategoryParam as ProductCategory)
     ) {
-      setActiveGroupId(null);
-      setActiveCategory(resolvedCategoryParam as ProductCategory);
+      onSync({
+        groupId: null,
+        category: resolvedCategoryParam as ProductCategory,
+      });
     }
-  }, [initialGroupParam, resolvedCategoryParam]);
+  }, [initialGroupParam, initialCategoryParam, onSync]);
+
+  return null;
+}
+
+export function ProductsCatalogClient() {
+  const [activeCategory, setActiveCategory] = useState<ProductCategory>("All");
+  const [activeGroupId, setActiveGroupId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const handleQuerySync = useCallback(
+    ({
+      groupId,
+      category,
+    }: {
+      groupId: string | null;
+      category: ProductCategory | null;
+    }) => {
+      if (groupId) {
+        setActiveGroupId(groupId);
+        setActiveCategory("All");
+      } else if (category) {
+        setActiveGroupId(null);
+        setActiveCategory(category);
+      }
+    },
+    []
+  );
 
   const activeGroup = useMemo(() => {
     if (!activeGroupId) return null;
@@ -152,6 +168,9 @@ export function ProductsCatalogClient() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <Suspense fallback={null}>
+        <CatalogQuerySync onSync={handleQuerySync} />
+      </Suspense>
       {/* Wide Real-Time Search Bar + Linked Category Tabs */}
       <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:p-6">
         {/* Wide Real-Time Search Input (Above Category Tabs) */}

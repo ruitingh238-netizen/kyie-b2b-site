@@ -18,21 +18,37 @@ import { FactoryTourGallery } from "@/components/FactoryTourGallery";
 import { FactoryCertificationsSection } from "@/components/FactoryCertificationsSection";
 import { FullProductLineupGrid } from "@/components/FullProductLineupGrid";
 
+const FACTORY_SEO_TITLE =
+  "Factory & OEM/ODM Power Tools Manufacturing | GS/CE/ISO/BSCI Audited - KYIE";
+const FACTORY_SEO_DESCRIPTION =
+  "Yongkang Kangye Import and Export Co., Ltd. & Zhejiang Relentless Sea Tool Co., Ltd. — ISO 9001, ISO 14001 & amfori BSCI audited power tools factory in China. Custom Pantone housings, CCA/100% Copper motors, global VDE/BS/UL cords & GS/CE compliance.";
+const FACTORY_OG_IMAGE = `${SITE_URL}/images/factory/assembly-line.jpg`;
+
 export const metadata: Metadata = {
-  title:
-    "Factory & OEM/ODM Power Tool Manufacturing | GS/CE/EMC Compliance | KYIE",
-  description:
-    "Integrated manufacturer & exporter: Yongkang Kangye Import and Export Co., Ltd. & Zhejiang Relentless Sea Tool Co., Ltd. Full OEM/ODM logo, Pantone housing, color box, CCA/100% Copper motors, custom global power cords & lengths, and GS/CE/EMC/RoHS/REACH certifications.",
+  title: FACTORY_SEO_TITLE,
+  description: FACTORY_SEO_DESCRIPTION,
   alternates: {
     canonical: `${SITE_URL}/factory/`,
   },
   openGraph: {
     type: "website",
     url: `${SITE_URL}/factory/`,
-    title:
-      "Factory & OEM/ODM Power Tool Manufacturing | GS/CE/EMC Compliance | KYIE",
-    description:
-      "Integrated manufacturer & exporter: Yongkang Kangye Import and Export Co., Ltd. & Zhejiang Relentless Sea Tool Co., Ltd. Full OEM/ODM logo, Pantone housing, color box, CCA/100% Copper motors, custom global power cords & lengths, and GS/CE/EMC/RoHS/REACH certifications.",
+    title: FACTORY_SEO_TITLE,
+    description: FACTORY_SEO_DESCRIPTION,
+    images: [
+      {
+        url: FACTORY_OG_IMAGE,
+        width: 1200,
+        height: 900,
+        alt: "KYIE Power Tools Factory Assembly Line — OEM/ODM China",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: FACTORY_SEO_TITLE,
+    description: FACTORY_SEO_DESCRIPTION,
+    images: [FACTORY_OG_IMAGE],
   },
 };
 

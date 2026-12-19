@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "sync-images": "node scripts/sync-images.mjs",
+    "generate-sitemap": "node scripts/generate-sitemap.mjs",
     "predev": "node scripts/sync-images.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/sync-images.mjs",
+    "prebuild": "node scripts/sync-images.mjs && node scripts/generate-sitemap.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

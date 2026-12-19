@@ -55,7 +55,7 @@ export function FullProductLineupGrid() {
               <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-slate-100 bg-white p-3">
                 <img
                   src={withImageVersion(group.image)}
-                  alt={`KYIE ${group.title} — ${group.subtitle}`}
+                  alt={`KYIE ${group.title} — ${group.subtitle} OEM Power Tools China`}
                   loading="lazy"
                   className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
                 />

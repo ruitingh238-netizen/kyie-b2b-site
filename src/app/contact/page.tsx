@@ -13,22 +13,38 @@ import {
 import { ContactFormClient } from "@/components/ContactFormClient";
 import { ContactFaqAccordion } from "@/components/ContactFaqAccordion";
 import { SITE_CONFIG, SITE_URL, getWhatsAppUrl } from "@/data/site";
+import { DEFAULT_OG_IMAGE_URL } from "@/lib/seo";
+
+const CONTACT_SEO_TITLE =
+  "Contact KYIE | Request OEM/ODM Power Tools Quotation (RFQ) - FOB Ningbo";
+const CONTACT_SEO_DESCRIPTION =
+  "Request factory-direct FOB Ningbo pricing, GS/CE/EMC compliance files & 20GP/40HQ container loading plans from Yongkang Kangye Import and Export Co., Ltd. Direct sales office & Zhejiang factory support within 12–24 hours.";
 
 export const metadata: Metadata = {
-  title:
-    "Contact KYIE Power Tools | Request OEM/ODM B2B Quotation (RFQ) — FOB Ningbo",
-  description:
-    "Contact Yongkang Kangye Import and Export Co., Ltd. for factory-direct power tool OEM/ODM quotations, GS/CE/EMC test reports, and 20GP/40HQ container loading plans within 12–24 hours.",
+  title: CONTACT_SEO_TITLE,
+  description: CONTACT_SEO_DESCRIPTION,
   alternates: {
     canonical: `${SITE_URL}/contact/`,
   },
   openGraph: {
     type: "website",
     url: `${SITE_URL}/contact/`,
-    title:
-      "Contact KYIE Power Tools | Request OEM/ODM B2B Quotation (RFQ) — FOB Ningbo",
-    description:
-      "Contact Yongkang Kangye Import and Export Co., Ltd. for factory-direct power tool OEM/ODM quotations, GS/CE/EMC test reports, and 20GP/40HQ container loading plans within 12–24 hours.",
+    title: CONTACT_SEO_TITLE,
+    description: CONTACT_SEO_DESCRIPTION,
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE_URL,
+        width: 1200,
+        height: 900,
+        alt: "Contact KYIE Power Tools — Request B2B OEM/ODM Quotation",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: CONTACT_SEO_TITLE,
+    description: CONTACT_SEO_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 

@@ -18,23 +18,38 @@ import { QuickInquiryBar } from "@/components/QuickInquiryBar";
 import { DownloadCatalogButton } from "@/components/CatalogModalProvider";
 import { FEATURED_PRODUCTS, withImageVersion } from "@/data/products";
 import { CORE_METRICS, SITE_CONFIG, SITE_URL } from "@/data/site";
+import {
+  DEFAULT_OG_IMAGE_URL,
+  HOME_SEO_DESCRIPTION,
+  HOME_SEO_TITLE,
+  buildProductImageAlt,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title:
-    "KYIE Power Tools | Factory Direct OEM/ODM Power Tools for European & Global Markets",
-  description:
-    "Reliable Chinese OEM/ODM power tool manufacturer (Yongkang Kangye / Zhejiang Relentless Sea Tool). GS/CE/EMC certified angle grinders, drywall sanders, 3-in-1 sanders, oscillating tools & 20V lawn mowers. MOQ 500 pcs, FOB Ningbo Port.",
+  title: HOME_SEO_TITLE,
+  description: HOME_SEO_DESCRIPTION,
   alternates: {
     canonical: `${SITE_URL}/`,
   },
   openGraph: {
     type: "website",
     url: `${SITE_URL}/`,
-    title:
-      "KYIE Power Tools | Factory Direct OEM/ODM Power Tools for European & Global Markets",
-    description:
-      "Reliable Chinese OEM/ODM power tool manufacturer (Yongkang Kangye / Zhejiang Relentless Sea Tool). GS/CE/EMC certified angle grinders, drywall sanders, 3-in-1 sanders, oscillating tools & 20V lawn mowers. MOQ 500 pcs, FOB Ningbo Port.",
-    images: ["/images/AG12582.jpg"],
+    title: HOME_SEO_TITLE,
+    description: HOME_SEO_DESCRIPTION,
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE_URL,
+        width: 1200,
+        height: 900,
+        alt: "KYIE Factory Direct OEM/ODM Power Tools Manufacturer China",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_SEO_TITLE,
+    description: HOME_SEO_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 
@@ -128,7 +143,7 @@ export default function HomePage() {
                   <div className="my-2 flex h-52 items-center justify-center bg-white p-2 sm:h-56">
                     <img
                       src={withImageVersion(heroShowcase[0].image)}
-                      alt={heroShowcase[0].name}
+                      alt={buildProductImageAlt(heroShowcase[0])}
                       className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
@@ -163,7 +178,7 @@ export default function HomePage() {
                     <div className="my-1.5 flex h-28 items-center justify-center bg-white p-1.5">
                       <img
                         src={withImageVersion(item.image)}
-                        alt={item.name}
+                        alt={buildProductImageAlt(item)}
                         className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
